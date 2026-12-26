@@ -1,0 +1,18 @@
+/* the two Development pages (report.html, plan.html) have styles of their own; this is only the bar at the top, as on the other pages (style.css) */
+@font-face { font-family: Garamond; src: url(fonts/EBGaramond-Regular.otf); }
+@font-face { font-family: Garamond; font-weight: 600; src: url(fonts/EBGaramond-SemiBold.otf); }
+@font-face { font-family: Cinzel; src: url(fonts/Cinzel-Regular.ttf); }
+:root[data-look=day] { color-scheme: light; }
+:root[data-look=night] { color-scheme: dark; }
+#site, .sub { --bg: light-dark(#f7f7f5, #1b1a19); --panel: light-dark(#fff, #252322); --ink: light-dark(#23211f, #ece8e3); --soft: light-dark(#6a6560, #a9a29a); --line: light-dark(#dad7d2, #403c39);
+  --accent: light-dark(#8c3b1d, #e08a62); font: 18px/1.4 Garamond, serif; background: var(--bg); color: var(--ink); }
+#site { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: center; padding: .8rem 1.4rem; border-bottom: 1px solid var(--line); }
+#site strong { font: 1.6rem/1.2 Cinzel, serif; }
+#site nav { display: flex; gap: 1.2rem; margin: 0 auto 0 0; padding: 0; border: 0; overflow: visible; }
+#site nav a { color: var(--soft); text-decoration: none; padding: .1rem 0; border-bottom: 2px solid transparent; }
+#site nav a:hover, #site nav a[aria-current] { color: var(--ink); border-color: var(--accent); }
+#look { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: .35rem .6rem; cursor: pointer; }
+nav.sub { display: flex; gap: .4rem; padding: .7rem 1.4rem; border: 0; }
+.sub a { color: var(--soft); text-decoration: none; padding: .25rem .9rem; border: 1px solid var(--line); border-radius: 5px; }
+.sub a:hover { border-color: var(--accent); }
+.sub a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }

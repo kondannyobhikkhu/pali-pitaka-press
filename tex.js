@@ -1,0 +1,102 @@
+// The book as a LaTeX file (LuaLaTeX or XeLaTeX): the layout of book.typ in TeX, complete in one file, with macros that are easy to change.
+// books: as for book.typ, [{p: {ref, title, lines}, e: {title, source, lines} or null}]; o: the choices of the Books page, with title, sub, refs
+const SPECIAL = { '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', $: '\\$', '&': '\\&', '#': '\\#', '%': '\\%', _: '\\_', '^': '\\textasciicircum{}', '~': '\\textasciitilde{}' };
+const t = s => s.replace(/[¶¦]/g, '').trim().replace(/[\\{}$&#%_^~]/g, c => SPECIAL[c]);
+const n = (x, d = 2) => String(+x.toFixed(d));
+
+// Cinzel lacks the dotted letters: letter + dot
+const BELOW = { ṭ: 't', ḍ: 'd', ṇ: 'n', ḷ: 'l', Ṭ: 'T', Ḍ: 'D', Ṇ: 'N', Ḷ: 'L' }, ABOVE = { ṁ: 'm', ṅ: 'n', Ṁ: 'M', Ṅ: 'N' };
+const cover = s => t(s).replace(/[ṭḍṇḷṬḌṆḶ]/g, c => `\\dotbelow{${BELOW[c]}}`).replace(/[ṁṅṀṄ]/g, c => `\\dotabove{${ABOVE[c]}}`);
+
+const FONTS = {                                   // files as in TeX Live, then the name of the font installed on the computer
+  'EB Garamond': ['EBGaramond-Regular.otf', 'EBGaramond-SemiBold.otf'],
+  'Libertinus Serif': ['LibertinusSerif-Regular.otf', 'LibertinusSerif-Semibold.otf'],
+  'Charis SIL': ['CharisSIL-Regular.ttf', 'CharisSIL-Bold.ttf'],
+};
+
+// spacing: the numbers of book.typ
+const TIGHT = { line: 1.03, inPair: .09, pair: .24, side: .41, top: .28, bottom: .4, number: 11, above: 8, below: 3.6 };
+const normal = folded => ({ line: 1.2, inPair: .12, pair: .55, side: folded ? .7 : 1, top: folded ? .65 : .9, bottom: folded ? .8 : 1, number: 24, above: 18, below: 7 });
+
+function running(lines) {                         // Pāli alone: VRI's paragraphs (¶) and verse lines (¦)
+  const out = [];
+  for (const para of lines.filter(Boolean).join(' ').split('¶')) {
+    const rows = para.split('¦').map(x => x.trim()).filter(Boolean);
+    if (!rows.length) continue;
+    if (rows.length > 1) out.push(`\\Verse{${rows.map(t).join('\\\\{}\n  ')}}`);
+    else if (rows[0].length < 90 && !/[.,;?!…”’–-]/.test(rows[0])) out.push(`\\Heading{${t(rows[0])}}`);
+    else out.push(`\\Para{${t(rows[0])}}`);
+  }
+  return out;
+}
+
+export function tex(books, o) {
+  const folded = o.fold === 'yes', share = { 'x-tight': 0, tight: .5, normal: 1 }[o.spacing], N = normal(folded);
+  const sp = Object.fromEntries(Object.entries(TIGHT).map(([k, v]) => [k, v + (N[k] - v) * share]));
+  const [w, h] = o.paper === 'a4' ? [210, 297] : [215.9, 279.4], P = +o.pali, E = +o.english, [reg, bold] = FONTS[o.font], eng = books.some(b => b.e);
+  const sources = [...new Set(books.map(b => b.e?.source).filter(Boolean))];
+  const out = [`% !TeX program = lualatex
+% ${o.title.replace(/\s+/g, ' ')}: made with Pali Piṭaka Press, ${new Date().toLocaleDateString('sv')}
+% Build it with:  latexmk -lualatex FILE.tex
+% The sizes, spacing and the look of each part are set below, before \\begin{document}.${folded ? '\n% The pages are half sheets, in reading order. For a folded booklet print the PDF with your program’s “booklet” setting.' : ''}
+\\documentclass[twoside]{article}
+\\usepackage[paperwidth=${n(folded ? h / 2 : w)}mm, paperheight=${n(folded ? w : h)}mm, hmargin=${n(sp.side, 3)}in, top=${n(sp.top, 3)}in, bottom=${n(sp.bottom, 3)}in,
+  headheight=0pt, headsep=0pt, footskip=${n(sp.number)}pt]{geometry}
+\\usepackage{fontspec}
+\\usepackage{fancyhdr}
+
+% ---- fonts: ${o.font}, from TeX Live or from this computer
+\\IfFontExistsTF{${reg}}{\\setmainfont{${reg}}\\newfontfamily\\HeadFont{${bold}}}{%
+  \\setmainfont{${o.font}}\\newcommand{\\HeadFont}{\\bfseries}}
+\\IfFontExistsTF{Cinzel-Regular.ttf}{\\newfontfamily\\CoverFont{Cinzel-Regular.ttf}}{\\newcommand{\\CoverFont}{}}
+
+% ---- sizes and spacing
+\\newcommand{\\PaliSize}{\\fontsize{${P}}{${n(P * sp.line)}}\\selectfont}
+\\newcommand{\\EnglishSize}{\\fontsize{${E}}{${n(E * sp.line)}}\\selectfont}
+\\newlength{\\PairGap}\\setlength{\\PairGap}{${n(P * sp.pair)}pt plus 1pt minus 0.6pt}   % between one pair (or paragraph) and the next
+\\newlength{\\InPairGap}\\setlength{\\InPairGap}{${n(P * sp.inPair)}pt}                   % between the Pāli and its English
+\\newlength{\\Indent}\\setlength{\\Indent}{14pt}                          % of the English, and of verses
+\\pagestyle{fancy}\\fancyhf{}\\renewcommand{\\headrulewidth}{0pt}
+\\fancyfoot[LE,RO]{\\fontsize{9}{11}\\selectfont\\thepage}
+\\raggedright\\flushbottom
+\\setlength{\\parindent}{0pt}\\setlength{\\parskip}{0pt}
+\\hyphenpenalty=10000 \\exhyphenpenalty=10000 \\clubpenalty=10000 \\widowpenalty=10000 \\lineskiplimit=-4pt
+
+% ---- the parts of the text
+\\newcommand{\\Indented}[1]{{\\leftskip=\\Indent\\leavevmode #1\\par}}
+\\newcommand{\\Eng}[1]{{\\EnglishSize\\Indented{#1}}}
+% \\Pair{Pāli}{English}: kept on one page where it can be; either may be empty
+\\newcommand{\\Pair}[2]{\\begingroup\\interlinepenalty=9000
+  \\ifx\\relax#1\\relax\\else{\\PaliSize\\leavevmode #1\\par}\\fi
+  \\ifx\\relax#1\\relax\\else\\ifx\\relax#2\\relax\\else\\nobreak\\vspace{\\InPairGap}\\nobreak\\fi\\fi
+  \\ifx\\relax#2\\relax\\else\\Eng{#2}\\fi
+  \\endgroup\\penalty-50\\vspace{\\PairGap}}
+\\newcommand{\\Para}[1]{{\\PaliSize\\leavevmode #1\\par}\\vspace{\\PairGap}}
+\\newcommand{\\Verse}[1]{{\\PaliSize\\interlinepenalty=500\\Indented{#1}}\\vspace{\\PairGap}}
+\\newcommand{\\Heading}[1]{\\vspace{${n(.3 * P)}pt}{\\HeadFont\\PaliSize\\leavevmode #1\\par}\\nobreak\\vspace{\\PairGap}\\nobreak}
+% \\Sutta{name and number}{English title}
+\\newcommand{\\Sutta}[2]{\\penalty-300\\vspace{${n(sp.above)}pt}%
+  {\\HeadFont\\fontsize{12}{14.5}\\selectfont\\leavevmode #1\\par}\\addcontentsline{toc}{subsection}{#1}%
+  \\ifx\\relax#2\\relax\\else\\nobreak\\Eng{#2}\\fi\\nobreak\\vspace{${n(sp.below)}pt}\\nobreak}
+\\newcommand{\\dotbelow}[1]{\\ooalign{#1\\cr\\hidewidth\\raisebox{-.55ex}{.}\\hidewidth\\cr}}   % Cinzel has no dotted letters
+\\newcommand{\\dotabove}[1]{\\ooalign{#1\\cr\\hidewidth\\raisebox{\\dimexpr\\fontcharht\\font\`#1+.12ex\\relax}{.}\\hidewidth\\cr}}
+
+\\begin{document}
+% ---- cover
+\\thispagestyle{empty}
+{\\centering\\CoverFont\\vspace*{.3\\textheight}
+{\\fontsize{25}{30}\\selectfont ${cover(o.title)}\\par}${o.sub.trim() ? `\n\\vspace{16pt}{\\fontsize{14}{17}\\selectfont ${cover(o.sub)}\\par}` : ''}${o.refs.trim() ? `\n\\vspace{16pt}{\\fontsize{13}{16}\\selectfont ${cover(o.refs)}\\par}` : ''}
+}\\vfill\\clearpage`];
+  if (o.contents === 'yes') out.push('\\renewcommand{\\contentsname}{Contents}\n{\\fontsize{10}{13}\\selectfont\\tableofcontents\\vfill\\clearpage}');
+  books.forEach(({ p, e }, k) => {
+    const name = p.title ? `${p.title}, ${p.ref}` : p.ref;
+    out.push('', `% ======== ${p.ref}`);
+    if (k && o.start === 'page') out.push('\\vfill\\clearpage');
+    out.push(`\\Sutta{${t(name)}}{${t(e?.title ?? '')}}`);
+    out.push(...e ? p.lines.map((x, i) => `\\Pair{${t(x)}}{${t(e.lines[i])}}`) : running(p.lines));
+  });
+  out.push('', '% ---- last page', '\\vfill\\clearpage\\thispagestyle{empty}',
+    '{\\centering\\fontsize{8}{14}\\selectfont\\vspace*{\\fill}', 'Pāli: Chaṭṭha Saṅgāyana Tipiṭaka (Vipassana Research Institute).\\par',
+    ...sources.map(s => t(s) + '\\par'), ...(eng && o.own !== 'yes' ? ['For personal study; not for distribution.\\par'] : []), '\\vspace*{\\fill}}', '\\end{document}', '');
+  return out.join('\n');
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Reader · Pali Piṭaka Press</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reader.css">
+<script src="look.js"></script>
+<script type="module" src="reader.js"></script>
+</head>
+<body>
+<header>
+  <h1>Pali Piṭaka Press</h1>
+  <nav aria-label="Pages"><a href="reader.html" aria-current="page">Reader</a><a href="ai.html">AI</a><a href="./">Books</a><a href="report.html">Development</a></nav>
+  <button type="button" id="look"></button>
+  <div id="english">
+    <span id="eng-state"></span>
+    <button type="button" id="eng-add">Load a full version</button>
+    <button type="button" id="eng-remove" hidden>Remove</button>
+    <input type="file" id="eng-file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main>
+  <div id="side">
+    <input type="search" id="find" placeholder="Name or number, e.g. mn 22, sn 12.2, satipatthana" aria-label="Find a sutta">
+    <div id="list"></div>
+    <p class="sent"><span id="count"></span> <a href="./">Go to Books</a></p>
+    <p class="sent"><span id="count-ai"></span> <a href="ai.html">Go to AI</a></p>
+  </div>
+  <div id="read">
+    <div id="tools" role="toolbar" aria-label="Reading">
+      <span><button type="button" id="side-on" title="Show or hide the suttas">☰</button><button type="button" id="prev" title="Previous sutta (P)" aria-label="Previous sutta">‹</button><button type="button" id="next" title="Next sutta (N)" aria-label="Next sutta">›</button></span>
+      <select id="view" aria-label="View"><option value="side">Side by side</option><option value="woven">Interwoven</option><option value="pali">Pāli only</option><option value="english">English only</option></select>
+      <label id="which-eng">English: <select id="source"></select></label>
+      <span id="pe" title="On: the words that the printed text abbreviates are written out. Off: as printed, with its …pe…">Peyyāla written out: <label><input type="checkbox" id="pe-p"> Pāli</label> <label><input type="checkbox" id="pe-e"> English</label></span>
+      <span id="send"><select id="what" aria-label="What to add"></select><button type="button" id="add">Add to book</button><button type="button" id="add-ai">Add to AI</button><button type="button" id="none" hidden>Clear lines</button></span>
+    </div>
+    <p id="status" role="status"></p>
+    <article id="text" tabindex="0" aria-label="The sutta"></article>
+  </div>
+</main>
+</body>
+</html>

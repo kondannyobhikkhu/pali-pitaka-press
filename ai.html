@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>AI · Pali Piṭaka Press</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ai.css">
+<script src="look.js"></script>
+<script type="module" src="ai.js"></script>
+</head>
+<body>
+<header>
+  <h1>Pali Piṭaka Press</h1>
+  <nav aria-label="Pages"><a href="reader.html">Reader</a><a href="ai.html" aria-current="page">AI</a><a href="./">Books</a><a href="report.html">Development</a></nav>
+  <button type="button" id="look"></button>
+</header>
+<nav class="sub" aria-label="AI"><a href="ai.html" aria-current="page">File for your AI</a><a href="words.html">Words</a></nav>
+<main>
+  <p id="intro">Make your own English of any suttas, with your own words and an AI of your choice. This page makes the file that you give to it.</p>
+  <section>
+    <div class="row"><h2 id="count">Suttas for the AI</h2><button type="button" id="clear" hidden>Clear</button></div>
+    <p id="empty">Nothing yet. Choose suttas or lines in the <a href="reader.html">Reader</a> and press “Add to AI”.</p>
+    <ol id="order"></ol>
+  </section>
+  <section>
+    <h2>Word choices</h2>
+    <select id="words" aria-label="Word choices"></select>
+    <p class="soft">Made on the <a href="words.html">Words</a> page.</p>
+  </section>
+  <section>
+    <h2>Name of this translation</h2>
+    <input id="name" aria-label="Name of this translation" autocomplete="off" maxlength="100" placeholder="My translation, with an AI">
+    <p class="soft">It is shown wherever this English can be chosen, and printed in the book.</p>
+  </section>
+  <section>
+    <button type="button" id="save" disabled>Save the file for your AI</button>
+    <p id="status" role="status"></p>
+  </section>
+  <section>
+    <h2>Then</h2>
+    <ol id="then">
+      <li>Give the file to your AI and ask it to do what the file says. One that can make files does best.</li>
+      <li>Save the one .json file that it gives back.</li>
+      <li>On the <a href="./">Books</a> page, press “Load a translation”. If lines are missing, it tells you which.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

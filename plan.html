@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Plan · Pali Piṭaka Press</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#1b1a19);--panel:light-dark(#fff,#252322);--ink:light-dark(#23211f,#ece8e3);--soft:light-dark(#6a6560,#a9a29a);--line:light-dark(#dad7d2,#403c39);--accent:light-dark(#8c3b1d,#e08a62);--two:light-dark(#2f5d62,#86bcc0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.45 Garamond,serif}
+body>header,main{max-width:62rem;margin:auto;padding:0 1.4rem}body>header{padding-top:2.6rem}
+h1{font:600 2.6rem/1.15 Garamond,serif;margin:0 0 .5rem}body>header p{margin:0;color:var(--soft);max-width:44rem}
+h2{font-size:1.6rem;font-weight:600;line-height:1.2;margin:3rem 0 .7rem}h3{font-size:1.2rem;font-weight:600;margin:0 0 .3rem}
+p{max-width:44rem;margin:.5rem 0}ul,ol{margin:.4rem 0;padding-left:1.2rem;max-width:44rem}li{margin:.3rem 0}
+.fig{overflow-x:auto;margin:1.6rem 0 0}.fig svg{display:block;width:100%;min-width:680px;height:auto;font-family:Garamond,serif}
+.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.out{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:6 5}
+.t{font:600 25px Garamond,serif;fill:var(--ink)}.s{font-size:18.5px;fill:var(--ink)}.q{font-size:18px;fill:var(--soft)}
+.a{fill:none;stroke:var(--accent);stroke-width:2.5;marker-end:url(#m1)}.b{fill:none;stroke:var(--two);stroke-width:2.5;marker-end:url(#m2)}
+.la{font:600 19px Garamond,serif;fill:var(--accent)}.lb{font:600 19px Garamond,serif;fill:var(--two)}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(24rem,1fr));gap:1.4rem 2.4rem}.pages ul{margin:0}
+@media(max-width:30rem){.pages{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:40rem}th{text-align:left;font-weight:600;color:var(--soft)}th,td{padding:.55rem 1.1rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:top}td:nth-child(1){white-space:nowrap;font-weight:600}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+i{font-style:normal;color:var(--accent)}
+.ask{border-top:2px solid var(--accent);margin:3rem 0 4rem;padding-top:.2rem}.ask h2{margin-top:1rem}
+</style>
+<link rel="stylesheet" href="dev.css">
+<script src="look.js"></script>
+</head><body>
+<div id="site"><strong>Pali Piṭaka Press</strong>
+<nav aria-label="Pages"><a href="reader.html">Reader</a><a href="ai.html">AI</a><a href="./">Books</a><a href="report.html" aria-current="page">Development</a></nav>
+<button type="button" id="look"></button></div>
+<nav class="sub" aria-label="Development"><a href="report.html">Report</a><a href="plan.html" aria-current="page">Plan</a></nav>
+<header><h1>Pali Piṭaka Press</h1><p>Two paths to a book: with the site’s own English, or with one made by your own AI. Planned on 26 December 2026. The pages described here are built; the translation goes on, sutta by sutta.</p></header>
+<main>
+<div class="fig"><svg viewBox="0 0 1000 800" role="img" aria-label="From the Reader, path 1 goes straight to Books. Path 2 goes to the AI page, out to the person's own AI, and its file is loaded in Books.">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--two)"/></marker></defs>
+<rect class="box" x="120" y="10" width="560" height="168" rx="8"/>
+<text class="t" x="144" y="46">Reader</text><text class="s" x="144" y="78">Read, search, browse; peyyāla on or off at each place</text><text class="s" x="144" y="106">English: the site’s own, or a full version you load</text><text class="s" x="144" y="134">Choose a sutta, some lines or a whole vagga</text><text class="q" x="144" y="162">Review marks for the peyyāla</text>
+<path class="a" d="M200 178V610"/><text class="la" x="216" y="300">Path 1</text><text class="s" x="216" y="326">“Add to book”</text><text class="q" x="216" y="352">with the site’s English</text>
+<path class="b" d="M560 178V250"/><text class="lb" x="576" y="208">Path 2</text><text class="s" x="576" y="232">“Add to AI”</text>
+<rect class="box" x="440" y="254" width="290" height="140" rx="8"/><text class="t" x="462" y="290">AI</text><text class="s" x="462" y="322">Its own list of suttas</text><text class="s" x="462" y="348">The word list in use</text><text class="s" x="462" y="374">Save one file for the AI</text>
+<rect class="box" x="800" y="254" width="190" height="140" rx="8"/><text class="t" x="822" y="290">Words</text><text class="s" x="822" y="322">Choose words,</text><text class="s" x="822" y="348">save and load</text><text class="s" x="822" y="374">the list</text>
+<path class="b" d="M800 324H734"/>
+<path class="b" d="M560 394V466"/><text class="q" x="576" y="424">One .md file: rules, word</text><text class="q" x="576" y="448">choices, numbered Pāli</text>
+<rect class="out" x="440" y="470" width="290" height="64" rx="8"/><text class="s" x="462" y="509">The person’s own AI</text>
+<path class="b" d="M560 534V610"/><text class="q" x="576" y="566">One .json file: its source,</text><text class="q" x="576" y="590">numbered English</text>
+<rect class="box" x="120" y="614" width="610" height="168" rx="8"/><text class="t" x="144" y="650">Books</text><text class="s" x="144" y="682">The list and its order; which English, for each sutta</text><text class="s" x="144" y="710">“Load a translation” takes the AI’s file</text><text class="s" x="144" y="738">Cover, layout, preview</text><text class="s" x="144" y="766">Booklet, reading copy or .tex</text>
+</svg></div>
+
+<h2>Reviewing the peyyāla</h2>
+<p>At <a href="reader.html?review">the Reader’s review view</a> each place where the Pāli was written out has “Right”, “Wrong” and a box for a note. Marks stay in the reviewer’s browser until they are saved as one file and sent. Nobody can change the Pāli on the website: it changes only in the repository.</p>
+
+<h2>Suttas for the translator</h2>
+<p>Six suttas whose peyyāla cannot be filled in by copying alone, because cases, persons, tenses or genders change. They’re listed in the order I would do them.</p>
+<div class="scroll"><table><thead><tr><th>Sutta</th><th>Places</th><th>What there is to check</th></tr></thead><tbody>
+<tr><td>AN 5.68</td><td>4</td><td>The psychic powers in the first person optative: <i>gaccheyyaṁ, kareyyaṁ, parimaseyyaṁ</i>. Very short, so good for settling the translator’s style.</td></tr>
+<tr><td>MN 119</td><td>36</td><td>Body contemplations, jhānas and knowledges. Its passages return in MN 10 and many other suttas, so its English will be used again.</td></tr>
+<tr><td>AN 6.70</td><td>11</td><td>The same powers in the future: <i>gamissati, karissati, parimasissati</i>. These endings were made by us, not copied from VRI, so they need a careful look.</td></tr>
+<tr><td>AN 5.193</td><td>18</td><td>The hindrances change gender (<i>uppannassa kāmarāgassa</i>, but <i>uppannāya vicikicchāya</i>), then the whole passage turns from negative to positive.</td></tr>
+<tr><td>MN 49</td><td>23</td><td>Second person against first (<i>ajjhosissasi, bhavissasi</i> and <i>ajjhosissāmi, bhavissāmi</i>), then each class of gods through its cases. One form is already in doubt: <i>abhibhuto</i>, where VRI’s MN 1 prints <i>abhibhūto</i>.</td></tr>
+<tr><td>MN 1</td><td>154</td><td>The full test of declension: each of 24 things through accusative, locative and ablative, with the verb changing by person: <i>maññati, mā maññi</i>. Long, but mostly repeats.</td></tr>
+</tbody></table></div>
+<p>If you want a seventh, take MN 148 (28 places): the six senses, where number and gender change from <i>sotaṁ</i> to <i>saddā</i>.</p>
+
+<h2>What each page does</h2>
+<div class="pages">
+<div><h3>Reader</h3><ul><li>“Add to book” and “Add to AI”: two separate lists.</li><li>A drop-down for the English: the site’s, or your own full version under its own name.</li><li>Where a sutta has no English yet, the Pāli stands alone.</li></ul></div>
+<div><h3>AI: Words</h3><ul><li>Choose the English for the teaching words, or keep them in Pāli.</li><li>The AI page puts these choices into its file.</li></ul></div>
+<div><h3>AI: file for your AI</h3><ul><li>Shows the suttas sent from the Reader and the word list in use.</li><li>One button saves the file; three short steps say what to do with it.</li><li>Nothing is loaded here.</li></ul></div>
+<div><h3>Books</h3><ul><li>Order, cover, layout, preview and print.</li><li>“Load a translation” adds that file’s suttas to the list.</li><li>Each sutta has a small drop-down for its English, so one book can mix them.</li></ul></div>
+</div>
+
+<h2>Can an AI give back one single file?</h2>
+<p>Yes, and that is the normal way. The limit is how much an AI writes in one answer: one that can make files can write a long sutta in steps, but a plain chat may stop midway. The instructions ask for one file, written in steps if needed. If lines are missing, Books says which suttas and how many. I haven’t tried this with a real AI yet.</p>
+
+<h2>Knowing where an English comes from</h2>
+<p>This isn’t hard. Every English file begins with its source, for example “Bhikkhu X, with an AI, 2026”. The drop-downs show it and the book prints it. A web page can’t look into a folder on your computer by itself, so you choose the file once and the browser remembers it.</p>
+
+<h2>Where things are</h2>
+<ul><li>This website: <a href="https://github.com/kondannyobhikkhu/pali-pitaka-press">pali-pitaka-press repository</a>.</li><li>The Pāli texts, their peyyāla and the translation: <a href="https://github.com/kondannyobhikkhu/PaliTexts">PaliTexts repository</a> (private).</li></ul>
+
+<h2>Still to do</h2>
+<ol><li>The rest of the six suttas, then more.</li><li>A trial with a real AI, from the AI page to a book.</li><li>Tests in Firefox and on a real printer.</li><li>A guide for people who use the site.</li></ol>
+<div style="height:4rem"></div></main>
+</body></html>

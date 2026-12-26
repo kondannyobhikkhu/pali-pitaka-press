@@ -1,0 +1,24 @@
+// Day or night: as the computer is set, until the visitor chooses. Loaded in the head, before anything is drawn.
+(() => {
+  const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+  const kept = () => { try { return localStorage.getItem('look'); } catch { return null; } };
+  let look = kept();
+  const night = () => look ? look === 'night' : dark.matches;
+  const show = () => {
+    if (look) root.dataset.look = look; else delete root.dataset.look;
+    const b = document.getElementById('look');
+    if (b) { b.textContent = night() ? '☀\uFE0E Day' : '☾\uFE0E Night'; b.title = night() ? 'Day colours' : 'Night colours'; }
+  };
+  show();
+  dark.addEventListener('change', show);
+  addEventListener('storage', e => { if (e.key === 'look') { look = kept(); show(); } });
+  addEventListener('pageshow', () => { look = kept() ?? look; show(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    show();
+    document.getElementById('look').onclick = () => {
+      look = night() ? 'day' : 'night';
+      try { localStorage.setItem('look', look); } catch { /* private window */ }
+      show();
+    };
+  });
+})();

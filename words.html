@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Words · Pali Piṭaka Press</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="words.css">
+<script src="look.js"></script>
+<script type="module" src="words.js"></script>
+</head>
+<body>
+<header>
+  <h1>Pali Piṭaka Press</h1>
+  <nav aria-label="Pages"><a href="reader.html">Reader</a><a href="ai.html" aria-current="page">AI</a><a href="./">Books</a><a href="report.html">Development</a></nav>
+  <button type="button" id="look"></button>
+</header>
+<nav class="sub" aria-label="AI"><a href="ai.html">File for your AI</a><a href="words.html" aria-current="page">Words</a></nav>
+<main>
+  <div id="side">
+    <section>
+      <h2>Word list</h2>
+      <p id="name"></p>
+      <div class="tools">
+        <button type="button" id="load">Load a file</button>
+        <button type="button" id="save">Save with my choices</button>
+        <button type="button" id="save-words">Save words only</button>
+        <button type="button" id="all-pali">Set all to Pāli</button>
+        <button type="button" id="reset">Start over</button>
+      </div>
+      <input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
+      <p class="soft">The <a href="ai.html">AI page</a> puts your choices and the suttas you want translated into one file.</p>
+      <p id="said" role="status"></p>
+    </section>
+    <section>
+      <p id="count"></p>
+      <progress id="bar" aria-labelledby="count"></progress>
+      <div id="words"></div>
+      <form id="add"><input id="add-word" placeholder="Add a Pāli word" aria-label="Add a Pāli word" autocomplete="off"><button type="submit">Add</button></form>
+    </section>
+  </div>
+  <form id="form">
+    <h2 id="word"></h2>
+    <p class="soft" id="info"></p>
+    <div id="opts" role="radiogroup" aria-labelledby="word"></div>
+    <label class="tick"><input type="checkbox" id="context"> Depends on context (say how in the note)</label>
+    <label>Note <textarea id="note" rows="2"></textarea></label>
+    <div class="tools">
+      <button id="go" type="submit">Submit, next word</button>
+      <button type="button" id="skip">Skip</button>
+      <button type="button" id="back">Back</button>
+      <button type="button" id="off">Take off the list</button>
+    </div>
+    <p id="msg" role="alert"></p>
+    <div id="examples"></div>
+  </form>
+</main>
+<footer>
+  Your list and choices stay in this browser and are sent nowhere. Save a file to keep them safe or to move them.
+  Renderings: Bhikkhu Bodhi; Bhikkhu Sujato (SuttaCentral); Ajahn Geoff, Ṭhānissaro Bhikkhu (dhammatalks.org);
+  Digital Pāḷi Dictionary (dpdict.net). ×N is the number of lines where that English stands for the word.
+  English of the example lines: Bhikkhu Bodhi (SN, AN, Snp), Bhikkhu Ñāṇamoli and Bhikkhu Bodhi (MN), Maurice Walshe (DN), © Wisdom Publications.
+</footer>
+</body>
+</html>

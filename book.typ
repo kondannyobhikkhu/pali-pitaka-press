@@ -1,0 +1,147 @@
+// The dense layout of tex/dense.tex + tex/preview_style.tex in Typst. Builds a book from one or more suttas.
+// The one layout: the page (app.js) and PaliPrint both use this file.
+// The texts: /data/book.json. Inputs, all strings: eng=yes|no paper=letter|a4 fold=yes|no (half-size pages for a booklet)
+// pali=11 english=9 (sizes) font spacing=x-tight|tight|normal title sub refs (cover; empty: the sutta's own)
+// contents=yes|no start=page|on (each sutta on a new page) own=yes (the reader's own English)
+#let get(k, d) = sys.inputs.at(k, default: d)
+#let P = float(get("pali", "11")) * 0.99626pt        // TeX's pt is a little smaller
+#let E = float(get("english", "9")) * 0.99626pt
+#let font = get("font", "EB Garamond")
+#let with-eng = get("eng", "yes") == "yes"
+#let sheet = if get("paper", "letter") == "a4" { (210mm, 297mm) } else { (8.5in, 11in) }
+#let (W, H) = if get("fold", "no") == "yes" { (sheet.at(1) / 2, sheet.at(0)) } else { sheet }
+#let suttas = json("/data/book.json")                   // [(p: a Pāli entry, e: its English entry or none)]
+#let contents = get("contents", "no") == "yes"
+
+#let up = 0.8
+#let down = 0.23
+#let L = if with-eng { E } else { P }                 // the size of a pair's last line
+
+// ---- spacing: x-tight (the user's 2018 booklet), normal (usual book setting), tight = exactly halfway between them
+#let folded = get("fold", "no") == "yes"
+#let x-tight = (
+  line: 1.03,                                         // line spacing, x font size
+  in-pair: 0.09, pair: 0.24,                          // added between Pāli and its English, and between pairs, x Pāli size
+  side: 0.41in, top: 0.28in, bottom: 0.4in,           // margins; bottom: to the last line of text
+  number: 11pt,                                       // from the last line down to the page number
+  above: 8pt, below: 3.6pt)                           // around a sutta's heading
+#let normal = (
+  line: 1.2, in-pair: 0.12, pair: 0.55,
+  side: if folded { 0.7in } else { 1in }, top: if folded { 0.65in } else { 0.9in }, bottom: if folded { 0.8in } else { 1in },
+  number: 24pt, above: 18pt, below: 7pt)
+#let share = ("x-tight": 0, tight: 0.5, normal: 1).at(get("spacing", "x-tight"))
+#let sp = x-tight.pairs().map(((k, v)) => (k, v + (normal.at(k) - v) * share)).to-dict()
+
+#let shrink = 0.6pt                                   // as TeX's: gaps start this much smaller, then fill the page
+#let lead = sp.line - up - down                       // between the lines of one text, x its size
+#let in-pair = sp.line * E + sp.in-pair * P - down * P - up * E
+#let gap = (sp.line + sp.pair) * P - up * P - down * L - shrink
+#set text(font: font, size: P, top-edge: up * 1em, bottom-edge: -down * 1em, hyphenate: false, lang: "en")
+#set par(leading: lead * P, spacing: 0pt, justify: false, linebreaks: "simple")
+#set block(spacing: 0pt)
+#set page(width: W, height: H, margin: (x: sp.side, top: sp.top - gap, bottom: sp.bottom - down * L),
+  footer-descent: 0pt,
+  footer: context {
+    let n = counter(page).get().first()
+    if n > 1 and n < counter(page).final().first() {
+      v(sp.number - down * L)
+      align(if calc.odd(n) { right } else { left }, text(size: 9pt, top-edge: "baseline", str(n)))
+    }
+  })
+
+#let eng(s) = pad(left: 14pt, { set par(leading: lead * E); set text(size: E); s })
+#let unmark(s) = s.replace(regex("[¶¦]"), "")
+#let pair(p, e, space) = {
+  let body = {
+    v(space)
+    if p != "" { text(size: P, p); parbreak() }
+    if p != "" and e != "" { v(in-pair) }
+    if e != "" { eng(e) }
+  }
+  // a pair stays on one page, unless it is so long that moving it would leave a big hole
+  if p.len() + e.len() < 400 { block(width: 100%, breakable: false, body) } else {
+    layout(area => {
+      let tall = measure(block(width: area.width, body)).height > (H - sp.top - sp.bottom) / 4
+      block(width: 100%, breakable: tall, body)
+    })
+  }
+}
+
+// Pāli alone: VRI's own paragraphs (¶) and verse lines (¦), running on from page to page
+#let running(lines) = {
+  let first = true
+  for para in lines.filter(l => l != "").join(" ").split("¶") {
+    let rows = para.split("¦").map(x => x.trim()).filter(x => x != "")
+    if rows.len() == 0 { continue }
+    let space = if first { 0pt } else { gap }
+    if not first { v(1fr, weak: true) }
+    first = false
+    set text(size: P)
+    if rows.len() > 1 {                                 // a verse
+      block(width: 100%, breakable: rows.len() > 8, { v(space); pad(left: 14pt, rows.join(linebreak())) })
+    } else if rows.first().len() < 90 and rows.first().find(regex("[.,;?!…”’–-]")) == none {      // VRI's heading inside a sutta
+      block(width: 100%, sticky: true, { v(space + 0.3 * P); text(weight: 600, rows.first()) })
+    } else {
+      block(width: 100%, { v(space); rows.first() })
+    }
+  }
+}
+
+// cover
+#let own(k, d) = { let v = get(k, ""); if v != "" { v } else { d } }
+// Cinzel lacks the dotted letters: letter + dot, as \dotbelow and \dotabove in tex/preamble.tex
+#let below = (ṭ: "t", ḍ: "d", ṇ: "n", ḷ: "l", Ṭ: "T", Ḍ: "D", Ṇ: "N", Ḷ: "L")
+#let above = (ṁ: "m", ṅ: "n", Ṁ: "M", Ṅ: "N")
+#let dotted(c, dy) = box({ c; place(center + bottom, dy: dy, box(".")) })
+#let cinzel(size, s) = text(font: "Cinzel", size: size, for c in s.clusters() {
+  if c in below { dotted(below.at(c), 0.27em) } else if c in above {
+    dotted(above.at(c), if c in "ṁṅ" { -0.68em } else { -0.8em })
+  } else { c }
+})
+#let first = suttas.first()
+#page(footer: none, align(center, {
+  v(30%)
+  cinzel(25pt, own("title", if suttas.len() == 1 { first.p.title } else { "Suttas" })); v(16pt)
+  let sub = own("sub", if with-eng and suttas.len() == 1 and first.e != none { first.e.title } else { "" })
+  if sub != "" { cinzel(14pt, sub); v(16pt) }
+  cinzel(13pt, own("refs", suttas.map(s => s.p.ref).join(", ")))
+}))
+
+#show heading: it => it.body
+#if contents {
+  set text(size: 10pt)
+  show outline.entry: it => block(above: 3pt, below: 0pt, link(it.element.location(), it.element.supplement + box(width: 1fr, repeat(gap: 3pt)[.]) + " " + it.page()))
+  text(size: 12pt, weight: 600)[Contents]; v(6pt)
+  outline(title: none)
+  v(100000fr)
+  pagebreak()
+}
+
+#for (k, s) in suttas.enumerate() {
+  let new = get("start", "on") == "page"
+  let name = if s.p.title == "" { s.p.ref } else { s.p.title + ", " + s.p.ref }
+  let both = with-eng and s.e != none
+  if k > 0 { if new { v(100000fr); pagebreak() } else { v(1fr, weak: true) } }
+  block(breakable: false, sticky: true, {
+    v(gap + if k > 0 and not new { sp.above } else { 0pt })
+    heading(supplement: name, text(size: 12pt, weight: 600, name)); parbreak()
+    if both and s.e.title != "" { v(lead * E); eng(s.e.title) }
+    v(sp.below)
+  })
+  if both {
+    for (i, p) in s.p.lines.enumerate() {
+      if i > 0 { v(1fr, weak: true) }                   // weak: gone at the foot of a page, so the text reaches it
+      pair(unmark(p), s.e.lines.at(i), if i > 0 { gap } else { 0pt })
+    }
+  } else { running(s.p.lines) }
+}
+#v(100000fr)
+#pagebreak()
+#align(center + horizon, text(size: 8pt, {
+  set par(spacing: 6pt)
+  [Pāli: Chaṭṭha Saṅgāyana Tipiṭaka (Vipassana Research Institute).]
+  if with-eng {
+    for src in suttas.filter(s => s.e != none).map(s => s.e.source).filter(x => x != "").dedup() { parbreak(); src }
+    if get("own", "no") != "yes" { parbreak(); [For personal study; not for distribution.] }
+  }
+}))
