@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Pali Issues · Pali Piṭaka Press</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Garamond;src:local("EB Garamond"),url(fonts/EBGaramond-Regular.otf)}@font-face{font-family:Garamond;font-weight:600;src:local("EB Garamond SemiBold"),url(fonts/EBGaramond-SemiBold.otf)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#1b1a19);--panel:light-dark(#fff,#252322);--ink:light-dark(#23211f,#ece8e3);--soft:light-dark(#6a6560,#a9a29a);--line:light-dark(#dad7d2,#403c39);--accent:light-dark(#8c3b1d,#e08a62);
+--pali:light-dark(#77706a,#9c948c);--sup:light-dark(#00796b,#4cc4b2);--eng:light-dark(#3458a8,#8fb0f5);--mk:light-dark(#ffdf7a,#7a5a00);--bad:light-dark(#b3261e,#ff8a7a)}
+*{box-sizing:border-box;min-width:0}h1,h2,h3{font-variant-numeric:lining-nums}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.42 Garamond,"EB Garamond",Georgia,serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:0 max(3vw,16px) 80px}
+h1{font-size:34px;line-height:1.15;margin:32px 0 18px;font-weight:600}h2{font-size:27px;line-height:1.2;margin:56px 0 8px;font-weight:600}h3{font-size:21px;margin:32px 0 6px;font-weight:600}p{max-width:68ch;margin:0 0 14px}
+button,input,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:6px 14px}button{cursor:pointer;min-height:40px}button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[role=tablist]{display:flex;gap:28px;border-bottom:1px solid var(--line)}[role=tab]{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 2px;font-size:22px;color:var(--soft)}[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.soft,small{color:var(--soft)}small{font-size:16px}
+.sup{color:var(--sup)}.eng{color:var(--eng)}mark{background:var(--mk);color:inherit;border-radius:2px;padding:0 1px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0}.key span::before{content:"";display:inline-block;width:13px;height:13px;margin-right:7px;border-radius:2px;background:var(--c);vertical-align:-1px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+#steps{counter-reset:s}#steps button:not(#play){counter-increment:s}#play{margin-left:12px;color:var(--accent)}#steps button:not(#play)::before{content:counter(s) ". "}
+#say{min-height:3em}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px}#pass{height:470px;overflow:auto}#pass .ln{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:0 16px;padding:3px 0}#pass .ln.one{grid-template-columns:72px minmax(0,1fr)}#pass .at{color:var(--soft);font-size:15px;white-space:nowrap}
+#pass .page{max-width:56ch;margin:auto}#pass .page p{margin:0}#pass .page .e{font-size:15px;margin-bottom:7px}
+#count div{margin-bottom:18px}#count b{display:block;font-size:30px;line-height:1.1;font-weight:600;font-variant-numeric:lining-nums tabular-nums}#count i{display:block;height:10px;border-radius:2px;background:var(--c);margin-top:6px;transition:width .5s}
+#sky{display:block;width:100%;height:auto}#sky rect{transition:y .5s,height .5s,opacity .4s}#sky text,#map text{fill:var(--soft);font-size:15px}
+.scroll{overflow-x:auto}#map{display:block;min-width:940px;width:100%;height:auto}#map .n rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5}#map .n .t{fill:var(--ink);font-size:19px;font-weight:600}#map path{fill:none;stroke:var(--line);stroke-width:2}
+#map.pick .n:not(.on),#map.pick path:not(.on){opacity:.28}#map .n.on rect{stroke:var(--accent);stroke-width:2.5}#map path.on{stroke:var(--accent);stroke-width:3;stroke-dasharray:9 6;animation:go 1s linear infinite}@keyframes go{to{stroke-dashoffset:-15}}
+#what{margin:14px 0 0;padding-left:26px;min-height:8.7em}#what li{max-width:75ch;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:lining-nums}th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}th{font-weight:600}
+.fill td{min-width:112px}.fill i{display:block;height:12px;border-radius:2px;background:color-mix(in srgb,var(--c) 18%,transparent);overflow:hidden;margin-bottom:3px}.fill i b{display:block;height:100%;background:var(--c);min-width:var(--m,0)}
+.once{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.once .uses{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 4px}.once .uses i{width:15px;height:15px;border-radius:2px;background:var(--sup)}
+.bar{display:flex;height:34px;margin:6px 0 4px}.bar i{background:var(--c)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-size:20px}details>div{padding:0 0 18px}
+code,pre{font:15px/1.55 "JetBrainsMono Nerd Font",ui-monospace,monospace}code{overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin:8px 0}
+.rev{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:36px;align-items:start}#card{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+#card h3{margin:0 0 6px;font-size:23px}#card .ps{border-top:1px solid var(--line);padding:10px 0}#card .ps p{margin:0 0 5px}#card textarea{width:100%;min-height:74px;margin:8px 0}#card .lab{color:var(--soft);font-size:16px;display:block}
+.qs{list-style:none;margin:0;padding:0}.qs li{border-top:1px solid var(--line)}.qs button{display:grid;grid-template-columns:32px 1fr auto;width:100%;text-align:left;background:none;border:0;padding:10px 0;border-radius:0}.qs button:hover{color:var(--accent)}.qs b{font-weight:600}
+.f{background:none;border:0;padding:2px 4px;margin:-2px -4px;min-height:32px;text-align:left;border-radius:3px}.f:hover{background:var(--panel);outline:1px solid var(--accent)}.f[aria-pressed=true]{background:var(--ink)}.f[aria-pressed=true] mark{background:none;text-decoration:underline}
+.num{color:var(--soft);font-size:15px}.ok::after{content:" ✓";color:var(--sup);font-weight:700}.no::after{content:" ✗";color:var(--bad);font-weight:700}.said::after{content:" ✎";color:var(--accent)}.nw{color:var(--accent);font-size:15px;white-space:nowrap}
+#tools{position:sticky;top:0;background:var(--bg);padding:10px 0;margin:0;border-bottom:1px solid var(--line);z-index:1}#find{width:190px}
+.same{columns:2;column-gap:32px;padding:0;list-style:none}.same li{break-inside:avoid;margin-bottom:4px}
+#close{display:none}
+@media(max-width:1000px){.rev,.grow{grid-template-columns:minmax(0,1fr)}#count{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#card{position:fixed;inset:auto 0 0 0;max-height:62vh;border-radius:10px 10px 0 0;box-shadow:0 -4px 24px #0004;z-index:3}#card.idle{display:none}#close{display:inline-block}}
+@media(max-width:640px){.once{grid-template-columns:1fr}.same{columns:1}#pass .ln,#pass .ln.one{grid-template-columns:1fr}#tools{position:static}.ls .ch{display:none}h1{font-size:28px}[role=tab]{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+#jump{display:flex;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0}#jump a{color:var(--accent)}.chips{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px}h2,h3{scroll-margin-top:12px}
+</style><link rel="stylesheet" href="dev.css">
+<script src="look.js"></script>
+</head><body data-reader="reader.html">
+<div id="site"><strong>Pali Piṭaka Press</strong>
+<nav aria-label="Pages"><a href="reader.html">Reader</a><a href="ai.html">AI</a><a href="./">Books</a><a href="pali-issues.html" aria-current="page">Development</a></nav>
+<button type="button" id="look"></button></div>
+<nav class="sub" aria-label="Development"><a href="pali-issues.html" aria-current="page">Pali Issues</a><a href="technical.html">Technical Details</a></nav>
+<main>
+<h1>Pali Issues</h1>
+<p>Where the VRI edition abbreviates with …pe…, we have written the passage out from the place where VRI gives it in full. This covers the Majjhima, and the Aṅguttara apart from its long repetition series. Often a word had to change its ending to fit. We would like those changes checked, and the decisions we made about what a mark stands for. SN 12.63 has been written out as well.</p>
+<nav id="jump" aria-label="On this page"><a href="#q">Questions</a><a href="#decisions">Peyyāla decisions</a><a href="#changes">Changes of ending</a><a href="#nowhere">Words VRI does not print</a><a href="#how">How passages were written out</a></nav>
+<div class="key"><span style="--c:var(--sup)">supplied, not printed there</span><span style="--c:var(--mk)">the ending that was changed</span></div>
+<div class="rev"><div>
+<h2 id="q" style="margin-top:24px">Questions</h2><p>Places where we are unsure. Choose one to see the passage.</p><ol id="qs" class="qs"></ol>
+<h2 id="decisions">Peyyāla decisions</h2><p>What we took an abbreviation to stand for, where it was not plain.</p><ol id="ds" class="qs"></ol>
+<h2 id="changes">Changes of ending</h2><p id="changes-say"></p>
+<div class="row" id="tools"><input id="find" type="search" placeholder="Find a word or number" aria-label="Find a word or number"><button data-f="all" aria-pressed="true">All</button><button data-f="nw">Not in VRI</button><button data-f="open">Not yet marked</button><button data-f="no">Wrong</button><button id="save" disabled>Save my review</button></div>
+<div id="list"></div>
+<h2 id="nowhere">Words VRI does not print</h2><p id="nowhere-say"></p><div id="forms"></div>
+</div>
+<aside id="card" class="box idle" aria-live="polite"><p class="soft" style="margin:0">Choose a question or a word. Its passage appears here, and you can mark it and write a note. When you are done, press “Save my review” and send us the file.</p></aside></div>
+<h2 id="how">How passages were written out</h2>
+<table><tbody>
+<tr><th>Repeated unchanged</th><td>ghānaviññeyyā gandhā <span class="sup">iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā</span></td><td>MN 145. The words given for the eye are repeated as they are.</td></tr>
+<tr><th>Repeated with a new ending</th><td>vedanā <span class="sup">nicc<mark>ā</mark> vā anicc<mark>ā</mark> vā”ti?</span></td><td>MN 22. From rūpaṁ niccaṁ vā aniccaṁ vā.</td></tr>
+<tr><th>Opening words returned</th><td><span class="sup">santi kho, puṇṇa,</span> manoviññeyyā dhammā</td><td>MN 145. VRI drops the opening after the first item, without a mark.</td></tr>
+<tr><th>Taken from another sutta</th><td>bhikkhu vivicceva kāmehi <span class="sup">vivicca akusalehi dhammehi …</span></td><td>MN 119, from MN 39. The jhānas, the training and other stock passages.</td></tr>
+</tbody></table>
+<h3>Not written out</h3><p>Suttas in long repetition series, and suttas that differ from the one before only in a name or a word, stay as VRI prints them. The Dīgha, Khuddaka and Saṁyutta are still as printed, except SN 12.63.</p>
+<h3>How complete the list is</h3><p>For MN 1, 3–10, 21, 22, 119 and 145, and AN 6.63 and 10.60, the changes were found by comparing passages, not from a record made at the time. A change is most likely to be missing from the list in these.</p>
+<details><summary id="same-say"></summary><div><p>One word stands for another with the same ending, a form of address changes, or only the spelling differs.</p><ul class="same" id="same"></ul></div></details>
+</main>
+<script src="pali-issues-data.js"></script><script src="pali-issues.js"></script><script src="jump.js"></script>
+</body></html>

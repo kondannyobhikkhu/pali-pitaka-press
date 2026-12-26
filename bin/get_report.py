@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""report.html, report.js, report-data.js: the site's copy of the report made in ../PaliTexts/docs (data_report.*). Puts the site's bar on top, turns drive paths into
-links to the repositories, and leaves out the programs that are not part of this project. Stops if the report no longer has the text it looks for. usage: get_report.py"""
+"""The two pages under Development, copied from ../PaliTexts/docs: pali-issues (.html, .js, -data.js), for a reader who knows Pali and nothing of the rest, and technical (the
+same three). Puts the site's bar on top; in the technical one it turns drive paths into links to the repositories and leaves out the programs that are not part of this project.
+Stops if a page no longer has the text it looks for, or if something technical is in Pali Issues. usage: get_report.py"""
 import re
 import sys
 from pathlib import Path
@@ -18,29 +19,46 @@ def change(name, s, pairs):
     return s
 
 
-def bar():
+TABS = [('pali-issues', 'Pali Issues'), ('technical', 'Technical Details')]
+
+
+def bar(page):
     s = (ROOT / 'plan.html').read_text()
-    s = s[s.index('<div id="site">'):s.index('</nav>', s.index('<nav class="sub"')) + 6]
-    here = ' aria-current="page"'
-    return change('plan.html', s, [(f'<a href="plan.html"{here}>', '<a href="plan.html">'), ('<nav class="sub" aria-label="Development"><a href="report.html">', f'<nav class="sub" aria-label="Development"><a href="report.html"{here}>')])
+    s = s[s.index('<div id="site">'):s.index('<nav class="sub"')]
+    return s + '<nav class="sub" aria-label="Development">' + ''.join(
+        f'<a href="{p}.html"{" aria-current=" + chr(34) + "page" + chr(34) if p == page else ""}>{t}</a>' for p, t in TABS) + '</nav>'
+
+
+def site(src, name, title):
+    """the parts every page needs: policy, title, bar, scripts"""
+    page = (SRC / f'{src}.html').read_text()
+    page, n = re.subn(r'<nav class="sub".*?</nav>\n?', '', page, flags=re.S)
+    if n != 1:
+        sys.exit(f'{src}.html: {n} bars of its own, not one')
+    page = re.sub(r'(?:nav)?\.sub(?![\w-])[^{}]*\{[^}]*\}', '', page)  # the style of its own bar
+    return change(f'{src}.html', page, [
+        (f'<title>{title}</title>', f'''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>{title} · Pali Piṭaka Press</title><link rel="icon" href="data:,">'''),
+        ('</head>', '<link rel="stylesheet" href="dev.css">\n<script src="look.js"></script>\n</head>'),
+        ('<body>', '<body data-reader="reader.html">\n' + bar(name)),
+        (f'src="{src}_data.js"', f'src="{name}-data.js"'), (f'src="{src}.js"', f'src="{name}.js"')])
 
 
 def main():
-    page, js, data = ((SRC / f'data_report{x}').read_text() for x in ('.html', '.js', '_data.js'))
+    out = {}
+    out['pali-issues.html'] = change('pali_issues.html', site('pali_issues', 'pali-issues', 'Pali Issues'), [
+        ('src="pali-issues.js"></script>', 'src="pali-issues.js"></script><script src="jump.js"></script>')])
+    out['pali-issues.js'] = (SRC / 'pali_issues.js').read_text()
+    page = site('technical_details', 'technical', 'Technical Details')
     page = re.sub(r'<code>~/PaliTexts/([^<]*)</code>', rf'<a href="{GH}PaliTexts">PaliTexts</a> <code>\1</code>', page)
     i = page.index('<details><summary>Keys in pvim')
     page = page[:i] + page[page.index('</details>', i) + 11:]
-    page = change('data_report.html', page, [
-        ('<title>Sutta data report</title>', '''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
-<title>Report · Pali Piṭaka Press</title><link rel="icon" href="data:,">'''),
-        ('</head>', '<link rel="stylesheet" href="dev.css">\n<script src="look.js"></script>\n</head>'),
-        ('<body>', '<body data-reader="reader.html">\n' + bar()),
+    out['technical.html'] = change('technical_details.html', page, [
         ('<code>~/pali-pitaka-press/</code>', f'<a href="{GH}pali-pitaka-press">pali-pitaka-press</a>'),
         ('let pvim show a repeated passage always', 'let a program show a repeated passage always'),
         ('<summary>Where the files are</summary><div class="scroll">', '<summary>Where the files are</summary><div class="scroll"><p>The PaliTexts repository is private; the one of the website is public.</p>'),
-        ('src="data_report_data.js"', 'src="report-data.js"'), ('src="data_report.js"', 'src="report.js"')])
-    js = change('data_report.js', js, [
-        ('data_report.html: tabs', 'report.html (copied by bin/get_report.py): tabs'), ('data_report_data.js (bin/data_report.py)', 'report-data.js'),
+        ('</main>', '<p><a href="plan.html">The plan of this website</a></p>\n</main>')])
+    js = change('technical_details.js', (SRC / 'technical_details.js').read_text(), [
         ('pvim, the Reader and the books all put', 'The Reader and the books put'),
         (" pvim: [900, 10, 'pvim', 'read, correct, approve'], print: [900, 105, 'PaliPrint', 'previews and booklets'],", ''),
         ("'pali-pvim', 'pey-pvim', 'bbl-pvim', 'pali-print', 'pey-print', 'bbl-print', ", ''),
@@ -49,17 +67,23 @@ def main():
         ("'pvim and PaliPrint show it at once, the website after the next JSON.', 'If that sutta", "'The website shows it after the next JSON.', 'If that sutta"),
         ("'pvim and PaliPrint show it at once, the website after the next JSON.', 'If the sutta", "'The website shows it after the next JSON.', 'If the sutta"),
         ('You press <leader>r in pvim, and the peyyāla file records it.', 'The peyyāla file records it.'),
-        ('  line ${t.line} in pvim', '  line ${t.line} of the file'), ('${reader}?review#', '${reader}#')])
+        ('The page technical_details.html', 'The page technical.html')])
     js = re.sub(r" pvim print(?= )", '', js)
     js = re.sub(r"(?: \w+-(?:pvim|print))+(?=[ '])", '', js)
     js = js.replace("'pey pvim json", "'pey json")
-    for name, s in (('report.html', page), ('report.js', js), ('report-data.js', data)):
-        left = re.findall(r'.{0,40}(?:pvim|PaliPrint|PPP|~/|/home/).{0,40}', s)
+    out['technical.js'] = js
+    for src, name in (('pali_issues', 'pali-issues'), ('technical_details', 'technical')):
+        out[f'{name}-data.js'] = (SRC / f'{src}_data.js').read_text().replace('Made by bin/', 'Made in the PaliTexts repository, by bin/', 1)
+    for name, s in out.items():
+        words = r'pvim|PaliPrint|PPP|~/|/home/'
+        if name.startswith('pali-issues') and not name.endswith('.js') or name == 'pali-issues-data.js':  # nothing technical for the reviewer (user, 2026-12-26)
+            words += r'|JSON|json|repositor|GitHub|github|[a-z]\.txt'
+        left = re.findall(rf'.{{0,40}}(?:{words}).{{0,40}}', s.split('\n', 1)[1])
         if left:
             sys.exit(f'{name}: still there: {left[:3]}')
-    for name, s in (('report.html', page), ('report.js', js), ('report-data.js', data.replace('Made by bin/data_report.py', 'Made in the PaliTexts repository, by bin/data_report.py', 1))):
+    for name, s in out.items():
         (ROOT / name).write_text(s)
-    print('report.html, report.js, report-data.js')
+    print(*out)
 
 
 if __name__ == '__main__':

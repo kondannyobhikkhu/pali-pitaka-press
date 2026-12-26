@@ -1,4 +1,4 @@
-/* the two Development pages (report.html, plan.html) have styles of their own; this is only the bar at the top, as on the other pages (style.css) */
+/* the pages under Development (pali-issues.html, technical.html, plan.html) have styles of their own; this is only the bar at the top, as on the other pages (style.css) */
 @font-face { font-family: Garamond; src: url(fonts/EBGaramond-Regular.otf); }
 @font-face { font-family: Garamond; font-weight: 600; src: url(fonts/EBGaramond-SemiBold.otf); }
 @font-face { font-family: Cinzel; src: url(fonts/Cinzel-Regular.ttf); }
@@ -16,3 +16,21 @@ nav.sub { display: flex; gap: .4rem; padding: .7rem 1.4rem; border: 0; }
 .sub a { color: var(--soft); text-decoration: none; padding: .25rem .9rem; border: 1px solid var(--line); border-radius: 5px; }
 .sub a:hover { border-color: var(--accent); }
 .sub a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+main a{color:var(--accent)}
+@media (max-width: 640px) { main .ls { font-size: 16px; } main .ls :is(td, th) { overflow-wrap: anywhere; } main .ls td:first-child { overflow-wrap: normal; } }
+
+/* Pali Issues: the sections stay in view (jump.js), and the scroll bar is always there to drag */
+main #jump { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: nowrap; gap: .3rem; align-items: center; margin: 0 0 14px; padding: 8px 0; background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+main #jump > * { flex: none; }
+main #jump a { color: var(--soft); text-decoration: none; white-space: nowrap; padding: 6px 12px; border-radius: 5px; }
+main #jump a:hover { color: var(--accent); }
+main #jump a[aria-current] { color: var(--ink); background: var(--panel); box-shadow: inset 0 -3px var(--accent); }
+main #top { position: sticky; right: 0; margin-left: auto; white-space: nowrap; }
+main h2[id] { scroll-margin-top: calc(var(--jump, 60px) + 12px); }
+main #tools { top: var(--jump, 60px); }
+@media (min-width: 1001px) { main #card { top: calc(var(--jump, 60px) + 12px); max-height: calc(100vh - var(--jump, 60px) - 28px); } }
+::-webkit-scrollbar { width: 16px; height: 12px; }
+::-webkit-scrollbar-track { background: light-dark(#e9e7e3, #252322); }
+::-webkit-scrollbar-thumb { background: light-dark(#97908a, #7d756e); border: 3px solid light-dark(#e9e7e3, #252322); border-radius: 8px; min-height: 48px; }
+::-webkit-scrollbar-thumb:hover { background: light-dark(#8c3b1d, #e08a62); }
+#jump::-webkit-scrollbar { display: none; }

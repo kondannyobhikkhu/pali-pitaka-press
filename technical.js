@@ -1,22 +1,9 @@
-// The page report.html (copied by bin/get_report.py): tabs, the growing sutta, the map, the review list. All figures and passages come from report-data.js.
-// On a site with a Reader, <body data-reader="reader.html"> adds a link to the sutta beside each passage.
+// The page technical.html: the growing sutta, the map, the figures. Data: technical_details_data.js (bin/data_report.py).
 (() => {
 const $ = id => document.getElementById(id), D = DATA, F = D.figures, G = D.grown, fmt = n => n.toLocaleString('en');
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 const svg = (tag, attrs, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; };
 const colour = (e, c) => { e.style.setProperty('--c', `var(--${c})`); return e; };
-
-// ---- tabs; #technical or #pali in the address opens one
-const tabs = ['pali', 'technical'];
-function tab(name, focus) {
-  for (const t of tabs) { const on = t === name; $('p-' + t).hidden = !on; $('t-' + t).setAttribute('aria-selected', on); $('t-' + t).tabIndex = on ? 0 : -1; if (on && focus) $('t-' + t).focus(); }
-}
-for (const t of tabs) {
-  $('t-' + t).onclick = () => { tab(t); history.replaceState(null, '', '#' + t); };
-  $('t-' + t).onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const n = tabs.find(x => x !== t); tab(n, true); history.replaceState(null, '', '#' + n); } };
-}
-const here = () => tab(tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'pali');
-addEventListener('hashchange', here); here();
 
 // ---- text with ⟦supplied⟧ words, and words to mark
 function rich(text, marks = [], all = false) {
@@ -117,71 +104,4 @@ for (const s of G.stored) $('once').append(el('div', { className: 'box' }, ...s.
 const st = tot('stored'), ad = tot('added');
 $('saved').append(...[[st, `${fmt(st)} lines are stored in passages`], [ad, `${fmt(ad)} lines are added when everything is shown`]].map(([v, t]) => { const i = colour(el('i'), 'sup'); i.style.width = v / ad * 100 + '%'; return el('div', {}, el('div', { className: 'bar' }, i), el('span', { textContent: t })); }));
 $('made').textContent = `Figures of ${D.made}. bin/data_report.py makes them again from the files.`;
-
-// ---- Pāli: the review
-const R = D.review, KEY = 'report-review';
-let marks = {}, now = null, filter = 'all';
-try { marks = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { /* private window */ }
-const idOf = x => String(x.id ?? x.n), word = x => x.new.join(''), state = x => { const m = marks[idOf(x)]; return !m ? '' : m.ok === true ? 'ok' : m.ok === false ? 'no' : 'said'; };
-const form = x => [x.new[0], x.new[1] ? el('mark', { textContent: x.new[1] }) : '', x.new[2]];
-const oldOf = x => x.old ?? R.groups[x.g].heads[x.col][0], changeOf = x => x.ch ?? R.groups[x.g].heads[x.col][1];
-const button = x => el('button', { type: 'button', className: `f ${state(x)}`, ariaPressed: String(now === x), onclick: () => open(x) }, ...form(x));
-const verbs = R.groups.length - 1, nouns = R.items.filter(x => x.g !== verbs).length;
-$('changes-say').textContent = `${nouns} changes of declension and ${R.items.length - nouns} of the verb. Each is listed once, however often it occurs. “Not in VRI” means that VRI prints the form nowhere, so only grammar supports it.`;
-const table = xs => el('table', { className: 'ls' }, el('thead', {}, el('tr', {}, ...['No.', 'Copied from', 'Written here', 'Change'].map((t, i) => el('th', { textContent: t, className: i === 3 ? 'ch' : '' })))), el('tbody', {}, ...xs.map(x =>
-  el('tr', {}, el('td', { className: 'num', textContent: x.n }), el('td', { textContent: oldOf(x) }), el('td', {}, button(x), x.nw ? el('span', { className: 'nw', textContent: ' not in VRI' }) : null), el('td', { className: 'ch', textContent: changeOf(x) })))));
-function matrix(g, xs) {
-  const names = [...new Set(xs.map(x => x.row))];
-  return el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { textContent: 'for' }), ...g.heads.map(([w, c]) => el('th', {}, w, el('br'), el('small', { textContent: c }))))), el('tbody', {}, ...names.map(r =>
-    el('tr', {}, el('th', { textContent: r }), ...g.heads.map((_, c) => el('td', {}, ...xs.filter(x => x.row === r && x.col === c).map(x => el('div', {}, button(x), el('span', { className: 'num', textContent: ` ${x.n}` }), x.nw ? el('span', { className: 'nw', textContent: ' not in VRI' }) : null)))))))));
-}
-const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-function draw() {
-  $('qs').replaceChildren(...R.questions.map(q => el('li', {}, el('button', { type: 'button', className: state(q), onclick: () => open(q) }, el('span', { className: 'num', textContent: q.id }), el('b', { textContent: q.t })))));
-  const f = plain($('find').value.trim()), pass = { all: () => true, nw: x => x.nw, open: x => !state(x), no: x => state(x) === 'no' }[filter];
-  const xs = R.items.filter(x => pass(x) && (!f || (/^\d+$/.test(f) ? String(x.n) === f : plain(word(x)).includes(f) || plain(oldOf(x)).includes(f))));
-  $('list').replaceChildren(...(f || filter !== 'all' ? [el('p', { className: 'soft', textContent: xs.length === 1 ? '1 change' : `${xs.length} changes`, style: 'margin-top:14px' }), xs.length ? table(xs) : ''] :
-    R.groups.flatMap((g, i) => { const mine = xs.filter(x => x.g === i); return [el('h3', { textContent: g.t }), g.intro ? el('p', { textContent: g.intro }) : '', g.heads ? matrix(g, mine) : table(mine)]; })));
-  $('save').disabled = !Object.keys(marks).length;
-}
-const order = [...R.questions, ...R.items];
-function open(x) {
-  const y = scrollY; now = x; draw(); scrollTo(0, y);
-  const q = !!x.id, want = q ? x.w : [word(x)], mine = marks[idOf(x)] ?? {}, at = order.indexOf(x), reader = document.body.dataset.reader;
-  const set = c => { const m = { ...marks[idOf(x)], ...c }; if (m.ok == null && !m.note) delete marks[idOf(x)]; else marks[idOf(x)] = m; try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch { /* private window */ } };
-  const yes = el('button', { type: 'button', textContent: q ? 'Leave it' : 'Right' }), nay = el('button', { type: 'button', textContent: q ? 'Change it' : 'Wrong' });
-  const paint = () => { const ok = marks[idOf(x)]?.ok; yes.ariaPressed = String(ok === true); nay.ariaPressed = String(ok === false); };
-  const press = v => () => { set({ ok: marks[idOf(x)]?.ok === v ? null : v }); paint(); const s = scrollY; draw(); scrollTo(0, s); };
-  yes.onclick = press(true); nay.onclick = press(false); paint();
-  const note = el('textarea', { value: mine.note ?? '', placeholder: q ? 'Your answer' : 'A note, or the right form', ariaLabel: 'Note' });
-  note.oninput = () => { set({ note: note.value.trim() }); $('save').disabled = !Object.keys(marks).length; }; note.onchange = () => draw();
-  const go = d => el('button', { type: 'button', textContent: d < 0 ? 'Previous' : 'Next', disabled: !order[at + d], onclick: () => open(order[at + d]) });
-  const seen = new Set(), show = x.at.map(p => {
-    const t = D.passages[p], hit = t.r.findIndex(r => rich(r, want).some(e => e.querySelector('mark'))), c = Math.max(0, hit), a = Math.max(0, c - 1), b = Math.min(t.r.length, c + (q ? 5 : 2)), uid = p.split('/')[0];
-    if (seen.has(p)) return null; seen.add(p);
-    const same = t.r.length === 1 && !t.r[0].includes('⟦');
-    return el('div', { className: 'ps' }, el('p', {}, el('b', { textContent: `${t.ref}:${t.no}` }), el('small', { textContent: `  line ${t.line} of the file` }), reader ? ' ' : null, reader ? el('a', { href: `${reader}#${uid}`, textContent: 'Open in the Reader' }) : null),
-      same ? el('p', {}, el('span', { className: 'lab', textContent: 'As VRI prints it' }), ...rich(t.p, want)) : null,
-      same ? null : el('p', {}, el('span', { className: 'lab', textContent: 'VRI prints' }), t.p || '(nothing here)'),
-      same ? null : el('div', {}, el('span', { className: 'lab', textContent: 'Written out' }), a ? el('p', { textContent: '…' }) : null, ...t.r.slice(a, b).map(r => el('p', {}, ...rich(r, want))), b < t.r.length ? el('p', { className: 'soft', textContent: `… and ${t.r.length - b} more lines` }) : null),
-      t.before.length ? el('details', {}, el('summary', { textContent: 'Lines before', style: 'font-size:16px;padding:4px 0' }), ...t.before.map(r => el('p', { textContent: r }))) : null);
-  }).filter(Boolean), few = show.slice(0, 3), rest = show.slice(3);
-  const more = rest.length ? el('button', { type: 'button', textContent: `Show ${rest.length} more places` }) : null;
-  if (more) more.onclick = () => more.replaceWith(...rest);
-  $('card').className = 'box';
-  $('card').replaceChildren(el('div', { className: 'row', style: 'margin:0 0 10px' }, go(-1), go(1), el('button', { type: 'button', id: 'close', textContent: 'Close', onclick: () => { $('card').className = 'box idle'; } })),
-    q ? el('h3', { textContent: x.t }) : el('h3', {}, el('span', { className: 'num', textContent: `${x.n}  ` }), ...form(x)), el('p', { textContent: q ? x.x : `Copied from ${oldOf(x)}. ${changeOf(x)}.${x.nw ? ' VRI prints this form nowhere.' : ''}` }),
-    el('div', { className: 'row', style: 'margin:0' }, yes, nay), note, ...few, more ?? '');
-  $('card').scrollTop = 0;
-}
-$('find').oninput = draw;
-for (const b of document.querySelectorAll('[data-f]')) b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
-$('save').onclick = () => {
-  const out = order.filter(x => marks[idOf(x)]).map(x => { const m = marks[idOf(x)]; return { no: x.id ?? x.n, what: x.t ?? `${oldOf(x)} → ${word(x)}`, places: x.at.map(p => `${D.passages[p].ref}:${D.passages[p].no}`), mark: m.ok === true ? (x.id ? 'leave' : 'right') : m.ok === false ? (x.id ? 'change' : 'wrong') : 'note only', note: m.note ?? '' }; });
-  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ report: 'pali-review', date: new Date().toLocaleDateString('sv'), list: D.made, answers: out }, null, 1) + '\n'], { type: 'application/json' })), download: 'my-pali-review.json' });
-  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
-$('same-say').textContent = `Words replaced without a new ending (${R.same.reduce((a, s) => a + s[1].length, 0)})`;
-$('same').append(...R.same.map(([a, b]) => el('li', { textContent: `${a} → ${b.join(', ')}` })));
-draw();
 })();
