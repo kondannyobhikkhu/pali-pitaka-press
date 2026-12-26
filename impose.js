@@ -1,5 +1,5 @@
 // Booklet order: two half-size pages on each side of a sheet, in signatures of `sheets` sheets (0 = all in one fold).
-// Fronts turned left, backs right, so a long-edge flip brings them level (as PaliPrint's make_book.py).
+// Fronts turned left, backs right, so a long-edge flip brings them level.
 import { PDFDocument, degrees } from './vendor/pdf-lib.mjs';
 
 export function sides(n, sheets) {

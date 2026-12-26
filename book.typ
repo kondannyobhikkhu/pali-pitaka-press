@@ -1,5 +1,5 @@
 // The dense layout of tex/dense.tex + tex/preview_style.tex in Typst. Builds a book from one or more suttas.
-// The one layout: the page (app.js) and PaliPrint both use this file.
+// The one layout of the books (app.js).
 // The texts: /data/book.json. Inputs, all strings: eng=yes|no paper=letter|a4 fold=yes|no (half-size pages for a booklet)
 // pali=11 english=9 (sizes) font spacing=x-tight|tight|normal title sub refs (cover; empty: the sutta's own)
 // contents=yes|no start=page|on (each sutta on a new page) own=yes (the reader's own English)

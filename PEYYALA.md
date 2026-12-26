@@ -50,8 +50,8 @@ An entry, on the line where its gap is, and the blocks at the end of the file:
 - A set's own `show` goes before the choice for its kind. If all kinds are off, nothing is restored, whatever `show` says.
 - An entry without a set follows its kind (`first` = all).
 - Default: everything shown, except sets marked `first` because they are very long or tiresome.
-- The rule lives in ONE place, `chosen(data, modes)` in `sutta_data.py` (`modes`: `{'c': 'all', 's': 'first', 'l': 'all'}`); pvim has
-  the same rule in Lua and is tested against it. Call it; do not write it again.
+- The rule lives in ONE place, `chosen(data, modes)` in `sutta_data.py` (`modes`: `{'c': 'all', 's': 'first', 'l': 'all'}`).
+  Call it; do not write it again.
 
 MN 22 is the model: "similes for sensual pleasures" is restored 45 times in the Pāli. It is fully restored, and marked `first`. One setting
 turns the whole passage on or off; the other sets of the sutta are not affected.

@@ -1,4 +1,4 @@
-// The Reader: find a sutta, read it, send it, a group or some of its lines to Books or to the AI page. Keys as in pvim: s n N P, with or without Space before them.
+// The Reader: find a sutta, read it, send it, a group or some of its lines to Books or to the AI page. Keys: s n N P, with or without Space before them.
 import { $, FIELDS, NOTHING, S, add, build, canSet, changed, db, el, fold, hasEnglish, isOn, keep, lineIds, load, loadChosen, loadEnglish, missing, nameOf, outdated, pali, put, recall, search, section, setAll, setAt, setHere,
   shape, shortId, span, takeIn, tally, titleOf } from './texts.js';
 import { review } from './review.js';
