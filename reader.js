@@ -58,11 +58,13 @@ function branch(b) {
   d.ontoggle = () => { if (d.open) { fill(d); marks(); } };
   return d;
 }
+const isOpen = () => !!side.querySelector('details[open]');      // the tree starts closed, and only one that has been opened follows the reading (user, 2026-12-26)
 function drawList() {
   const q = fold($('find').value);
   if (!q) {
+    const was = isOpen();
     side.replaceChildren(...S.index.map(branch));
-    if (now) reveal();
+    if (now && was) reveal();
   } else {
     const found = search(q), shown = found.slice(0, 200);
     side.replaceChildren(...shown.map(leaf));
@@ -151,7 +153,7 @@ function route() {
   if (s === now) return;
   now = s; sel = from = null;
   put('reading', s.id);
-  if (!fold($('find').value)) reveal();
+  if (isOpen()) reveal();
   marks();
   show(true);
   if (document.activeElement !== $('find')) T.focus({ preventScroll: true });
