@@ -213,19 +213,34 @@ export const FIELDS = s => ({ key: s.key, ...(S.ids[s.id][2] ? { rkey: S.ids[s.i
 
 const rows = (x, i, on) => on && x.put?.[i] ? x.put[i].flatMap(r => typeof r === 'string' ? [r] : x.blocks[r.b]) : [x.lines[i]];
 
+/** The short text of a place whose missing words nothing marks (VRI often leaves words out without its …pe…): with “…” where they are missing. Only for show; the stored text stays. */
+export function marked(short, full, where) {
+  if (/…|\.\.\.|(^|\s)pe\./.test(short)) return short;
+  const sign = short.match(/^[¶¦]*/)[0], a = short.slice(sign.length).split(/\s+/).filter(Boolean), b = full.split(/\s+/).filter(Boolean);
+  if (b.length <= a.length) return short;
+  const same = (x, y) => { const f = t => t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, ''); return f(x) === f(y); };
+  let k = 0, z = 0;
+  while (z < a.length && same(a.at(-1 - z), b.at(-1 - z))) z++;
+  while (k < a.length - z && same(a[k], b[k])) k++;
+  const at = k + z === a.length ? k : (where ?? (k > z ? 1 : 0)) ? a.length : 0;            // reworded: at the end where more of the beginning is the same, else at the start
+  return sign + [...a.slice(0, at), '…', ...a.slice(at)].join(' ');
+}
 /** The rows of a sutta or section as they are to be read or printed: {title, source, eng: is there English, rows: [{i: line, id: number at its first row, p, e}]}
  *  partial: English by numbers also where lines are still wanting (the Reader); else a sutta that is not complete has none */
 export function build(s, p, partial) {
   const f = entry(s), l = f?.lines;
   let e = null;
-  if (facing(s)) { if (fits(f, s)) e = { title: f.title, source: f.source, face: f.face, at: i => rows(f, i, isOn(s, i, 'e')) }; }
+  if (facing(s)) { if (fits(f, s)) e = { title: f.title, source: f.source, face: f.face, at: (i, on) => rows(f, i, on) }; }
   else if (l && (partial || !missing(s).length)) {
     const source = { site: () => S.site.source, full: () => S.full.source, own: () => f.source }[S.of(s)]();
-    e = { title: titleOf(s) ?? '', source: source ? `English: ${source.replace(/^English: /, '')}` : 'English: made with an AI from the reader’s own word choices.', at: i => names(s, i, isOn(s, i, 'e')).map(x => l[x] ?? '') };
+    e = { title: titleOf(s) ?? '', source: source ? `English: ${source.replace(/^English: /, '')}` : 'English: made with an AI from the reader’s own word choices.', at: (i, on) => names(s, i, on).map(x => l[x] ?? '') };
   }
   const out = [];
   for (const i of lines(s)) {
-    const on = isOn(s, i, 'p'), P = rows(p, i, on), E = e ? e.at(i) : [], face = on && isOn(s, i, 'e') && e?.face?.[i], got = P.map(x => ({ i, p: x, e: '' }));
+    const on = isOn(s, i, 'p'), P = rows(p, i, on), E = e ? e.at(i, isOn(s, i, 'e')) : [], face = on && isOn(s, i, 'e') && e?.face?.[i];
+    if (!on && canSet(s, i, 'p')) P[0] = marked(P[0] ?? '', rows(p, i, true).join(' '));
+    if (e && !isOn(s, i, 'e') && canSet(s, i, 'e') && (E[0] || !p.lines[i])) E[0] = marked(E[0] ?? '', e.at(i, true).join(' '), P[0]?.startsWith('…') || P[0]?.startsWith('¶…') ? 0 : undefined);
+    const got = P.map(x => ({ i, p: x, e: '' }));
     E.forEach((x, k) => {
       const at = face ? face[k] : k;
       if (!got[at]) got[at] = { i, p: '', e: x }; else got[at].e += (got[at].e && x ? ' ' : '') + x;
