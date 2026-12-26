@@ -33,8 +33,12 @@
     </section>
     <section>
       <h2>Cover</h2>
-      <label>Title <input name="title" autocomplete="off"></label>
-      <label>Second line <input name="sub" autocomplete="off"></label>
+      <div id="cover-text"></div>
+      <p id="cover-state"></p>
+      <details id="cover-edit"><summary>Change the cover</summary>
+        <div id="cover"></div>
+        <div class="buttons"><button type="button" id="cover-add">Add a line</button><button type="button" id="cover-auto" title="Fill in the cover from the book again">Auto</button></div>
+      </details>
     </section>
     <section class="grid">
       <h2>Book</h2>
@@ -52,6 +56,10 @@
       <label id="sig">Signatures <select name="sheets"><option value="0">one, all sheets together</option><option value="3">3 sheets each</option><option value="4">4 sheets each</option><option value="5">5 sheets each</option><option value="6">6 sheets each</option></select></label>
     </section>
     <button id="make" type="submit" disabled>Make the book</button>
+    <div id="tex-kind" role="radiogroup" aria-label="The .tex file">
+      <label><input type="radio" name="texkind" value="book" checked> Formatted book</label>
+      <label title="Only the Pāli and English pairs, to \input in your own LaTeX document"><input type="radio" name="texkind" value="text"> Text only</label>
+    </div>
     <button id="tex" type="button" disabled>Save as .tex (LaTeX)</button>
     <p id="status" role="status"></p>
   </form>

@@ -1,5 +1,11 @@
 // What an AI gets: the word choices with the rules for using them, the form of its answer, and the Pāli. Used by words.js and app.js.
 const today = () => new Date().toLocaleDateString('sv');
+/** The list everybody starts with: the user's own, by bin/words.py. It is put in place of nothing, or of a list nobody has touched. */
+export async function startList(now, again) {
+  if (!again && now && (now.cleared || now.unsaved || Object.keys(now.before ?? now.answers ?? {}).length || now.words?.some(w => w.r))) return now;
+  const { name, words, answers } = await fetch('kondannyo-pali.json', { cache: 'no-cache' }).then(r => r.json());
+  return { name, words, answers };
+}
 export const LIST = 'word-list';                  // localStorage: the one list of the word page
 
 const FORMAT = source => ['## The form of your answer', '',

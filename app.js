@@ -1,8 +1,9 @@
 import { impose } from './impose.js';
 import { open, pageNow } from './viewer.js';
 import { $, FIELDS, FROM, NOTHING, S, add, build, changed, db, el, fold, hasEnglish, isOn, isSet, keep, load, loadChosen, loadEnglish, missing, nameOf, outdated, pali, put, recall, save,
-  shape, shortId, span, takeIn, tally, titleOf, units } from './texts.js';
-import { tex } from './tex.js';
+  shape, shortId, span, takeIn, tally, units } from './texts.js';
+import { pairs, tex } from './tex.js';
+import { cover, coverName, drawCover } from './cover.js';
 
 const form = $('form'), F = form.elements;
 let engine, waiting, urls = [];
@@ -40,21 +41,12 @@ const before = (a, b) => a.n - b.n || (a.a ?? 0) - (b.a ?? 0);
 $('sort').onclick = () => { S.chosen.sort(before); drawOrder(); };
 $('clear').onclick = () => { S.chosen = []; drawOrder(); };
 
-// what the cover says when its boxes are left empty
-function cover(both) {
-  const us = units(), u = us[0];
-  if (!u) return { title: 'Suttas', sub: '', refs: '' };
-  if (us.length === 1 && !u.c) return { title: u.title || u.ref, sub: both ? titleOf(u) ?? '' : '', refs: u.title ? u.ref : '' };
-  return { title: us.length === 1 && u.own ? u.name : 'Suttas', sub: '', refs: us.length > 6 ? '' : us.map(x => span(x.all)).join(', ') };
-}
-
 function options() {
-  const chosen = S.chosen, both = F.eng.value !== 'no', auto = cover(both), say = [];
+  const chosen = S.chosen, both = F.eng.value !== 'no', say = [];
   $('eng-size').hidden = $('pe-eng').hidden = !both;
   $('sig').hidden = F.fold.value === 'no';
   $('sort').hidden = chosen.every((s, i) => !i || before(chosen[i - 1], s) < 0);
-  F.title.placeholder = auto.title;
-  F.sub.placeholder = auto.sub;
+  drawCover(both);
   const n = k => k === chosen.length ? (k === 1 ? `This ${chosen[0].a === undefined ? 'sutta' : 'section'}` : `All ${k}`) : `${k} of ${chosen.length}`;
   if (both && chosen.length) {
     const old = chosen.filter(outdated).length, none = chosen.filter(s => !hasEnglish(s) && picked[s.id] !== 'no').length, draft = chosen.filter(s => S.of(s) === 'full' && missing(s) === null && !outdated(s) && !s.ok).length;
@@ -77,7 +69,7 @@ function options() {
   $('tex').disabled = !chosen.length;
 }
 
-const KEEP = ['eng', 'fold', 'paper', 'font', 'pali', 'english', 'spacing', 'start', 'contents', 'sheets'];
+const KEEP = ['eng', 'fold', 'paper', 'font', 'pali', 'english', 'spacing', 'start', 'contents', 'sheets', 'texkind'];
 form.addEventListener('change', e => {
   if (e.target === F.pep || e.target === F.pee) { S.pe = { p: F.pep.value === 'yes', e: F.pee.value === 'yes' }; put('peyyala', S.pe); }      // the same switches as in the Reader
   if (e.target === F.eng) drawOrder();
@@ -100,13 +92,13 @@ function typeset(files, inputs) {
 
 /** The book as data and choices, for the typesetter and for LaTeX. */
 async function gather() {
-  const both = F.eng.value !== 'no', books = [...S.chosen], o = Object.fromEntries(new FormData(form)), auto = cover(both);
+  const both = F.eng.value !== 'no', books = [...S.chosen], o = Object.fromEntries(new FormData(form));
   if (both && books.some(outdated)) throw new Error(`“${nameOf.full()}” is out of date. Load the new file in the Reader, or choose another English.`);
   const data = await Promise.all(books.map(async s => {
     const b = build(s, await pali(s)), rows = both && b.eng ? b.rows : b.rows.filter(r => r.p);
     return { p: { ref: s.ref, title: s.title, lines: rows.map(r => r.p) }, e: both && b.eng ? { title: b.title, source: b.source, lines: rows.map(r => r.e) } : null };
   }));
-  return { data, books, o: { ...o, eng: both ? 'yes' : 'no', own: books.some(s => S.of(s) === 'full') ? 'no' : 'yes', title: o.title.trim() || auto.title, sub: o.sub.trim() || auto.sub, refs: auto.refs || ' ' } };
+  return { data, books, o: { ...o, eng: both ? 'yes' : 'no', own: books.some(s => S.of(s) === 'full') ? 'no' : 'yes', cover: cover() } };
 }
 const fileName = title => fold(title).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || units().map(u => span(u.all).replace(/\s/g, '')).join('-').replace(/:/g, '.').slice(0, 60);
 
@@ -115,9 +107,9 @@ form.onsubmit = async e => {
   if (!S.chosen.length || waiting) return;
   say(S.chosen.length > 100 ? 'Making the book. A large one can take a minute…' : 'Making the book…');
   try {
-    const { data, books, o } = await gather(), { eng, own, paper, fold, font, pali, english, spacing, start, contents, title, sub, refs } = o;
+    const { data, books, o } = await gather(), { eng, own, paper, fold, font, pali, english, spacing, start, contents, cover } = o;
     if (waiting) return;
-    const job = typeset({ '/data/book.json': JSON.stringify(data) }, { eng, own, paper, fold, font, pali, english, spacing, start, contents, title, sub, refs });
+    const job = typeset({ '/data/book.json': JSON.stringify(data), '/data/cover.json': JSON.stringify(cover) }, { eng, own, paper, fold, font, pali, english, spacing, start, contents });
     options();
     const pdf = await job;
     const booklet = fold === 'yes', print = booklet ? await impose(pdf, +o.sheets) : { bytes: pdf };
@@ -132,8 +124,9 @@ form.onsubmit = async e => {
 $('tex').onclick = async () => {
   try {
     const { data, o } = await gather();
-    save(tex(data, o), `${fileName(F.title.value)}.tex`, 'text/x-tex');
-    say('Saved as a LaTeX file. Build it with: latexmk -lualatex');
+    const only = o.texkind === 'text';
+    save(only ? pairs(data) : tex(data, o), `${fileName(coverName())}${only ? '-text' : ''}.tex`, 'text/x-tex');
+    say(only ? 'Saved: the text only. Put it in your own document with \\input or \\include; the top of the file says how to set its look.' : 'Saved as a LaTeX file. Build it with: latexmk -lualatex');
   } catch (err) { say('It did not work: ' + (err.message || err), true); }
 };
 
@@ -141,7 +134,7 @@ function show(pdf, print, booklet, books, o) {
   urls.forEach(URL.revokeObjectURL);
   const url = b => { const u = URL.createObjectURL(new Blob([b], { type: 'application/pdf' })); urls.push(u); return u; };
   urls = [];
-  const name = fileName(F.title.value);
+  const name = fileName(coverName());
   const read = url(pdf), sheets = booklet ? url(print.bytes) : read;
   $('print').href = sheets;
   $('save-print').href = sheets; $('save-print').download = `${name}-print.pdf`; $('save-print').hidden = !booklet;

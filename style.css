@@ -1,5 +1,7 @@
 @font-face { font-family: Garamond; src: url(fonts/EBGaramond-Regular.otf); }
 @font-face { font-family: Garamond; font-weight: 600; src: url(fonts/EBGaramond-SemiBold.otf); }
+@font-face { font-family: Garamond; font-style: italic; src: url(fonts/EBGaramond-Italic.otf); }
+@font-face { font-family: Garamond; font-style: italic; font-weight: 600; src: url(fonts/EBGaramond-SemiBoldItalic.otf); }
 @font-face { font-family: Cinzel; src: url(fonts/Cinzel-Regular.ttf); }
 /* each colour: day, night. The computer's setting decides, until the visitor presses the button (look.js) */
 :root { color-scheme: light dark; --bg: light-dark(#f7f7f5, #1b1a19); --panel: light-dark(#fff, #252322); --ink: light-dark(#23211f, #ece8e3); --soft: light-dark(#6a6560, #a9a29a);
@@ -86,3 +88,20 @@ button:disabled { opacity: .45; cursor: default; }
 #frame { position: relative; flex: 1; min-height: 0; }
 #pages { position: absolute; inset: 0; overflow: auto; background: var(--line); }
 @media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } #result { position: static; height: auto; } #viewer { flex: none; height: 80vh; } }
+#cover { display: grid; gap: .7rem; }
+#cover .line > div { display: flex; gap: .3rem; margin-top: .25rem; }
+#cover textarea { display: block; resize: vertical; field-sizing: content; line-height: 1.25; }
+:is(#cover, #cover-text) .large { font-size: 1.5rem; } :is(#cover, #cover-text) .medium { font-size: 1.2rem; } :is(#cover, #cover-text) .small { font-size: 1rem; }
+:is(#cover, #cover-text) .bold, :is(#cover, #cover-text) .both { font-weight: 600; } :is(#cover, #cover-text) .italic, :is(#cover, #cover-text) .both { font-style: italic; }
+#cover select { width: auto; flex: 1; padding: .1rem .3rem; font-size: .95rem; }
+#cover button { padding: .1rem .6rem; }
+#cover-state { margin: 0; color: var(--soft); font-size: 1rem; line-height: 1.25; }
+#cover-state:empty { display: none; }
+#tex-kind { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin-bottom: -.9rem; }
+#tex-kind label { display: flex; gap: .4rem; align-items: center; margin: 0; color: var(--ink); }
+#tex-kind input { width: auto; accent-color: var(--accent); }
+#cover-text p { margin: 0 0 .15rem; line-height: 1.25; white-space: pre-line; overflow-wrap: anywhere; }
+#cover-text { max-height: 16rem; overflow: auto; }
+#cover-edit { margin-top: .5rem; }
+#cover-edit summary { cursor: pointer; color: var(--accent); width: fit-content; }
+#cover-edit[open] summary { margin-bottom: .5rem; }

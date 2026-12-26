@@ -83,6 +83,13 @@ def main():
         if n == 'words.json':
             bad += words(json.loads(p.read_text()))
             continue
+        if n == 'kondannyo-pali.json':
+            d, f = json.loads(p.read_text()), Path.home() / 'pali-words/kondannyo-pali.json'
+            if set(d) != {'pali-press', 'name', 'date', 'words', 'answers'} or any(set(w) - {'p', 'g', 'r'} for w in d['words']) or any(set(a) - {'choice', 'from', 'context', 'note', 'also', 'date'} for a in d['answers'].values()):
+                bad.append(f'{n}: unknown fields')
+            elif f.exists() and any(json.loads(f.read_text())[k] != d[k] for k in ('words', 'answers')):
+                bad.append(f'{n}: not the same as {f.name} in pali-words; run bin/words.py')
+            continue
         if not n.startswith('suttas/'):
             bad.append(f'{n}: a data file outside suttas/')
             continue

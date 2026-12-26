@@ -1,5 +1,5 @@
 // The AI page: the suttas sent here from the Reader and the word choices become one file for the person's own AI. Its answer is loaded on the Books page.
-import { LIST, job } from './forai.js';
+import { LIST, job, startList } from './forai.js';
 import { $, S, el, forAI, keep, load, loadChosen, pali, put, recall, save, span, tally, units } from './texts.js';
 
 const say = (t, bad) => { $('status').textContent = t; $('status').classList.toggle('bad', !!bad); };
@@ -38,6 +38,7 @@ $('save').onclick = async () => {
 };
 
 // ---- start
+try { put(LIST, await startList(recall(LIST, null))); } catch { /* no list: the AI chooses */ }
 try { await load(); list(); draw(); } catch (e) { say('The suttas could not be loaded: ' + e.message, true); }
 addEventListener('pageshow', e => { if (e.persisted) { loadChosen(); draw(); } list(); });
 addEventListener('storage', e => { if (e.key === LIST) list(); if (e.key === 'for-ai') { loadChosen(); draw(); } });

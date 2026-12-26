@@ -1,7 +1,7 @@
 // The dense layout of tex/dense.tex + tex/preview_style.tex in Typst. Builds a book from one or more suttas.
 // The one layout of the books (app.js).
-// The texts: /data/book.json. Inputs, all strings: eng=yes|no paper=letter|a4 fold=yes|no (half-size pages for a booklet)
-// pali=11 english=9 (sizes) font spacing=x-tight|tight|normal title sub refs (cover; empty: the sutta's own)
+// The texts: /data/book.json; the cover: /data/cover.json, [{t, size, style}] from cover.js. Inputs, all strings: eng=yes|no paper=letter|a4 fold=yes|no (half-size pages for a booklet)
+// pali=11 english=9 (sizes) font spacing=x-tight|tight|normal
 // contents=yes|no start=page|on (each sutta on a new page) own=yes (the reader's own English)
 #let get(k, d) = sys.inputs.at(k, default: d)
 #let P = float(get("pali", "11")) * 0.99626pt        // TeX's pt is a little smaller
@@ -88,23 +88,36 @@
 }
 
 // cover
-#let own(k, d) = { let v = get(k, ""); if v != "" { v } else { d } }
 // Cinzel lacks the dotted letters: letter + dot, as \dotbelow and \dotabove in tex/preamble.tex
 #let below = (ṭ: "t", ḍ: "d", ṇ: "n", ḷ: "l", Ṭ: "T", Ḍ: "D", Ṇ: "N", Ḷ: "L")
 #let above = (ṁ: "m", ṅ: "n", Ṁ: "M", Ṅ: "N")
-#let dotted(c, dy) = box({ c; place(center + bottom, dy: dy, box(".")) })
+// the box ends at the baseline: versions of Typst differ in where they put a box that goes below it
+#let dotted(c, dy) = box({ set text(bottom-edge: "baseline"); c; place(center + bottom, dy: dy, box(".")) })
 #let cinzel(size, s) = text(font: "Cinzel", size: size, for c in s.clusters() {
   if c in below { dotted(below.at(c), 0.27em) } else if c in above {
     dotted(above.at(c), if c in "ṁṅ" { -0.68em } else { -0.8em })
   } else { c }
 })
-#let first = suttas.first()
-#page(footer: none, align(center, {
-  v(30%)
-  cinzel(25pt, own("title", if suttas.len() == 1 { first.p.title } else { "Suttas" })); v(16pt)
-  let sub = own("sub", if with-eng and suttas.len() == 1 and first.e != none { first.e.title } else { "" })
-  if sub != "" { cinzel(14pt, sub); v(16pt) }
-  cinzel(13pt, own("refs", suttas.map(s => s.p.ref).join(", ")))
+// Cinzel has no italic: those lines are in EB Garamond's
+#let cover-line(r) = {
+  let size = (large: 25pt, medium: 17pt, small: 13pt).at(r.size)
+  let bold = r.style in ("bold", "both")
+  r.t.trim().split("\n").map(x => if r.style in ("italic", "both") {
+    text(font: "EB Garamond", size: size * 1.08, style: "italic", weight: if bold { 600 } else { 400 }, x)
+  } else { text(weight: if bold { 700 } else { 400 }, cinzel(size, x)) }).join(linebreak())
+}
+#page(footer: none, layout(area => {
+  let rows = json("/data/cover.json")
+  let rank = (large: 2, medium: 1, small: 0)
+  let body = align(center, for (i, r) in rows.enumerate() {
+    // what is smaller belongs to the line above it
+    if i > 0 { v(if rank.at(r.size) < rank.at(rows.at(i - 1).size) { 9pt } else { 20pt }) }
+    set par(leading: 0.35em)
+    block(width: 100%, cover-line(r))
+  })
+  let tall = measure(block(width: area.width, body)).height
+  v(calc.max(0pt, calc.min(area.height * 30%, (area.height - tall) / 2)))
+  body
 }))
 
 #show heading: it => it.body

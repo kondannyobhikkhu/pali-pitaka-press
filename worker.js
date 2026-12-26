@@ -1,7 +1,7 @@
 // Typst in the browser: takes the data files and options of one book, gives back its PDF.
 import { createTypstCompiler, loadFonts, wrapper } from './vendor/typst.mjs';
 
-const FONTS = ['EBGaramond-Regular.otf', 'EBGaramond-SemiBold.otf', 'Cinzel-Regular.ttf', 'LibertinusSerif-Regular.otf',
+const FONTS = ['EBGaramond-Regular.otf', 'EBGaramond-SemiBold.otf', 'EBGaramond-Italic.otf', 'EBGaramond-SemiBoldItalic.otf', 'Cinzel-Regular.ttf', 'Cinzel-Bold.ttf', 'LibertinusSerif-Regular.otf',
   'LibertinusSerif-Semibold.otf', 'CharisSIL-Regular.ttf', 'CharisSIL-Bold.ttf'];
 const at = p => new URL(p, import.meta.url).href;
 

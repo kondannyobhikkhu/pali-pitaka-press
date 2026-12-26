@@ -1,4 +1,4 @@
-import { LIST } from './forai.js';
+import { LIST, startList } from './forai.js';
 // The word page: ONE list at a time, {name, words: [{p, g, r?: own renderings}], answers: {p: {choice, from, context, note, also, date}}, at: p,
 // before?: the answers before "Set all to Pāli", unsaved?}. It lives in localStorage; what the translators say about a word is in words.json.
 const $ = id => document.getElementById(id);
@@ -22,11 +22,14 @@ function recall() {
     one = JSON.parse(localStorage.getItem(LIST)) ?? old?.lists[old.cur];
     one.answers = Object.assign(blank(), one.answers);
   } catch { one = null; }
-  one ??= fresh(FIRST);
 }
 const fresh = name => ({ name, words: [...known.values()].map(({ p, g }) => ({ p, g })), answers: blank() });
 function changed() { one.unsaved = true; keep(); }
 const leave = () => !one.unsaved || !Object.keys(one.before ?? one.answers).length || confirm('Your choices are not saved to a file. Replace them?');
+async function start() {                         // the site's list, if there is none here yet
+  recall();
+  try { one = await startList(one); one.answers = Object.assign(blank(), one.answers); } catch { one ??= fresh(FIRST); }
+}
 function enter(list) { one = list; trail = []; keep(); draw(); }
 
 // ---- the renderings: grammatical forms of one English word (realize, realizing, with realization) make one row
@@ -137,7 +140,11 @@ $('add').onsubmit = e => {
 };
 
 // ---- the list and files
-$('reset').onclick = () => { if (leave()) { enter(fresh(FIRST)); say('The site’s words, no choices made.'); } };
+$('reset').onclick = () => { if (leave()) { enter({ ...fresh(FIRST), cleared: true }); say('All the words, no choices made.'); } };
+$('site-list').onclick = async () => {
+  if (!leave()) return;
+  try { const l = await startList(null, true); enter({ ...l, answers: Object.assign(blank(), l.answers), at: l.words[0].p }); say(`Loaded: ${l.name}, ${Object.keys(l.answers).length} choices.`); } catch (e) { say('The list could not be loaded: ' + e.message, true); }
+};
 $('all-pali').onclick = () => {                  // this list; the choices before it are kept with it, for the way back
   const l = L();
   if (l.before) { l.answers = Object.assign(blank(), l.before); delete l.before; say('Your choices are back.'); }
@@ -205,7 +212,7 @@ $('file').onchange = async () => {
 
 // ---- start
 known = new Map((await fetch('words.json', { cache: 'no-cache' }).then(r => r.json())).map(w => [w.p, w]));
-recall();
+await start();
 if (!W().some(w => w.p === L().at)) L().at = W().find(w => !L().answers[w.p])?.p;
 draw();
-addEventListener('storage', e => { if (e.key === LIST) { recall(); trail = []; draw(); } });    // changed in another tab
+addEventListener('storage', e => { if (e.key === LIST && e.newValue) { recall(); trail = []; draw(); } });    // changed in another tab

@@ -1,12 +1,20 @@
 // The book as a LaTeX file (LuaLaTeX or XeLaTeX): the layout of book.typ in TeX, complete in one file, with macros that are easy to change.
-// books: as for book.typ, [{p: {ref, title, lines}, e: {title, source, lines} or null}]; o: the choices of the Books page, with title, sub, refs
+// books: as for book.typ, [{p: {ref, title, lines}, e: {title, source, lines} or null}]; o: the choices of the Books page, with the cover, [{t, size, style}]
 const SPECIAL = { '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', $: '\\$', '&': '\\&', '#': '\\#', '%': '\\%', _: '\\_', '^': '\\textasciicircum{}', '~': '\\textasciitilde{}' };
 const t = s => s.replace(/[¶¦]/g, '').trim().replace(/[\\{}$&#%_^~]/g, c => SPECIAL[c]);
 const n = (x, d = 2) => String(+x.toFixed(d));
 
 // Cinzel lacks the dotted letters: letter + dot
 const BELOW = { ṭ: 't', ḍ: 'd', ṇ: 'n', ḷ: 'l', Ṭ: 'T', Ḍ: 'D', Ṇ: 'N', Ḷ: 'L' }, ABOVE = { ṁ: 'm', ṅ: 'n', Ṁ: 'M', Ṅ: 'N' };
-const cover = s => t(s).replace(/[ṭḍṇḷṬḌṆḶ]/g, c => `\\dotbelow{${BELOW[c]}}`).replace(/[ṁṅṀṄ]/g, c => `\\dotabove{${ABOVE[c]}}`);
+const dotted = s => t(s).replace(/[ṭḍṇḷṬḌṆḶ]/g, c => `\\dotbelow{${BELOW[c]}}`).replace(/[ṁṅṀṄ]/g, c => `\\dotabove{${ABOVE[c]}}`);
+
+function coverLines(rows) {
+  const size = { large: 25, medium: 17, small: 13 };
+  return rows.map((r, i) => {
+    const slant = r.style === 'italic' || r.style === 'both', z = size[r.size] * (slant ? 1.08 : 1), font = { normal: 'CoverFont', bold: 'CoverBold', italic: 'CoverItalic', both: 'CoverBoldItalic' }[r.style];
+    return `${i ? `\\vspace{${size[r.size] < size[rows[i - 1].size] ? 9 : 20}pt}` : ''}{\\${font}\\fontsize{${n(z)}}{${n(z * 1.2)}}\\selectfont ${r.t.trim().split('\n').map(slant ? t : dotted).map(x => x || '\\strut').join('\\\\{}\n  ')}\\par}`;
+  }).join('\n');
+}
 
 const FONTS = {                                   // files as in TeX Live, then the name of the font installed on the computer
   'EB Garamond': ['EBGaramond-Regular.otf', 'EBGaramond-SemiBold.otf'],
@@ -36,7 +44,7 @@ export function tex(books, o) {
   const [w, h] = o.paper === 'a4' ? [210, 297] : [215.9, 279.4], P = +o.pali, E = +o.english, [reg, bold] = FONTS[o.font], eng = books.some(b => b.e);
   const sources = [...new Set(books.map(b => b.e?.source).filter(Boolean))];
   const out = [`% !TeX program = lualatex
-% ${o.title.replace(/\s+/g, ' ')}: made with Pali Piṭaka Press, ${new Date().toLocaleDateString('sv')}
+% ${(o.cover[0]?.t ?? 'Suttas').trim().replace(/\s+/g, ' ')}: made with Pali Piṭaka Press, ${new Date().toLocaleDateString('sv')}
 % Build it with:  latexmk -lualatex FILE.tex
 % The sizes, spacing and the look of each part are set below, before \\begin{document}.${folded ? '\n% The pages are half sheets, in reading order. For a folded booklet print the PDF with your program’s “booklet” setting.' : ''}
 \\documentclass[twoside]{article}
@@ -49,6 +57,9 @@ export function tex(books, o) {
 \\IfFontExistsTF{${reg}}{\\setmainfont{${reg}}\\newfontfamily\\HeadFont{${bold}}}{%
   \\setmainfont{${o.font}}\\newcommand{\\HeadFont}{\\bfseries}}
 \\IfFontExistsTF{Cinzel-Regular.ttf}{\\newfontfamily\\CoverFont{Cinzel-Regular.ttf}}{\\newcommand{\\CoverFont}{}}
+\\IfFontExistsTF{Cinzel-Bold.ttf}{\\newfontfamily\\CoverBold{Cinzel-Bold.ttf}}{\\newcommand{\\CoverBold}{\\CoverFont\\bfseries}}
+\\IfFontExistsTF{EBGaramond-Italic.otf}{\\newfontfamily\\CoverItalic{EBGaramond-Italic.otf}}{\\newcommand{\\CoverItalic}{\\itshape}}   % Cinzel has no italic
+\\IfFontExistsTF{EBGaramond-SemiBoldItalic.otf}{\\newfontfamily\\CoverBoldItalic{EBGaramond-SemiBoldItalic.otf}}{\\newcommand{\\CoverBoldItalic}{\\bfseries\\itshape}}
 
 % ---- sizes and spacing
 \\newcommand{\\PaliSize}{\\fontsize{${P}}{${n(P * sp.line)}}\\selectfont}
@@ -84,8 +95,8 @@ export function tex(books, o) {
 \\begin{document}
 % ---- cover
 \\thispagestyle{empty}
-{\\centering\\CoverFont\\vspace*{.3\\textheight}
-{\\fontsize{25}{30}\\selectfont ${cover(o.title)}\\par}${o.sub.trim() ? `\n\\vspace{16pt}{\\fontsize{14}{17}\\selectfont ${cover(o.sub)}\\par}` : ''}${o.refs.trim() ? `\n\\vspace{16pt}{\\fontsize{13}{16}\\selectfont ${cover(o.refs)}\\par}` : ''}
+{\\centering\\vspace*{${o.cover.length > 8 ? '.08' : '.3'}\\textheight}
+${coverLines(o.cover)}
 }\\vfill\\clearpage`];
   if (o.contents === 'yes') out.push('\\renewcommand{\\contentsname}{Contents}\n{\\fontsize{10}{13}\\selectfont\\tableofcontents\\vfill\\clearpage}');
   books.forEach(({ p, e }, k) => {
@@ -99,4 +110,18 @@ export function tex(books, o) {
     '{\\centering\\fontsize{8}{14}\\selectfont\\vspace*{\\fill}', 'Pāli: Chaṭṭha Saṅgāyana Tipiṭaka (Vipassana Research Institute).\\par',
     ...sources.map(s => t(s) + '\\par'), ...(eng && o.own !== 'yes' ? ['For personal study; not for distribution.\\par'] : []), '\\vspace*{\\fill}}', '\\end{document}', '');
   return out.join('\n');
+}
+
+/** Only the text, for \\input or \\include in somebody's own document: \\Sutta, then \\Pair for each line (Pāli alone: \\Para, \\Verse, \\Heading). */
+export function pairs(books) {
+  const body = books.flatMap(({ p, e }) => ['', `\\Sutta{${t(p.title ? `${p.title}, ${p.ref}` : p.ref)}}{${t(e?.title ?? '')}}`, '',
+    ...e ? p.lines.map((x, i) => `\\Pair{${t(x)}}{${t(e.lines[i])}}`) : running(p.lines)]);
+  const LOOK = { Sutta: ['[2]', '\\par\\bigskip\\textbf{#1}\\par #2\\par\\medskip', 'name and number, English title'], Pair: ['[2]', '#1\\par #2\\par\\medskip', 'Pāli, English; either may be empty'],
+    Para: ['[1]', '#1\\par\\medskip', 'a paragraph of Pāli'], Verse: ['[1]', '#1\\par\\medskip', 'a verse, its lines ended by \\\\'], Heading: ['[1]', '\\textbf{#1}\\par', 'a heading inside a sutta'] };
+  const sources = [...new Set(books.map(b => b.e?.source).filter(Boolean))];
+  return [`% Text only, from Pali Piṭaka Press, ${new Date().toLocaleDateString('sv')}. Pāli: Chaṭṭha Saṅgāyana Tipiṭaka (Vipassana Research Institute).${sources.length ? ` ${sources.join('; ').replace(/\s+/g, ' ')}.` : ''}`,
+    '% In your own document:  \\input{this-file}   (or \\include, which starts a new page). Use LuaLaTeX or XeLaTeX and a font with the Pāli letters.',
+    '% The look is yours: define these commands with \\newcommand in your preamble. What stands here is used only where you have not.',
+    ...Object.entries(LOOK).filter(([k]) => body.some(x => x.startsWith(`\\${k}{`))).map(([k, [args, look, what]]) => `\\providecommand{\\${k}}${args}{${look}}   % ${what}`),
+    ...body, ''].join('\n');
 }
