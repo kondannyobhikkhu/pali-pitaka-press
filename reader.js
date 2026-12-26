@@ -110,8 +110,21 @@ side.onkeydown = e => {                           // arrows: up and down the row
 // ---- the text
 const go = s => { if (s) location.hash = s.id; };
 const step = d => go(S.all[(now?.n ?? -1) + d]);
+function empty() {                                // nothing is open until a sutta is chosen (user, 2026-12-26)
+  turn++;
+  T.className = ''; T.replaceChildren();
+  for (const x of $('tools').querySelectorAll('button, select, input')) if (x.id !== 'side-on') x.disabled = true;
+  $('send').hidden = true; $('what').replaceChildren(); what = [];
+  $('pe-p').checked = S.pe.p; $('pe-e').checked = S.pe.e;
+  $('view').value = look;
+  say('');
+  document.title = 'Pali Reader · Pali Piṭaka Press';
+}
 async function show(fresh) {
+  if (!now) return empty();
   const s = now, mine = ++turn;
+  for (const x of $('tools').querySelectorAll(':disabled')) x.disabled = false;
+  $('send').hidden = false;
   $('prev').disabled = !S.all[s.n - 1]; $('next').disabled = !S.all[s.n + 1];
   let p;
   try { p = await pali(s); } catch (e) { return say('It did not work: ' + e.message, true); }
@@ -149,11 +162,10 @@ async function show(fresh) {
   document.title = `${s.ref} · Pali Piṭaka Press`;
 }
 function route() {
-  const s = S.all.find(x => x.id === decodeURIComponent(location.hash.slice(1))) ?? S.all.find(x => x.id === recall('reading', '')) ?? S.all[0];
-  if (s === now) return;
+  const s = S.all.find(x => x.id === decodeURIComponent(location.hash.slice(1))) ?? null;
+  if (s === now && s) return;
   now = s; sel = from = null;
-  put('reading', s.id);
-  if (isOpen()) reveal();
+  if (s && isOpen()) reveal();
   marks();
   show(true);
   if (document.activeElement !== $('find')) T.focus({ preventScroll: true });
@@ -209,7 +221,7 @@ $('tools').addEventListener('click', e => { if (e.detail && e.target.closest('bu
 const open = () => document.querySelector('main').classList.remove('wide');
 const KEYS = {
   s: () => { open(); $('find').focus(); $('find').select(); },
-  n: () => { open(); if ($('find').value) { $('find').value = ''; drawList(); } (reveal()?.querySelector('button') ?? side.querySelector('summary'))?.focus(); },
+  n: () => { open(); if ($('find').value) { $('find').value = ''; drawList(); } ((now && reveal())?.querySelector('button') ?? side.querySelector('summary'))?.focus(); },
   N: () => step(1), P: () => step(-1),
 };
 let leader = null;
@@ -235,7 +247,7 @@ function english() {
   if (!S.full) S.source = 'site';
   $('source').replaceChildren(...['site', ...(S.full ? ['full'] : [])].map(k => el('option', { value: k, textContent: nameOf[k](), selected: k === S.source })));
   drawList();
-  if (now) show();
+  show();
 }
 $('eng-add').onclick = () => $('eng-file').click();
 $('eng-file').onchange = async () => {
