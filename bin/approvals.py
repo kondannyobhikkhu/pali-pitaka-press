@@ -26,10 +26,13 @@ def entries(d):
 
 def main():
     text = LIST.read_text().split(MARK)[0].rstrip('\n')
-    all_, marks = entries(json.loads(text[text.index('{'):].rstrip(';'))), {}
+    data = json.loads(text[text.index('{'):].rstrip(';'))
+    all_, marks, gone = entries(data), {}, {str(n) for n in data['review'].get('retired', [])}      # retired: decided and taken off the list; numbers are never used again
     for f in sorted((ROOT / 'reviews').glob('*.json'), key=lambda f: (json.loads(f.read_text())['date'], f.name)):
         for a in json.loads(f.read_text())['answers']:
             no = str(a['no'])
+            if no in gone:
+                continue
             if all_.get(no, [None])[0] != a['what']:
                 sys.exit(f"{f.name}: no. {no} is “{a['what']}”, but in the list {all_.get(no, ['nothing'])[0]}")
             if a['mark'] != 'note only':

@@ -48,6 +48,10 @@ export async function loadEnglish() {
     fetch('english/index.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null)]);
   S.full ??= null; S.own ??= {};
   if (site) S.site = site;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {      // only on the maker's own computer: English of single passages, before it is published (get_english.mjs --part)
+    const some = await fetch('english-part/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (some) S.site = { ...S.site, suttas: { ...Object.fromEntries(Object.entries(some.suttas).map(([u, x]) => [u, { ...x, folder: 'english-part' }])), ...S.site.suttas } };
+  }
 }
 const loaded = new Map();                         // the Pāli and the site's English, by part of the canon, fetched once
 function part(p, folder = 'suttas') {
@@ -58,7 +62,7 @@ function part(p, folder = 'suttas') {
 }
 /** The Pāli of a sutta; with it the site's English, where there is one. */
 export async function pali(s) {
-  const e = S.site.suttas[s.id], [all, eng] = await Promise.all([part(s.part), e && !e.lines ? part(s.part, 'english') : null]), p = all[s.id];
+  const e = S.site.suttas[s.id], [all, eng] = await Promise.all([part(s.part), e && !e.lines ? part(s.part, e.folder ?? 'english') : null]), p = all[s.id];
   if (eng) e.lines = eng[s.id];
   if (p?.key !== s.key || S.ids[s.id]?.[0] !== s.key || (p.rkey ?? null) !== (S.ids[s.id][2] ?? null)) throw new Error('the site has just been updated: reload the page');
   return p;

@@ -1,4 +1,5 @@
 english.json
+english-part/
 *.pdf
 __pycache__/
 CLAUDE.md

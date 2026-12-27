@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // english/: the site's own English, from the user's translation (PaliTexts/translate/english). Only suttas that are named here, or that the site already has.
 //   get_english.mjs mn119 an6.70   puts these in; all others already there are brought up to date        get_english.mjs --out mn119   takes it out
+//   get_english.mjs --part         english-part/ (not in git, shown only on this computer): all of PaliTexts/translate/passages, English of single passages, for the user to look at
 // A sutta goes in only when every line has its English, short and in full. PaliTexts itself is only read.
-import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +13,22 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), FROM = join(ho
 const read = f => JSON.parse(readFileSync(f, 'utf8')), leaves = b => b.c ? b.c.flatMap(leaves) : [b];
 S.ids = read(join(ROOT, 'ids.json'));
 const all = new Map(leaves({ c: read(join(ROOT, 'suttas/index.json')) }).map(s => [s.id, s])), index = read(join(OUT, 'index.json'));
+if (process.argv[2] === '--part') {
+  const from = join(FROM, '../passages'), to = join(ROOT, 'english-part'), parts = {}, suttas = {}, strange = [];
+  let n = 0;
+  for (const f of readdirSync(from).filter(f => f.endsWith('.json'))) {
+    const s = all.get(f.slice(0, -5)), e = read(join(from, f)), p = read(join(ROOT, `suttas/${s.part}.json`))[s.id], known = new Set(forAI(s, p).map(r => r[0]));
+    strange.push(...Object.keys(e).filter(k => !known.has(k)));
+    n += Object.keys(e).length;
+    (parts[s.part] ??= {})[s.id] = e;
+    suttas[s.id] = { key: s.key, ...(p.rkey ? { rkey: p.rkey } : {}) };
+  }
+  if (strange.length) { console.log(`numbers no sutta has, nothing written: ${strange.slice(0, 5).join(', ')}`); process.exit(1); }
+  mkdirSync(to, { recursive: true });
+  for (const [k, d] of [...Object.entries(parts), ['index', { suttas }]]) writeFileSync(join(to, `${k}.json`), JSON.stringify(d) + '\n');
+  console.log(`passages of ${Object.keys(suttas).length} suttas, ${n} lines, in english-part/`);
+  process.exit(0);
+}
 const args = process.argv.slice(2), out = args[0] === '--out', named = args.filter(a => !a.startsWith('--'));
 const want = new Set([...Object.keys(index.suttas), ...(out ? [] : named)]), parts = {}, suttas = {};
 if (out) named.forEach(u => want.delete(u));
