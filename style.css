@@ -13,6 +13,8 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.4 Garamond, serif; }
 header { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: center; justify-content: space-between; padding: .8rem 1.4rem; border-bottom: 1px solid var(--line); }
 h1 { font: 1.6rem/1.2 Cinzel, serif; margin: 0; }
+.dotb { position: relative; }      /* Cinzel has no dotted letters: the dot of ṭ is set under a plain t, as on the covers */
+.dotb::after { content: "."; position: absolute; left: 0; right: 0; top: .26em; text-align: center; line-height: inherit; }
 h1 a { color: inherit; text-decoration: none; }
 header nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; white-space: nowrap; margin-right: auto; }
 header nav a { color: var(--soft); text-decoration: none; padding: .1rem 0; border-bottom: 2px solid transparent; }
