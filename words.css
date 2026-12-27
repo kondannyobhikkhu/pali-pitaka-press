@@ -14,7 +14,12 @@ progress { width: 100%; accent-color: var(--accent); }
 #words button:hover { background: var(--bg); }
 #words button[aria-current=true] { background: var(--accent); color: var(--on); }
 #words span { margin-left: auto; min-width: 0; font-size: .95rem; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#add { display: flex; gap: .4rem; }
+#add, #seek { display: flex; gap: .4rem; }
+#seek { margin-top: .6rem; } #seek input { flex: 1; } #seek button, #add button { flex: none; }
+#order { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .4rem; max-height: none; }
+#order label { display: flex; gap: .4rem; align-items: center; margin: 0; color: var(--ink); }
+#words > p { padding: .3rem .7rem; }
+#opts summary { cursor: pointer; color: var(--accent); padding: .35rem .6rem; width: fit-content; }
 #form { gap: .7rem; }
 #word { font-size: 2.3rem; line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
 .soft { color: var(--soft); margin: 0; }
@@ -27,7 +32,19 @@ progress { width: 100%; accent-color: var(--accent); }
 #opts small { margin-left: auto; text-align: right; flex: 0 1 auto; max-width: 45%; }
 #opts label > span { min-width: 0; overflow-wrap: anywhere; }
 input[type=radio], input[type=checkbox] { width: auto; flex: none; accent-color: var(--accent); }
+#see { display: grid; gap: 1.3rem; grid-column: 2; min-width: 0; }
+#says table { border-collapse: collapse; width: 100%; line-height: 1.25; }
+#says th, #says td { text-align: left; vertical-align: top; padding: .35rem .7rem .35rem 0; border-top: 1px solid var(--line); font-weight: 400; }
+#says thead th { border: 0; color: var(--soft); font-size: .95rem; padding-top: 0; }
+#says tbody th { width: 9.5rem; font-weight: 600; }
+#says td:nth-child(2) { width: 5.6rem; }
+#says td small { display: block; color: var(--bad); font-size: .9rem; white-space: nowrap; }
+#says td span { display: inline-block; padding-right: .3em; } #says b { font-weight: 600; }
+#says .few th, #says .few td:last-child { color: var(--soft); } #says .few th, #says .few b { font-weight: 400; }
+@media (min-width: 1300px) { main { grid-template-columns: 19rem minmax(0, 1.1fr) minmax(0, 1fr); max-width: 110rem; } #see { grid-column: 3; } }
 #examples p { margin: .5rem 0; overflow-wrap: anywhere; }
+#examples b { font-weight: 600; color: var(--ink); }
 #examples span { display: block; padding-left: 1rem; color: var(--soft); }
+footer p { margin: 0 0 .5rem; }
 footer { padding: 1rem 1.4rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .95rem; max-width: 75rem; }
-@media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } #words { height: 14rem; } }
+@media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } #see { grid-column: 1; } #words { height: 14rem; } }

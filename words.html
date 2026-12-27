@@ -14,7 +14,7 @@
 <body>
 <header>
   <h1><a href="./">Pali Piṭaka Press</a></h1>
-  <nav aria-label="Pages"><a href="reader.html">Reader</a><a href="ai.html" aria-current="page">AI</a><a href="./">Books</a><a href="pali-issues.html">Development</a></nav>
+  <nav aria-label="Pages"><a href="reader.html">Pali Reader</a><a href="ai.html" aria-current="page">AI Writer</a><a href="books.html">Book Maker</a><a href="pali-issues.html">Development</a></nav>
   <button type="button" id="look"></button>
 </header>
 <nav class="sub" aria-label="AI"><a href="ai.html">File for your AI</a><a href="words.html" aria-current="page">Words</a></nav>
@@ -32,12 +32,14 @@
         <button type="button" id="reset">Start over, no choices</button>
       </div>
       <input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
-      <p class="soft">The <a href="ai.html">AI page</a> puts your choices and the suttas you want translated into one file.</p>
+      <p class="soft">The <a href="ai.html">AI Writer</a> puts your choices and the suttas you want translated into one file.</p>
       <p id="said" role="status"></p>
     </section>
     <section>
       <p id="count"></p>
       <progress id="bar" aria-labelledby="count"></progress>
+      <form id="seek" role="search"><input id="find" placeholder="Pāli or your English" aria-label="Find a word" autocomplete="off"><button type="submit">Search</button><button type="button" id="find-clear">Clear</button></form>
+      <div id="order" role="radiogroup" aria-label="Order of the list"><label><input type="radio" name="order" value="group" checked> By category</label><label><input type="radio" name="order" value="abc"> Alphabetical</label></div>
       <div id="words"></div>
       <form id="add"><input id="add-word" placeholder="Add a Pāli word" aria-label="Add a Pāli word" autocomplete="off"><button type="submit">Add</button></form>
     </section>
@@ -55,14 +57,20 @@
       <button type="button" id="off">Take off the list</button>
     </div>
     <p id="msg" role="alert"></p>
-    <div id="examples"></div>
   </form>
+  <div id="see">
+    <section id="says"></section>
+    <section id="examples"></section>
+  </div>
 </main>
 <footer>
-  Your list and choices stay in this browser and are sent nowhere. Save a file to keep them safe or to move them.
-  Renderings: Bhikkhu Bodhi; Bhikkhu Sujato (SuttaCentral); Ajahn Geoff, Ṭhānissaro Bhikkhu (dhammatalks.org);
-  Digital Pāḷi Dictionary (dpdict.net). ×N is the number of lines where that English stands for the word.
-  English of the example lines: Bhikkhu Bodhi (SN, AN, Snp), Bhikkhu Ñāṇamoli and Bhikkhu Bodhi (MN), Maurice Walshe (DN), © Wisdom Publications.
+  <p>How each translator renders it: for each Pāli word, a random sample of up to 50 passages was taken from each translator, and the English that stands there for the word was counted.
+  At most two passages come from one sutta, a repeated formula counts once, and the suttas that Ajahn Geoff has translated were taken first. A percentage is the share of those passages.
+  Where fewer than 50 could be found, the number is smaller; under 15 it is marked “few passages”, for its percentages say little. A name without a percentage: that translator uses the word too, but not in the passages counted.</p>
+  <p>The translators: Bhikkhu Bodhi (MN with Bhikkhu Ñāṇamoli; SN, AN, Snp); Bhikkhu Sujato (SuttaCentral); Ajahn Geoff, Ṭhānissaro Bhikkhu (dhammatalks.org); Maurice Walshe (DN);
+  I.B. Horner (MN), F.L. Woodward (SN, AN), E.M. Hare (AN), Mrs. C.A.F. Rhys Davids (SN) and T.W. Rhys Davids (DN), Pali Text Society. Also the Digital Pāḷi Dictionary, DPD (dpdict.net).</p>
+  <p>English of the example lines: Bhikkhu Bodhi (SN, AN, Snp), Bhikkhu Ñāṇamoli and Bhikkhu Bodhi (MN), Maurice Walshe (DN), © Wisdom Publications. In bold: the English for the word.</p>
+  <p>Your list and choices stay in this browser and are sent nowhere. Save a file to keep them safe or to move them.</p>
 </footer>
 </body>
 </html>

@@ -9,7 +9,7 @@
 #site { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: center; padding: .8rem 1.4rem; border-bottom: 1px solid var(--line); }
 #site strong { font: 1.6rem/1.2 Cinzel, serif; }
 #site strong a { color: inherit; text-decoration: none; }
-#site nav { display: flex; gap: 1.2rem; margin: 0 auto 0 0; padding: 0; border: 0; overflow: visible; }
+#site nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; white-space: nowrap; margin: 0 auto 0 0; padding: 0; border: 0; overflow: visible; }
 #site nav a { color: var(--soft); text-decoration: none; padding: .1rem 0; border-bottom: 2px solid transparent; }
 #site nav a:hover, #site nav a[aria-current] { color: var(--ink); border-color: var(--accent); }
 #look { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: .35rem .6rem; cursor: pointer; }

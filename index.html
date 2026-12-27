@@ -3,91 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
 <title>Pali Piṭaka Press</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="vendor/pdf_viewer.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
 <script src="look.js"></script>
-<script type="module" src="app.js"></script>
 </head>
 <body>
 <header>
   <h1><a href="./">Pali Piṭaka Press</a></h1>
-  <nav aria-label="Pages"><a href="reader.html">Reader</a><a href="ai.html">AI</a><a href="./" aria-current="page">Books</a><a href="pali-issues.html">Development</a></nav>
+  <nav aria-label="Pages"><a href="reader.html">Pali Reader</a><a href="ai.html">AI Writer</a><a href="books.html">Book Maker</a><a href="pali-issues.html">Development</a></nav>
   <button type="button" id="look"></button>
 </header>
 <main>
-  <form id="form">
-    <section id="book-box">
-      <div class="row"><h2 id="count">In the book</h2><button type="button" id="sort" hidden>Canon order</button><button type="button" id="clear" hidden>Clear</button></div>
-      <p id="empty">Nothing yet. Choose suttas, whole vaggas or sections in the <a href="reader.html">Reader</a>.</p>
-      <ol id="order"></ol>
-      <p id="notes"></p>
-      <div class="buttons">
-        <button type="button" id="own-add">Load a translation</button>
-        <button type="button" id="own-remove" hidden>Remove loaded translations</button>
-      </div>
-      <p id="own-state" role="status"></p>
-      <input type="file" id="own-file" accept=".json,.txt,.md,application/json,text/plain,text/markdown" multiple hidden>
-    </section>
-    <section>
-      <h2>Cover</h2>
-      <div id="cover-text"></div>
-      <p id="cover-state"></p>
-      <details id="cover-edit"><summary>Change the cover</summary>
-        <div id="cover"></div>
-        <div class="buttons"><button type="button" id="cover-add">Add a line</button><button type="button" id="cover-auto" title="Fill in the cover from the book again">Auto</button></div>
-      </details>
-    </section>
-    <section class="grid">
-      <h2>Book</h2>
-      <label>Text <select name="eng"><option value="yes">Pāli with English</option><option value="no">Pāli only, in paragraphs</option></select></label>
-      <label>Pāli peyyāla <select name="pep"><option value="yes">written out</option><option value="no">as printed (…pe…)</option></select></label>
-      <label id="pe-eng">English peyyāla <select name="pee"><option value="yes">written out</option><option value="no">abbreviated (…)</option></select></label>
-      <label>Shape <select name="fold"><option value="yes">Folded booklet</option><option value="no">Full pages</option></select></label>
-      <label>Paper <select name="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
-      <label>Font <select name="font"><option>EB Garamond</option><option>Libertinus Serif</option><option>Charis SIL</option></select></label>
-      <label>Pāli size <select name="pali"><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>16</option></select></label>
-      <label id="eng-size">English size <select name="english"><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
-      <label>Spacing <select name="spacing"><option value="x-tight">x-tight</option><option value="tight">tight</option><option value="normal">normal</option></select></label>
-      <label>Each sutta <select name="start"><option value="on">follows on</option><option value="page">starts a new page</option></select></label>
-      <label>Contents page <select name="contents"><option value="no">no</option><option value="yes">yes</option></select></label>
-      <label id="sig">Signatures <select name="sheets"><option value="0">one, all sheets together</option><option value="3">3 sheets each</option><option value="4">4 sheets each</option><option value="5">5 sheets each</option><option value="6">6 sheets each</option></select></label>
-    </section>
-    <button id="make" type="submit" disabled>Make the book</button>
-    <div id="tex-kind" role="radiogroup" aria-label="The .tex file">
-      <label><input type="radio" name="texkind" value="book" checked> Formatted book</label>
-      <label title="Only the Pāli and English pairs, to \input in your own LaTeX document"><input type="radio" name="texkind" value="text"> Text only</label>
-    </div>
-    <button id="tex" type="button" disabled>Save as .tex (LaTeX)</button>
-    <p id="status" role="status"></p>
-  </form>
-  <section id="result" hidden>
-    <div id="actions">
-      <a id="print" target="_blank" rel="noopener">Open for printing</a>
-      <a id="save-print">Save print sheets</a>
-      <a id="save-read">Save reading copy</a>
-    </div>
-    <p id="how"></p>
-    <div id="which" role="group" aria-label="Preview">
-      <button type="button" id="see-print" aria-pressed="true">Print sheets</button>
-      <button type="button" id="see-read" aria-pressed="false">Reading copy</button>
-    </div>
-    <div id="viewer">
-      <div id="bar" role="toolbar" aria-label="View">
-        <span><button type="button" id="page-back" aria-label="Previous page">‹</button><input id="page-no" inputmode="numeric" autocomplete="off" aria-label="Page"><span id="page-all"></span><button type="button" id="page-on" aria-label="Next page">›</button></span>
-        <span><button type="button" id="zoom-out" aria-label="Smaller">−</button><select id="zoom" aria-label="Zoom">
-          <option value="page-width">Fit width</option><option value="page-fit">Full page</option><option value="page-actual">Actual size</option>
-          <option value="0.5">50%</option><option value="0.75">75%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option>
-          <option data-own hidden></option>
-        </select><button type="button" id="zoom-in" aria-label="Larger">+</button></span>
-        <label hidden><input type="checkbox" id="facing"> Facing pages</label>
-        <button type="button" id="full">Full screen</button>
-      </div>
-      <div id="frame"><div id="pages" tabindex="0" aria-label="The book"><div class="pdfViewer"></div></div></div>
-    </div>
-  </section>
+  <a class="bubble" id="read" href="reader.html">
+    <h2>Pali Reader</h2>
+    <p><b>Read</b> the canonical Pāli texts, with English beside them where it is provided.</p>
+    <p><b>Select</b> a whole vagga, a sutta, or only some lines.</p>
+    <span class="lobe" id="lobe1"><b>Send</b> Pāli and English</span>
+    <span class="lobe" id="lobe2"><b>Send</b> Pāli selections</span>
+  </a>
+  <div class="to" id="to3"><svg viewBox="0 0 40 60" aria-hidden="true"><path d="M20 4V54M5 38L20 54L35 38"/></svg></div>
+  <div class="to" id="to1"><svg viewBox="0 0 160 144" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6C80 6 60 112 148 112M128 94L150 112L128 130"/></svg></div>
+  <a class="bubble" id="write" href="ai.html">
+    <h2>AI Writer</h2>
+    <p><b>Choose</b> your own words for the Pāli selections in a word list.</p>
+    <p><b>Save</b> one file of instructions (Markdown) and give it to your own AI to translate.</p>
+    <p><b>Load</b> its translation in the Book Maker.</p>
+    <span class="lobe" id="lobe3"><b>Send</b> Pāli and your English</span>
+  </a>
+  <div class="to" id="to2"><svg viewBox="0 0 160 144" preserveAspectRatio="none" aria-hidden="true"><path d="M4 138C80 138 60 32 148 32M128 14L150 32L128 50"/></svg></div>
+  <a class="bubble" id="make" href="books.html">
+    <h2>Book Maker</h2>
+    <p><b>Sort</b> your texts, <b>set</b> the look, <b>print</b> your own book or booklet.</p>
+    <dl>
+      <div><dt>Contents</dt><dd>order of the suttas, which English for each, cover, contents page</dd></div>
+      <div><dt>Text</dt><dd>Pāli with English or Pāli only; repetitions (peyyāla) written out or abbreviated</dd></div>
+      <div><dt>Size</dt><dd>US Letter or A4; three fonts; Pāli and English sizes; line spacing</dd></div>
+      <div><dt>Layout</dt><dd>folded booklet or full pages; signatures for sewing; each sutta on a new page or following on</dd></div>
+      <div><dt>Save</dt><dd>PDF for reading, print sheets, or LaTeX</dd></div>
+    </dl>
+  </a>
+  <a class="bubble" id="dev" href="pali-issues.html">
+    <h2>Development</h2>
+    <p>How the texts were prepared, and what is still to be checked.</p>
+  </a>
 </main>
 </body>
 </html>

@@ -13,17 +13,20 @@ ENGLISH = re.compile(r'\b(the|and|this|that|with|they|when|from|his|bhikkhus|mon
 
 def words(rows):
     """The word page's one data file: renderings of single words (short), and up to three example lines with their English (the user's decision)."""
-    bad, allowed = [], {'p', 'g', 'n', 'mixed', 'lit', 'dpd', 'bb', 'sc', 'ag', 'ex'}
+    bad, allowed = [], {'p', 'g', 'n', 'mixed', 'lit', 'dpd', 'bb', 'sc', 'ag', 'r', 'ex'}
+    who = {'Thanissaro', 'Bodhi', 'Sujato', 'Walshe', 'Horner', 'Woodward', 'Hare', 'Mrs. Rhys Davids', 'Rhys Davids'}
     for w in rows:
         name = f"words.json, {w.get('p')}"
         if set(w) != allowed:
             bad.append(f'{name}: fields {sorted(set(w) ^ allowed)}')
             continue
-        said = [w['p'], w['g'], w['lit'], *w['dpd'], *w['ag'], *(r[0] for r in w['bb'] + w['sc'])]
+        said = [w['p'], w['g'], w['lit'], *w['dpd'], *w['ag'], *w['bb'], *w['sc'], *(r[0] for x in w['r'].values() for r in x[1])]
+        if set(w['r']) - who or any(len(x) != 2 or sum(r[1] for r in x[1]) != x[0] for x in w['r'].values()):
+            bad.append(f'{name}: the counts of the translators are not in order')
         bad += [f'{name}: too long for a rendering: {s[:80]}' for s in said if len(s) > 100]
         for e in w['ex']:
-            if len(e) != 3:
-                bad.append(f'{name}: an example is [reference, Pāli, English] only')
+            if len(e) != 4 or any(not 0 <= a < b <= len(e[2]) for a, b in e[3]):
+                bad.append(f'{name}: an example is [reference, Pāli, English, places to make bold] only')
                 continue
             bad += [f'{name}: English? {s[:80]}' for s in e[:2] if ENGLISH.search(s)]
             if len(e[2]) > 1300:
