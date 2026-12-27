@@ -1,7 +1,6 @@
 // The Reader: find a sutta, read it, send it, a group or some of its lines to Books or to the AI page. Keys: s n N P, with or without Space before them.
 import { $, FIELDS, NOTHING, S, add, build, canSet, changed, db, el, fold, hasEnglish, isOn, keep, lineIds, load, loadChosen, loadEnglish, missing, nameOf, outdated, pali, put, recall, search, section, setAll, setAt, setHere,
   shape, shortId, span, takeIn, tally, titleOf } from './texts.js';
-import { review } from './review.js';
 
 const T = $('text'), side = $('list');
 let look = recall('view', 'side'), now = null, sel = null, from = null, last = null, turn = 0, what = [];      // the open sutta; the chosen lines [a, b]; a line number clicked first; the box ticked last
@@ -108,6 +107,15 @@ side.onkeydown = e => {                           // arrows: up and down the row
 };
 
 // ---- the text
+// a link may name a place: #mn28/144/sotaṁ = line 144 (from 0) of the file, and the words to mark there (Pali Issues)
+let spot = null, seek = false;
+const LETTER = '[\\p{L}\\p{M}]';
+function marked(text) {
+  const out = [], re = new RegExp(`(?<!${LETTER})(?:${spot.words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?!${LETTER})`, 'giu');
+  let at = 0;
+  if (spot.words.length) for (const m of text.matchAll(re)) { out.push(text.slice(at, m.index), el('mark', { textContent: m[0] })); at = m.index + m[0].length; }
+  return [...out, text.slice(at)];
+}
 const go = s => { if (s) location.hash = s.id; };
 const step = d => go(S.all[(now?.n ?? -1) + d]);
 function empty() {                                // nothing is open until a sutta is chosen (user, 2026-12-26)
@@ -131,27 +139,32 @@ async function show(fresh) {
   if (mine !== turn) return;
   const top = fresh ? null : [...T.querySelectorAll('.r')].find(r => r.getBoundingClientRect().bottom > T.getBoundingClientRect().top + 4), off = top && top.getBoundingClientRect().top - T.getBoundingClientRect().top;
   let line = null;
-  const b = build(s, p, true), view = b.eng ? look : 'pali';
+  const b = build(s, p, true), view = !b.eng ? 'pali' : spot && look === 'english' ? 'side' : look;
   T.className = view;
   T.replaceChildren(el('h2', { textContent: s.title ? `${s.title}, ${s.ref}` : s.ref }), el('p', { className: 'sub', textContent: view === 'pali' ? '' : b.title }),
     ...b.rows.map(r => {
       const no = r.id ? el('button', { type: 'button', className: 'no', tabIndex: -1, textContent: shortId(s, r.id), title: 'Choose lines: click the first number, then the last' }) : el('span');
       const here = r.i === line ? [] : [['p', 'Pāli'], ['e', 'English']].filter(([k]) => canSet(s, r.i, k) && (k === 'p' ? view !== 'english' : b.eng && view !== 'pali'));
       line = r.i;
-      const row = el('div', { className: 'r' }, no, el('div', { className: 'p', lang: 'pi', textContent: r.p.replace(/[¶¦]/g, '') }), el('div', { className: 'e', textContent: r.e }),
+      const row = el('div', { className: 'r' }, no, el('div', { className: 'p', lang: 'pi' }, ...(spot?.i === r.i ? marked : t => [t])(r.p.replace(/[¶¦]/g, ''))), el('div', { className: 'e', textContent: r.e }),
         el('div', { className: 'sw' }, ...here.map(([k, name]) => {
           const on = isOn(s, r.i, k), c = el('button', { type: 'button', role: 'switch', ariaChecked: String(on), ariaLabel: `${name} peyyāla written out here`, title: `${name}: ${on ? 'written out; click for …' : 'as printed; click to write it out'}`, textContent: name[0] });
           c.dataset.k = k;
-          c.onclick = async () => { setAt(s, r.i, k, !on); await show(); T.querySelector(`.r[data-i="${r.i}"] .sw [data-k=${k}]`)?.focus({ preventScroll: true }); };
+          c.onclick = async () => { if (S.spot?.i === r.i) S.spot = null; setAt(s, r.i, k, !on); await show(); T.querySelector(`.r[data-i="${r.i}"] .sw [data-k=${k}]`)?.focus({ preventScroll: true }); };
           return c;
         })));
       row.dataset.i = r.i;
+      if (spot?.i === r.i) row.classList.add('spot');
       return row;
     }));
   if (fresh) T.scrollTop = 0;
   else if (top) { const r = T.querySelector(`.r[data-i="${top.dataset.i}"]`); if (r) T.scrollTop += r.getBoundingClientRect().top - T.getBoundingClientRect().top - off; }
   paint();
-  review(s, p, T);
+  if (seek) {
+    seek = false;
+    const at = T.querySelector('.spot mark') ?? T.querySelector('.spot');
+    if (at) T.scrollTop += at.getBoundingClientRect().top - T.getBoundingClientRect().top - T.clientHeight * .3;
+  }
   // what can be switched here
   const inPali = !!shape(s), inEnglish = b.rows.some(r => canSet(s, r.i, 'e')) && b.eng;
   for (const [k, can, x] of [['pe-p', inPali, S.pe.p], ['pe-e', inEnglish, S.pe.e]]) { $(k).disabled = !can; $(k).checked = can && x; $(k).indeterminate = can && Object.keys(setHere(s, k.at(-1))).length > 0; }
@@ -162,9 +175,11 @@ async function show(fresh) {
   document.title = `${s.ref} · Pali Piṭaka Press`;
 }
 function route() {
-  const s = S.all.find(x => x.id === decodeURIComponent(location.hash.slice(1))) ?? null;
-  if (s === now && s) return;
+  const [id, line, words] = decodeURIComponent(location.hash.slice(1)).split('/'), s = S.all.find(x => x.id === id) ?? null;
+  if (s === now && s && !line) return;
   now = s; sel = from = null;
+  spot = s && /^\d+$/.test(line ?? '') ? { s, i: +line, words: (words ?? '').split('~').filter(Boolean) } : null;
+  S.spot = spot; seek = !!spot;
   if (s && isOpen()) reveal();
   marks();
   show(true);
@@ -212,9 +227,9 @@ for (const [id, list] of [['add', 'chosen'], ['add-ai', 'ai']]) $(id).onclick = 
 $('prev').onclick = () => step(-1);
 $('next').onclick = () => step(1);
 $('side-on').onclick = () => document.querySelector('main').classList.toggle('wide');
-$('view').onchange = () => { look = $('view').value; put('view', look); show(); };
+$('view').onchange = () => { spot = null; look = $('view').value; put('view', look); show(); };
 $('source').onchange = () => { S.source = $('source').value; put('source', S.source); drawList(); show(); };
-for (const [id, k] of [['pe-p', 'p'], ['pe-e', 'e']]) $(id).onchange = () => { S.pe[k] = $(id).checked; put('peyyala', S.pe); setAll(now, k); show(); };      // for all places, also those set one by one in this sutta
+for (const [id, k] of [['pe-p', 'p'], ['pe-e', 'e']]) $(id).onchange = () => { S.pe[k] = $(id).checked; put('peyyala', S.pe); S.spot = null; setAll(now, k); show(); };      // for all places, also those set one by one in this sutta
 $('tools').addEventListener('click', e => { if (e.detail && e.target.closest('button')) T.focus({ preventScroll: true }); });      // so that the keys go on working
 
 // ---- keys

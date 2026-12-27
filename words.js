@@ -1,4 +1,4 @@
-import { LIST, startList } from './forai.js';
+import { LIST, LISTS, getList, startList } from './forai.js';
 // The word page: ONE list at a time, {name, words: [{p, g, r?: own renderings}], answers: {p: {choice, from, context, note, also, date}}, at: p,
 // before?: the answers before "Set all to Pāli", unsaved?}. It lives in localStorage; what the translators say about a word is in words.json.
 const $ = id => document.getElementById(id);
@@ -194,10 +194,6 @@ $('add').onsubmit = e => {
 
 // ---- the list and files
 $('reset').onclick = () => { if (leave()) { enter({ ...fresh(FIRST), cleared: true }); say('All the words, no choices made.'); } };
-$('site-list').onclick = async () => {
-  if (!leave()) return;
-  try { const l = await startList(null, true); enter({ ...l, answers: Object.assign(blank(), l.answers), at: l.words[0].p }); say(`Loaded: ${l.name}, ${Object.keys(l.answers).length} choices.`); } catch (e) { say('The list could not be loaded: ' + e.message, true); }
-};
 $('all-pali').onclick = () => {                  // this list; the choices before it are kept with it, for the way back
   const l = L();
   if (l.before) { l.answers = Object.assign(blank(), l.before); delete l.before; say('Your choices are back.'); }
@@ -250,7 +246,16 @@ function parse(s, name) {
   const list = fresh(name), [answers, left] = readAnswers(d, new Set(list.words.map(w => w.p)));
   return Object.keys(answers).length ? [{ ...list, answers }, left] : null;
 }
-$('load').onclick = () => { if (leave()) $('file').click(); };
+// what can be loaded: the lists of the site, or a file
+$('load').append(...[['', 'Load a list …'], ...LISTS.map(n => [n, n]), ['FILE', 'A file from your computer …']].map(([value, textContent]) => el('option', { value, textContent, hidden: !value, disabled: !value })));
+$('load').value = '';
+$('load').onchange = async () => {
+  const name = $('load').value;
+  $('load').value = '';
+  if (!name || !leave()) return;
+  if (name === 'FILE') return $('file').click();
+  try { const l = await getList(name), n = Object.keys(l.answers).length; enter({ ...l, answers: Object.assign(blank(), l.answers), at: (l.words.find(w => !l.answers[w.p]) ?? l.words[0]).p }); say(`Loaded: ${name}, ${n} of ${l.words.length} words chosen.`); } catch (e) { say('The list could not be loaded: ' + e.message, true); }
+};
 $('file').onchange = async () => {
   const f = $('file').files[0];
   $('file').value = '';

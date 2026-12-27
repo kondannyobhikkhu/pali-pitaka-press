@@ -52,10 +52,6 @@ main.wide #side { display: none; }
   #text .sw { flex-direction: column; }
   #send { margin-left: 0; }
 }
-/* review.js */
-#review { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; margin-top: .5rem; padding: .3rem .7rem; border: 1px solid var(--accent); border-radius: 5px; }
-#review button { margin-left: auto; padding: .2rem .7rem; }
-#text .mark { display: flex; gap: .3rem; margin: .1rem 0 .7rem 4.4rem; max-width: 34rem; }
-#text .mark button { padding: 0 .55rem; font-size: .95rem; color: var(--soft); }
-#text .mark [aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-#text .mark input { flex: 1; padding: 0 .5rem; font-size: .95rem; }
+/* a place that a link names: reader.html#mn28/144/sotaṁ */
+#text .r.spot { background: color-mix(in srgb, var(--accent) 9%, transparent); box-shadow: inset 3px 0 var(--accent); }
+#text mark { background: light-dark(#ffdf7a, #7a5a00); color: inherit; border-radius: 2px; padding: 0 1px; }

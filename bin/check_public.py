@@ -86,8 +86,13 @@ def main():
         if n == 'words.json':
             bad += words(json.loads(p.read_text()))
             continue
-        if n == 'kondannyo-pali.json':
-            d, f = json.loads(p.read_text()), Path.home() / 'pali-words/kondannyo-pali.json'
+        if n.startswith('reviews/'):                     # a reviewer's answers to Pali Issues, as saved there
+            d = json.loads(p.read_text())
+            if set(d) != {'report', 'date', 'list', 'answers'} or any(set(a) - {'no', 'what', 'places', 'mark', 'note', 'together'} for a in d['answers']):
+                bad.append(f'{n}: unknown fields')
+            continue
+        if re.fullmatch(r'[a-z]+-pali\.json', n):
+            d, f = json.loads(p.read_text()), Path.home() / 'pali-words' / n
             if set(d) != {'pali-press', 'name', 'date', 'words', 'answers'} or any(set(w) - {'p', 'g', 'r'} for w in d['words']) or any(set(a) - {'choice', 'from', 'context', 'note', 'also', 'date'} for a in d['answers'].values()):
                 bad.append(f'{n}: unknown fields')
             elif f.exists() and any(json.loads(f.read_text())[k] != d[k] for k in ('words', 'answers')):

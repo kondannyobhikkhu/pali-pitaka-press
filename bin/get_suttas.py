@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import approvals  # noqa: E402
 import ids  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,3 +20,4 @@ if __name__ == '__main__':
         if p.name not in names:
             print('no longer in PaliTexts, delete by hand if unwanted:', p.name)
     ids.main()
+    approvals.main()

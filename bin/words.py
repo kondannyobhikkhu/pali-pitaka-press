@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """pali-words/words.json (private, made by its build.py) -> words.json here (public): how each translator renders single words, and up to three
-example lines with their published English (the user's decision, 2026-12-25: fair use). kondannyo-pali.json: the user's own list, the one everybody starts with. Run again after the list changes.
+example lines with their published English (the user's decision, 2026-12-25: fair use). kondannyo-pali.json: the user's own list, the one everybody starts with; khantiko-pali.json: Khantiko's. Run again after the list changes.
 r: in how many passages each translator renders the word how, {translator: [passages, [[rendering, passages], ...]]}, counted by the translate session
 (~/PaliTexts/translate/renderings/results/words.json; the README.md there says how). bb, sc, ag: other words they use, without counts."""
 import json
@@ -48,6 +48,8 @@ rows = [{**{k: w[k] for k in KEEP}, 'dpd': [m for m in w['dpd'] if len(m) <= 100
          'r': {who: [x['n'], [r[:2] for r in x['r']]] for who, x in SAID.get(w['p'], {}).items()}, 'ex': [[*e[:3], bold(w, *e[:3])] for e in w['ex']]} for w in json.loads((Path.home() / 'pali-words/words.json').read_text())]
 (ROOT / 'words.json').write_text('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n]\n')
 # the list everybody starts with: the user's own choices (user, 2026-12-26: "automatically include the current kondannyo-pali into the words page")
-mine = json.loads((Path.home() / 'pali-words/kondannyo-pali.json').read_text())
-(ROOT / 'kondannyo-pali.json').write_text(json.dumps({**mine, 'name': 'kondannyo-pali'}, ensure_ascii=False, separators=(',', ':')) + '\n')
+# and the others in the drop-down of the page (user, 2026-12-27); a new one: its name here and in LISTS of forai.js. All have the words of the first.
+for name in ('khantiko-pali', 'kondannyo-pali'):
+    mine = json.loads((Path.home() / f'pali-words/{name}.json').read_text())
+    (ROOT / f'{name}.json').write_text(json.dumps({**mine, 'name': name}, ensure_ascii=False, separators=(',', ':')) + '\n')
 print(len(mine['answers']), 'choices of the user;', len(rows), 'words,', sum(len(r['ex']) for r in rows), 'examples; no rendering found in:', *(f"{r['p']} {e[0]}," for r in rows for e in r['ex'] if not e[3]))

@@ -88,7 +88,7 @@ export const shape = s => S.ids[s.id]?.[3];
 const places = (s, k) => k === 'e' && facing(s) ? (fits(entry(s), s) ? entry(s).put : undefined) : shape(s);
 export const canSet = (s, i, k) => !!places(s, k)?.[i];
 export const setHere = (s, k) => S.at[s.id]?.key === s.key ? S.at[s.id][k] : {};
-export const isOn = (s, i, k) => setHere(s, k)[i] ?? (S.pe[k] && !(k === 'e' && facing(s) ? entry(s).short : S.ids[s.id]?.[5])?.includes(i));
+export const isOn = (s, i, k) => (k === 'p' && S.spot?.s === s && S.spot.i === i) || (setHere(s, k)[i] ?? (S.pe[k] && !(k === 'e' && facing(s) ? entry(s).short : S.ids[s.id]?.[5])?.includes(i)));      // S.spot: the place a link names is written out, but not remembered so
 export const isSet = s => ['p', 'e'].flatMap(k => Object.keys(setHere(s, k)).filter(i => (S.of(s) !== 'no' || k === 'p') && (s.a === undefined || (+i >= s.a && +i <= s.b)))).length;
 export function setAt(s, i, k, on) {
   const x = S.at[s.id]?.key === s.key ? S.at[s.id] : { key: s.key, p: {}, e: {} };

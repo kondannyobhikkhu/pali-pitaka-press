@@ -1,0 +1,1213 @@
+{
+ "report": "pali-review",
+ "date": "2026-12-27",
+ "list": "2026-12-27",
+ "answers": [
+  {
+   "no": 1,
+   "what": "cakkhu / cakkhuṁ → sotaṁ",
+   "places": [
+    "MN 28:29-30.1",
+    "MN 148:11.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 2,
+   "what": "cakkhuṁ → sotaṁ",
+   "places": [
+    "MN 144:10.2",
+    "MN 144:10.8"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 3,
+   "what": "cakkhussa → sotassa",
+   "places": [
+    "AN 6.55:17.3",
+    "AN 6.55:17.15",
+    "AN 9.26:7.1",
+    "MN 148:11.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 4,
+   "what": "cakkhusmiṁ → sotasmiṁ",
+   "places": [
+    "MN 149:4-7.1",
+    "MN 149:12-18.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 5,
+   "what": "cakkhu / cakkhuṁ → ghānaṁ",
+   "places": [
+    "MN 28:31-32.1",
+    "MN 148:11.2"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 6,
+   "what": "cakkhuṁ → ghānaṁ",
+   "places": [
+    "MN 144:10.3",
+    "MN 144:10.9"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 7,
+   "what": "cakkhussa → ghānassa",
+   "places": [
+    "AN 6.55:17.4",
+    "AN 6.55:17.16",
+    "AN 9.26:7.2",
+    "MN 148:11.2"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 8,
+   "what": "cakkhusmiṁ → ghānasmiṁ",
+   "places": [
+    "MN 149:4-7.2",
+    "MN 149:12-18.2"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 9,
+   "what": "cakkhu / cakkhuṁ → jivhā",
+   "places": [
+    "MN 28:33-34.1",
+    "MN 148:11.3"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 10,
+   "what": "cakkhuṁ → jivhaṁ",
+   "places": [
+    "MN 144:10.4",
+    "MN 144:10.10"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 11,
+   "what": "cakkhussa → jivhāya",
+   "places": [
+    "AN 6.55:17.5",
+    "AN 6.55:17.17",
+    "AN 9.26:7.3",
+    "MN 148:11.3"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 12,
+   "what": "cakkhusmiṁ → jivhāya",
+   "places": [
+    "MN 149:4-7.3",
+    "MN 149:12-18.3"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 13,
+   "what": "cakkhu / cakkhuṁ → kāyo",
+   "places": [
+    "MN 28:35-36.1",
+    "MN 148:11.4"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 14,
+   "what": "cakkhuṁ → kāyaṁ",
+   "places": [
+    "MN 144:10.5",
+    "MN 144:10.11"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 15,
+   "what": "cakkhussa → kāyassa",
+   "places": [
+    "AN 6.55:17.6",
+    "AN 6.55:17.18",
+    "AN 9.26:7.4",
+    "MN 148:11.4"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 16,
+   "what": "cakkhusmiṁ → kāyasmiṁ",
+   "places": [
+    "MN 149:4-7.4",
+    "MN 149:12-18.4"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 17,
+   "what": "rūpaṁ → vedanā",
+   "places": [
+    "MN 22:27.2",
+    "MN 109:12.9",
+    "MN 109:17.1",
+    "MN 138:20.8",
+    "MN 138:21.8"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 18,
+   "what": "rūpaṁ → vedanaṁ",
+   "places": [
+    "MN 35:24.7",
+    "MN 35:25.3",
+    "MN 44:7.4",
+    "MN 44:8.4",
+    "MN 109:13.3",
+    "MN 134:8-13.9",
+    "MN 134:8-13.11",
+    "MN 138:20.8",
+    "MN 138:21.8"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 19,
+   "what": "rūpassa → vedanāya",
+   "places": [
+    "AN 4.90:3.4",
+    "AN 4.90:4.4",
+    "MN 122:16.3"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 20,
+   "what": "rūpasmiṁ → vedanāya",
+   "places": [
+    "MN 44:7.4",
+    "MN 44:8.4",
+    "MN 134:8-13.9",
+    "MN 134:8-13.11",
+    "MN 138:20.8",
+    "MN 138:21.8"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 21,
+   "what": "rūpe → vedanāya",
+   "places": [
+    "MN 109:12.9",
+    "MN 112:6.3"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 22,
+   "what": "rūpaṁ → saññā",
+   "places": [
+    "MN 22:27.3",
+    "MN 109:12.10",
+    "MN 109:17.2",
+    "MN 138:20.9",
+    "MN 138:21.9"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 23,
+   "what": "rūpaṁ → saññaṁ",
+   "places": [
+    "MN 35:24.8",
+    "MN 35:25.4",
+    "MN 44:7.5",
+    "MN 44:8.5",
+    "MN 109:13.4",
+    "MN 134:8-13.9",
+    "MN 134:8-13.11",
+    "MN 138:20.9",
+    "MN 138:21.9"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 24,
+   "what": "rūpassa → saññāya",
+   "places": [
+    "AN 4.90:3.5",
+    "AN 4.90:4.5",
+    "MN 122:16.4"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 25,
+   "what": "rūpasmiṁ → saññāya",
+   "places": [
+    "MN 44:7.5",
+    "MN 44:8.5",
+    "MN 134:8-13.9",
+    "MN 134:8-13.11",
+    "MN 138:20.9",
+    "MN 138:21.9"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 26,
+   "what": "rūpe → saññāya",
+   "places": [
+    "MN 109:12.10",
+    "MN 112:6.4"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 27,
+   "what": "rūpaṁ → saṅkhārā",
+   "places": [
+    "MN 22:27.4",
+    "MN 109:12.11",
+    "MN 109:17.3",
+    "MN 138:20.10",
+    "MN 138:21.10"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 28,
+   "what": "rūpaṁ → saṅkhāre",
+   "places": [
+    "MN 35:24.9",
+    "MN 35:25.5",
+    "MN 44:7.6",
+    "MN 44:8.6",
+    "MN 109:13.5",
+    "MN 134:8-13.9",
+    "MN 134:8-13.11",
+    "MN 138:20.10",
+    "MN 138:21.10"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 29,
+   "what": "rūpassa → saṅkhārānaṁ",
+   "places": [
+    "AN 4.90:3.6",
+    "AN 4.90:4.6",
+    "MN 122:16.5"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 30,
+   "what": "rūpasmiṁ → saṅkhāresu",
+   "places": [
+    "MN 44:7.6",
+    "MN 44:8.6",
+    "MN 134:8-13.9",
+    "MN 134:8-13.11",
+    "MN 138:20.10",
+    "MN 138:21.10"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 31,
+   "what": "rūpe → saṅkhāresu",
+   "places": [
+    "MN 109:12.11",
+    "MN 112:6.5"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 32,
+   "what": "pathaviṁ → āpaṁ",
+   "places": [
+    "MN 1:28.1",
+    "MN 49:12.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 33,
+   "what": "pathavito → āpato",
+   "places": [
+    "MN 1:28.1",
+    "MN 49:12.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 34,
+   "what": "pathaviyā → āpasmiṁ",
+   "places": [
+    "MN 1:28.1",
+    "MN 49:12.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 35,
+   "what": "pathaviyā → āpassa",
+   "places": [
+    "MN 49:12.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 36,
+   "what": "pathaviṁ → tejaṁ",
+   "places": [
+    "MN 1:29.1",
+    "MN 49:13.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 37,
+   "what": "pathavito → tejato",
+   "places": [
+    "MN 1:29.1",
+    "MN 49:13.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 38,
+   "what": "pathaviyā → tejasmiṁ",
+   "places": [
+    "MN 1:29.1",
+    "MN 49:13.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 39,
+   "what": "pathaviyā → tejassa",
+   "places": [
+    "MN 49:13.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 40,
+   "what": "pathaviṁ → vāyaṁ",
+   "places": [
+    "MN 1:30.1",
+    "MN 49:14.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 41,
+   "what": "pathavito → vāyato",
+   "places": [
+    "MN 1:30.1",
+    "MN 49:14.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 42,
+   "what": "pathaviyā → vāyasmiṁ",
+   "places": [
+    "MN 1:30.1",
+    "MN 49:14.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 43,
+   "what": "pathaviyā → vāyassa",
+   "places": [
+    "MN 49:14.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 44,
+   "what": "pathaviṁ → bhūte",
+   "places": [
+    "MN 1:31.1",
+    "MN 49:15.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 45,
+   "what": "pathavito → bhūtato",
+   "places": [
+    "MN 1:31.1",
+    "MN 49:15.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 46,
+   "what": "pathaviyā → bhūtesu",
+   "places": [
+    "MN 1:31.1",
+    "MN 49:15.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 47,
+   "what": "pathaviyā → bhūtānaṁ",
+   "places": [
+    "MN 49:15.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 48,
+   "what": "pathaviṁ → deve",
+   "places": [
+    "MN 1:32.1",
+    "MN 49:16.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 49,
+   "what": "pathavito → devato",
+   "places": [
+    "MN 1:32.1",
+    "MN 49:16.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 50,
+   "what": "pathaviyā → devesu",
+   "places": [
+    "MN 1:32.1",
+    "MN 49:16.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 51,
+   "what": "pathaviyā → devānaṁ",
+   "places": [
+    "MN 49:16.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 52,
+   "what": "pathaviṁ → pajāpatiṁ",
+   "places": [
+    "MN 1:33.1",
+    "MN 49:17.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 53,
+   "what": "pathavito → pajāpatito",
+   "places": [
+    "MN 1:33.1",
+    "MN 49:17.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 54,
+   "what": "pathaviyā → pajāpatismiṁ",
+   "places": [
+    "MN 1:33.1",
+    "MN 49:17.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 55,
+   "what": "pathaviyā → pajāpatissa",
+   "places": [
+    "MN 49:17.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 56,
+   "what": "pathaviṁ → brahmaṁ",
+   "places": [
+    "MN 1:34.1",
+    "MN 49:18.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 57,
+   "what": "pathavito → brahmato",
+   "places": [
+    "MN 1:34.1",
+    "MN 49:18.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 58,
+   "what": "pathaviyā → brahmasmiṁ",
+   "places": [
+    "MN 1:34.1",
+    "MN 49:18.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 59,
+   "what": "pathaviyā → brahmuno",
+   "places": [
+    "MN 49:18.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 60,
+   "what": "pathaviṁ → ābhassare",
+   "places": [
+    "MN 1:35.1",
+    "MN 49:19.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 61,
+   "what": "pathavito → ābhassarato",
+   "places": [
+    "MN 1:35.1",
+    "MN 49:19.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 62,
+   "what": "pathaviyā → ābhassaresu",
+   "places": [
+    "MN 1:35.1",
+    "MN 49:19.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 63,
+   "what": "pathaviyā → ābhassarānaṁ",
+   "places": [
+    "MN 49:19.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 64,
+   "what": "pathaviṁ → subhakiṇhe",
+   "places": [
+    "MN 1:36.1",
+    "MN 49:20.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 65,
+   "what": "pathavito → subhakiṇhato",
+   "places": [
+    "MN 1:36.1",
+    "MN 49:20.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 66,
+   "what": "pathaviyā → subhakiṇhesu",
+   "places": [
+    "MN 1:36.1",
+    "MN 49:20.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 67,
+   "what": "pathaviyā → subhakiṇhānaṁ",
+   "places": [
+    "MN 49:20.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 68,
+   "what": "pathaviṁ → vehapphale",
+   "places": [
+    "MN 1:37.1",
+    "MN 49:21.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 69,
+   "what": "pathavito → vehapphalato",
+   "places": [
+    "MN 1:37.1",
+    "MN 49:21.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 70,
+   "what": "pathaviyā → vehapphalesu",
+   "places": [
+    "MN 1:37.1",
+    "MN 49:21.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 71,
+   "what": "pathaviyā → vehapphalānaṁ",
+   "places": [
+    "MN 49:21.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 72,
+   "what": "pathaviṁ → abhibhuṁ",
+   "places": [
+    "MN 1:38.1",
+    "MN 49:22.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 73,
+   "what": "pathavito → abhibhūto",
+   "places": [
+    "MN 1:38.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 74,
+   "what": "pathavito → abhibhuto",
+   "places": [
+    "MN 49:22.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 75,
+   "what": "pathaviyā → abhibhusmiṁ",
+   "places": [
+    "MN 1:38.1",
+    "MN 49:22.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 76,
+   "what": "pathaviyā → abhibhussa",
+   "places": [
+    "MN 49:22.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 77,
+   "what": "pathaviṁ → ākāsānañcāyatanaṁ",
+   "places": [
+    "MN 1:39.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 78,
+   "what": "pathavito → ākāsānañcāyatanato",
+   "places": [
+    "MN 1:39.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 79,
+   "what": "pathaviyā → ākāsānañcāyatanasmiṁ",
+   "places": [
+    "MN 1:39.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 80,
+   "what": "pathaviṁ → viññāṇañcāyatanaṁ",
+   "places": [
+    "MN 1:40.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 81,
+   "what": "pathavito → viññāṇañcāyatanato",
+   "places": [
+    "MN 1:40.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 82,
+   "what": "pathaviyā → viññāṇañcāyatanasmiṁ",
+   "places": [
+    "MN 1:40.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 83,
+   "what": "pathaviṁ → ākiñcaññāyatanaṁ",
+   "places": [
+    "MN 1:41.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 84,
+   "what": "pathavito → ākiñcaññāyatanato",
+   "places": [
+    "MN 1:41.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 85,
+   "what": "pathaviyā → ākiñcaññāyatanasmiṁ",
+   "places": [
+    "MN 1:41.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 86,
+   "what": "pathaviṁ → nevasaññānāsaññāyatanaṁ",
+   "places": [
+    "MN 1:42.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 87,
+   "what": "pathavito → nevasaññānāsaññāyatanato",
+   "places": [
+    "MN 1:42.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 88,
+   "what": "pathaviyā → nevasaññānāsaññāyatanasmiṁ",
+   "places": [
+    "MN 1:42.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 89,
+   "what": "pathaviṁ → diṭṭhaṁ",
+   "places": [
+    "MN 1:43.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 90,
+   "what": "pathavito → diṭṭhato",
+   "places": [
+    "MN 1:43.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 91,
+   "what": "pathaviyā → diṭṭhasmiṁ",
+   "places": [
+    "MN 1:43.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 92,
+   "what": "pathaviṁ → sutaṁ",
+   "places": [
+    "MN 1:44.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 93,
+   "what": "pathavito → sutato",
+   "places": [
+    "MN 1:44.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 94,
+   "what": "pathaviyā → sutasmiṁ",
+   "places": [
+    "MN 1:44.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 95,
+   "what": "pathaviṁ → mutaṁ",
+   "places": [
+    "MN 1:45.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 96,
+   "what": "pathavito → mutato",
+   "places": [
+    "MN 1:45.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 97,
+   "what": "pathaviyā → mutasmiṁ",
+   "places": [
+    "MN 1:45.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 98,
+   "what": "pathaviṁ → viññātaṁ",
+   "places": [
+    "MN 1:46.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 99,
+   "what": "pathavito → viññātato",
+   "places": [
+    "MN 1:46.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 100,
+   "what": "pathaviyā → viññātasmiṁ",
+   "places": [
+    "MN 1:46.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 101,
+   "what": "pathaviṁ → ekattaṁ",
+   "places": [
+    "MN 1:47.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 102,
+   "what": "pathavito → ekattato",
+   "places": [
+    "MN 1:47.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 103,
+   "what": "pathaviyā → ekattasmiṁ",
+   "places": [
+    "MN 1:47.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 104,
+   "what": "pathaviṁ → nānattaṁ",
+   "places": [
+    "MN 1:48.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 105,
+   "what": "pathavito → nānattato",
+   "places": [
+    "MN 1:48.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 106,
+   "what": "pathaviyā → nānattasmiṁ",
+   "places": [
+    "MN 1:48.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 107,
+   "what": "pathaviṁ → sabbaṁ",
+   "places": [
+    "MN 1:49.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 108,
+   "what": "pathavito → sabbato",
+   "places": [
+    "MN 1:49.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  },
+  {
+   "no": 109,
+   "what": "pathaviyā → sabbasmiṁ",
+   "places": [
+    "MN 1:49.1"
+   ],
+   "mark": "right",
+   "note": "",
+   "together": true
+  }
+ ]
+}

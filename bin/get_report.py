@@ -6,6 +6,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import approvals  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT.parent / 'PaliTexts' / 'docs'
 GH = 'https://github.com/kondannyobhikkhu/'
@@ -49,25 +52,45 @@ GROUPS = [
     ("const plain = s => s.normalize", """// ---- one button for a whole group: only what has no mark yet; `all` = marked this way
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch { /* private window */ } };
 function together(id, xs, right = 'right') {
-  const left = xs.filter(x => !marks[idOf(x)]), done = xs.filter(x => marks[idOf(x)]?.all);
+  const open_ = xs.filter(x => !marks[idOf(x)]), done = xs.filter(x => marks[idOf(x)]?.all);
   const act = f => () => { f(); keep(); const y = scrollY; draw(); if (now && !$('card').classList.contains('idle')) open(now); scrollTo(0, y); document.querySelector(`#${id} button`)?.focus({ preventScroll: true }); };
   return el('div', { className: 'row together', id },
-    left.length ? el('button', { type: 'button', textContent: left.length === xs.length ? `Mark all ${xs.length} as ${right}` : `Mark the other ${left.length} as ${right}`, onclick: act(() => left.forEach(x => { marks[idOf(x)] = { ok: true, all: true }; })) }) : null,
+    open_.length ? el('button', { type: 'button', textContent: open_.length === xs.length ? `Mark all ${xs.length} as ${right}` : `Mark the other ${open_.length} as ${right}`, onclick: act(() => open_.forEach(x => { marks[idOf(x)] = { ok: true, all: true }; })) }) : null,
     done.length ? el('button', { type: 'button', textContent: `Undo (${done.length} marked together)`, onclick: act(() => done.forEach(x => { const m = marks[idOf(x)]; if (m.note) marks[idOf(x)] = { note: m.note }; else delete marks[idOf(x)]; })) }) : null);
 }
 const plain = s => s.normalize"""),
-    ("ask('ds', R.decisions);", "ask('ds', R.decisions); $('ds-all')?.remove(); $('ds').before(together('ds-all', R.decisions, 'agreed'));"),
-    ("$('forms').replaceChildren(...(words.length", "$('forms').replaceChildren(...(f || filter !== 'all' ? [] : [together('forms-all', R.forms.flatMap(g => g.xs))]), ...(words.length"),
+    ("ask('ds', R.decisions);", "ask('ds', R.decisions); $('ds-all')?.remove(); $('ds').before(together('ds-all', R.decisions.filter(left), 'agreed'));"),
+    ("$('forms').replaceChildren(...(words.length", "$('forms').replaceChildren(...(f || filter !== 'all' ? [] : [together('forms-all', R.forms.flatMap(g => g.xs).filter(left))]), ...(words.length"),
     ("g.intro ? el('p', { textContent: g.intro }) : '', g.heads", "g.intro ? el('p', { textContent: g.intro }) : '', together(`g${i}-all`, mine), g.heads"),
     ("set({ ok: marks[idOf(x)]?.ok === v ? null : v });", "set({ ok: marks[idOf(x)]?.ok === v ? null : v, all: undefined });"),
+    # what is approved (bin/approvals.py) is out of the lists, in a fold at the foot of the page (user, 2026-12-27); a mark or note against it can still be saved
+    ("const idOf = x => String(x.id ?? x.n),", "const YES = new Set(D.approved ?? []), left = x => !YES.has(idOf(x)), idOf = x => String(x.id ?? x.n),"),
+    ("$(id).replaceChildren(...qs.map(", "$(id).replaceChildren(...qs.filter(left).map("),
+    ("const f = plain($('find').value.trim()), pass", "sunk(); const f = plain($('find').value.trim()), pass"),
+    ("const fits = x => pass(x)", "const fits = x => left(x) && pass(x)"),
+    ("const mine = xs.filter(x => x.g === i); return [", "const mine = xs.filter(x => x.g === i); return !mine.length ? [] : ["),
+    ("$('save').disabled = !Object.keys(marks).length;\n}", """$('save').disabled = !order.some(toSave);
+}
+const toSave = x => { const m = marks[idOf(x)]; return !!m && (left(x) || m.ok === false || !!m.note); };
+function sunk() {
+  const xs = order.filter(x => !left(x)), box = $('approved');
+  box.hidden = !xs.length;
+  box.replaceChildren(el('summary', { textContent: `Approved (${xs.length})` }), el('div', {}, table(xs.filter(x => x.g !== undefined)), el('div', { className: 'chips' }, ...xs.filter(x => x.g === undefined).map(x => x.id ? el('button', { type: 'button', className: `f ${state(x)}`, textContent: `${x.id}  ${x.t}`, onclick: () => open(x) }) : button(x)))));
+}"""),
+    ("note.oninput = () => { set({ note: note.value.trim() }); $('save').disabled = !Object.keys(marks).length; };", "note.oninput = () => { set({ note: note.value.trim() }); $('save').disabled = !order.some(toSave); };"),
+    ("const out = order.filter(x => marks[idOf(x)]).map(", "const out = order.filter(toSave).map("),
+    ("const order = [...R.questions, ...R.decisions, ...R.items, ...R.forms.flatMap(g => g.xs)],", "const every = [...R.questions, ...R.decisions, ...R.items, ...R.forms.flatMap(g => g.xs)], order = [...every.filter(left), ...every.filter(x => !left(x))],"),
+    # the link goes to the place itself, with the words to mark there
+    ("href: `${reader}#${uid}`", "href: `${reader}#${p}/${encodeURIComponent(want.join('~'))}`"),
     ("note: m.note ?? '' }; });", "note: m.note ?? '', ...(m.all ? { together: true } : {}) }; });"),
-    ("Each is listed once, however often it occurs.", "Each is listed once, however often it occurs: your mark is for the form, wherever we wrote it with this change, and the places shown may not be all of them.")]
+    ("Each is listed once, however often it occurs.", "Each is listed once, however often it occurs: your mark is for the form, wherever we wrote it with this change, and the places shown may not be all of them.${YES.size ? ' Approved ones are out of the way, at the foot of the page.' : ''}")]
 
 
 def main():
     out = {}
     out['pali-issues.html'] = change('pali_issues.html', site('pali_issues', 'pali-issues', 'Pali Issues'), [
-        ('src="pali-issues.js"></script>', 'src="pali-issues.js"></script><script src="jump.js"></script>')])
+        ('src="pali-issues.js"></script>', 'src="pali-issues.js"></script><script src="jump.js"></script>'),
+        ('</main>', '<details id="approved" hidden></details>\n</main>')])
     out['pali-issues.js'] = change('pali_issues.js', (SRC / 'pali_issues.js').read_text(), GROUPS)
     page = site('technical_details', 'technical', 'Technical Details')
     page = re.sub(r'<code>~/PaliTexts/([^<]*)</code>', rf'<a href="{GH}PaliTexts">PaliTexts</a> <code>\1</code>', page)
@@ -103,6 +126,7 @@ def main():
             sys.exit(f'{name}: still there: {left[:3]}')
     for name, s in out.items():
         (ROOT / name).write_text(s)
+    approvals.main()
     print(*out)
 
 
