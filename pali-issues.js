@@ -26,7 +26,7 @@ const form = x => [x.new[0], x.new[1] ? el('mark', { textContent: x.new[1] }) : 
 const oldOf = x => x.old ?? R.groups[x.g].heads[x.col][0], changeOf = x => x.ch ?? R.groups[x.g].heads[x.col][1];
 const button = x => el('button', { type: 'button', className: `f ${state(x)}`, ariaPressed: String(now === x), onclick: () => open(x) }, ...form(x));
 const verbs = R.groups.length - 1, nouns = R.items.filter(x => x.g !== verbs).length;
-$('changes-say').textContent = `${nouns} changes of declension and ${R.items.length - nouns} of the verb. Each is listed once, however often it occurs. “Not in VRI” means that VRI prints the form nowhere, so only grammar supports it.`;
+$('changes-say').textContent = `${nouns} changes of declension and ${R.items.length - nouns} of the verb. Each is listed once, however often it occurs: your mark is for the form, wherever we wrote it with this change, and the places shown may not be all of them. “Not in VRI” means that VRI prints the form nowhere, so only grammar supports it.`;
 const ask = (id, qs) => $(id).replaceChildren(...qs.map(q => el('li', {}, el('button', { type: 'button', className: state(q), onclick: () => open(q) }, el('span', { className: 'num', textContent: q.id }), el('b', { textContent: q.t })))));
 const table = xs => el('table', { className: 'ls' }, el('thead', {}, el('tr', {}, ...['No.', 'Copied from', 'Written here', 'Change'].map((t, i) => el('th', { textContent: t, className: i === 3 ? 'ch' : '' })))), el('tbody', {}, ...xs.map(x =>
   el('tr', {}, el('td', { className: 'num', textContent: x.n }), el('td', { textContent: oldOf(x) }), el('td', {}, button(x), x.nw ? el('span', { className: 'nw', textContent: ' not in VRI' }) : null), el('td', { className: 'ch', textContent: changeOf(x) })))));
@@ -35,15 +35,24 @@ function matrix(g, xs) {
   return el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { textContent: 'for' }), ...g.heads.map(([w, c]) => el('th', {}, w, el('br'), el('small', { textContent: c }))))), el('tbody', {}, ...names.map(r =>
     el('tr', {}, el('th', { textContent: r }), ...g.heads.map((_, c) => el('td', {}, ...xs.filter(x => x.row === r && x.col === c).map(x => el('div', {}, button(x), el('span', { className: 'num', textContent: ` ${x.n}` }), x.nw ? el('span', { className: 'nw', textContent: ' not in VRI' }) : null)))))))));
 }
+// ---- one button for a whole group: only what has no mark yet; `all` = marked this way
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch { /* private window */ } };
+function together(id, xs, right = 'right') {
+  const left = xs.filter(x => !marks[idOf(x)]), done = xs.filter(x => marks[idOf(x)]?.all);
+  const act = f => () => { f(); keep(); const y = scrollY; draw(); if (now && !$('card').classList.contains('idle')) open(now); scrollTo(0, y); document.querySelector(`#${id} button`)?.focus({ preventScroll: true }); };
+  return el('div', { className: 'row together', id },
+    left.length ? el('button', { type: 'button', textContent: left.length === xs.length ? `Mark all ${xs.length} as ${right}` : `Mark the other ${left.length} as ${right}`, onclick: act(() => left.forEach(x => { marks[idOf(x)] = { ok: true, all: true }; })) }) : null,
+    done.length ? el('button', { type: 'button', textContent: `Undo (${done.length} marked together)`, onclick: act(() => done.forEach(x => { const m = marks[idOf(x)]; if (m.note) marks[idOf(x)] = { note: m.note }; else delete marks[idOf(x)]; })) }) : null);
+}
 const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 function draw() {
-  ask('qs', R.questions); ask('ds', R.decisions);
+  ask('qs', R.questions); ask('ds', R.decisions); $('ds-all')?.remove(); $('ds').before(together('ds-all', R.decisions, 'agreed'));
   const f = plain($('find').value.trim()), pass = { all: () => true, nw: x => x.nw || isForm(x), open: x => !state(x), no: x => state(x) === 'no' }[filter];
   const fits = x => pass(x) && (!f || (/^\d+$/.test(f) ? String(x.n) === f : plain(word(x)).includes(f) || !isForm(x) && plain(oldOf(x)).includes(f)));
   const xs = R.items.filter(fits), words = R.forms.map(g => ({ t: g.t, xs: g.xs.filter(fits) })).filter(g => g.xs.length);
-  $('forms').replaceChildren(...(words.length ? words.flatMap(g => [el('h3', { textContent: g.t }), el('div', { className: 'chips' }, ...g.xs.map(button))]) : [el('p', { className: 'soft', textContent: 'None of these' })]));
+  $('forms').replaceChildren(...(f || filter !== 'all' ? [] : [together('forms-all', R.forms.flatMap(g => g.xs))]), ...(words.length ? words.flatMap(g => [el('h3', { textContent: g.t }), el('div', { className: 'chips' }, ...g.xs.map(button))]) : [el('p', { className: 'soft', textContent: 'None of these' })]));
   $('list').replaceChildren(...(f || filter !== 'all' ? [el('p', { className: 'soft', textContent: xs.length === 1 ? '1 change' : `${xs.length} changes`, style: 'margin-top:14px' }), xs.length ? table(xs) : ''] :
-    R.groups.flatMap((g, i) => { const mine = xs.filter(x => x.g === i); return [el('h3', { textContent: g.t }), g.intro ? el('p', { textContent: g.intro }) : '', g.heads ? matrix(g, mine) : table(mine)]; })));
+    R.groups.flatMap((g, i) => { const mine = xs.filter(x => x.g === i); return [el('h3', { textContent: g.t }), g.intro ? el('p', { textContent: g.intro }) : '', together(`g${i}-all`, mine), g.heads ? matrix(g, mine) : table(mine)]; })));
   $('save').disabled = !Object.keys(marks).length;
 }
 // a very long line: only what stands around the first marked or supplied word
@@ -61,7 +70,7 @@ function open(x) {
   const set = c => { const m = { ...marks[idOf(x)], ...c }; if (m.ok == null && !m.note) delete marks[idOf(x)]; else marks[idOf(x)] = m; try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch { /* private window */ } };
   const yes = el('button', { type: 'button', textContent: q ? 'Leave it' : 'Right' }), nay = el('button', { type: 'button', textContent: q ? 'Change it' : 'Wrong' });
   const paint = () => { const ok = marks[idOf(x)]?.ok; yes.ariaPressed = String(ok === true); nay.ariaPressed = String(ok === false); };
-  const press = v => () => { set({ ok: marks[idOf(x)]?.ok === v ? null : v }); paint(); const s = scrollY; draw(); scrollTo(0, s); };
+  const press = v => () => { set({ ok: marks[idOf(x)]?.ok === v ? null : v, all: undefined }); paint(); const s = scrollY; draw(); scrollTo(0, s); };
   yes.onclick = press(true); nay.onclick = press(false); paint();
   const note = el('textarea', { value: mine.note ?? '', placeholder: q ? 'Your answer' : 'A note, or the right form', ariaLabel: 'Note' });
   note.oninput = () => { set({ note: note.value.trim() }); $('save').disabled = !Object.keys(marks).length; }; note.onchange = () => draw();
@@ -87,7 +96,7 @@ function open(x) {
 $('find').oninput = draw;
 for (const b of document.querySelectorAll('[data-f]')) b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
 $('save').onclick = () => {
-  const out = order.filter(x => marks[idOf(x)]).map(x => { const m = marks[idOf(x)]; return { no: x.id ?? x.n, what: x.t ?? (isForm(x) ? word(x) : `${oldOf(x)} → ${word(x)}`), places: x.at.map(p => `${D.passages[p].ref}:${D.passages[p].no}`), mark: m.ok === true ? (x.id ? 'leave' : 'right') : m.ok === false ? (x.id ? 'change' : 'wrong') : 'note only', note: m.note ?? '' }; });
+  const out = order.filter(x => marks[idOf(x)]).map(x => { const m = marks[idOf(x)]; return { no: x.id ?? x.n, what: x.t ?? (isForm(x) ? word(x) : `${oldOf(x)} → ${word(x)}`), places: x.at.map(p => `${D.passages[p].ref}:${D.passages[p].no}`), mark: m.ok === true ? (x.id ? 'leave' : 'right') : m.ok === false ? (x.id ? 'change' : 'wrong') : 'note only', note: m.note ?? '', ...(m.all ? { together: true } : {}) }; });
   const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ report: 'pali-review', date: new Date().toLocaleDateString('sv'), list: D.made, answers: out }, null, 1) + '\n'], { type: 'application/json' })), download: 'my-pali-review.json' });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
