@@ -53,7 +53,7 @@ def main():
             else:
                 del x['open']
     INDEX.write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n')
-    print(f'{len(yes)} of {len(all_)} entries approved; of {was} suttas with peyyāla written out {was - now} count as checked, {now} wait')
+    print(f'{len(yes)} of {len(all_)} entries approved; {now} suttas wait, {was - now} count as checked that PaliTexts still has open')
 
 
 if __name__ == '__main__':
