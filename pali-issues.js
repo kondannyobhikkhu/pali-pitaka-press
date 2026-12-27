@@ -46,7 +46,7 @@ function together(id, xs, right = 'right') {
 }
 const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 function draw() {
-  ask('qs', R.questions); ask('ds', R.decisions); $('ds-all')?.remove(); $('ds').before(together('ds-all', R.decisions.filter(left), 'agreed'));
+  ask('qs', R.questions); ask('ds', R.decisions); $('ds-all')?.remove(); $('ds').before(together('ds-all', R.decisions.filter(left), 'agreed')); ask('vs', R.variations);
   sunk(); const f = plain($('find').value.trim()), pass = { all: () => true, nw: x => x.nw || isForm(x), open: x => !state(x), no: x => state(x) === 'no' }[filter];
   const fits = x => left(x) && pass(x) && (!f || (/^\d+$/.test(f) ? String(x.n) === f : plain(word(x)).includes(f) || !isForm(x) && plain(oldOf(x)).includes(f)));
   const xs = R.items.filter(fits), words = R.forms.map(g => ({ t: g.t, xs: g.xs.filter(fits) })).filter(g => g.xs.length);
@@ -69,7 +69,7 @@ function near(text, marks) {
   const a = Math.max(0, at - 25), b = Math.min(ws.length, Math.max(at, 0) + 35), t = ws.slice(a, b).join(' ');
   return (a ? '… ' : '') + (sup[a] && !ws[a].includes('⟦') ? '⟦' : '') + t + (sup[b - 1] && !ws[b - 1].includes('⟧') ? '⟧' : '') + (b < ws.length ? ' …' : '');
 }
-const every = [...R.questions, ...R.decisions, ...R.items, ...R.forms.flatMap(g => g.xs)], order = [...every.filter(left), ...every.filter(x => !left(x))], isForm = x => x.g === undefined && !x.id;
+const every = [...R.questions, ...R.decisions, ...R.variations, ...R.items, ...R.forms.flatMap(g => g.xs)], order = [...every.filter(left), ...every.filter(x => !left(x))], isForm = x => x.g === undefined && !x.id;
 function open(x) {
   const y = scrollY; now = x; draw(); scrollTo(0, y);
   const q = !!x.id, f = isForm(x), want = q ? x.w : [word(x)], mine = marks[idOf(x)] ?? {}, at = order.indexOf(x), reader = document.body.dataset.reader;
@@ -90,19 +90,21 @@ function open(x) {
       same ? null : el('p', {}, el('span', { className: 'lab', textContent: 'VRI prints' }), near(t.p, want) || '(nothing here)'),
       same ? null : el('div', {}, el('span', { className: 'lab', textContent: 'Written out' }), a ? el('p', { textContent: '…' }) : null, ...t.r.slice(a, b).map(r => el('p', {}, ...rich(near(r, want), want))), b < t.r.length ? el('p', { className: 'soft', textContent: `… and ${t.r.length - b} more lines` }) : null),
       t.before.length ? el('details', {}, el('summary', { textContent: 'Lines before', style: 'font-size:16px;padding:4px 0' }), ...t.before.map(r => el('p', { textContent: near(r, []) }))) : null);
-  }).filter(Boolean), few = show.slice(0, 3), rest = show.slice(3);
+  }).concat((x.places ?? []).map(t => el('div', { className: 'ps' },
+    el('p', {}, el('b', { textContent: t.ref + (t.no ? ':' + t.no : '') }), reader ? ' ' : null, reader ? el('a', { href: reader + '#' + t.k, textContent: 'Open in the Reader' }) : null),
+    el('p', {}, ...rich(near(t.p, want), want)), el('p', {}, ...rich(near(t.e, want), want))))).filter(Boolean), few = show.slice(0, 3), rest = show.slice(3);
   const more = rest.length ? el('button', { type: 'button', textContent: `Show ${rest.length} more places` }) : null;
   if (more) more.onclick = () => more.replaceWith(...rest);
   $('card').className = 'box';
   $('card').replaceChildren(el('div', { className: 'row', style: 'margin:0 0 10px' }, go(-1), go(1), el('button', { type: 'button', id: 'close', textContent: 'Close', onclick: () => { $('card').className = 'box idle'; } })),
-    q ? el('h3', { textContent: x.t }) : el('h3', {}, f ? null : el('span', { className: 'num', textContent: `${x.n}  ` }), ...form(x)), el('p', { textContent: q ? x.x : f ? 'VRI prints this word nowhere. It was made by changing one part of a passage VRI does print.' : `Copied from ${oldOf(x)}. ${changeOf(x)}.${x.nw ? ' VRI prints this form nowhere.' : ''}` }),
+    q ? el('h3', { textContent: x.t }) : el('h3', {}, f ? null : el('span', { className: 'num', textContent: `${x.n}  ` }), ...form(x)), x.now ? el('p', {}, 'Now: ', el('b', { textContent: x.now }), el('br'), 'Also possible: ', el('b', { textContent: x.other })) : '', el('p', { textContent: q ? x.x : f ? 'VRI prints this word nowhere. It was made by changing one part of a passage VRI does print.' : `Copied from ${oldOf(x)}. ${changeOf(x)}.${x.nw ? ' VRI prints this form nowhere.' : ''}` }),
     el('div', { className: 'row', style: 'margin:0' }, yes, nay), note, ...few, more ?? '');
   $('card').scrollTop = 0;
 }
 $('find').oninput = draw;
 for (const b of document.querySelectorAll('[data-f]')) b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
 $('save').onclick = () => {
-  const out = order.filter(toSave).map(x => { const m = marks[idOf(x)]; return { no: x.id ?? x.n, what: x.t ?? (isForm(x) ? word(x) : `${oldOf(x)} → ${word(x)}`), places: x.at.map(p => `${D.passages[p].ref}:${D.passages[p].no}`), mark: m.ok === true ? (x.id ? 'leave' : 'right') : m.ok === false ? (x.id ? 'change' : 'wrong') : 'note only', note: m.note ?? '', ...(m.all ? { together: true } : {}) }; });
+  const out = order.filter(toSave).map(x => { const m = marks[idOf(x)]; return { no: x.id ?? x.n, what: x.t ?? (isForm(x) ? word(x) : `${oldOf(x)} → ${word(x)}`), places: x.places ? x.places.map(t => t.ref + (t.no ? ':' + t.no : '')) : x.at.map(p => `${D.passages[p].ref}:${D.passages[p].no}`), mark: m.ok === true ? (x.id ? 'leave' : 'right') : m.ok === false ? (x.id ? 'change' : 'wrong') : 'note only', note: m.note ?? '', ...(m.all ? { together: true } : {}) }; });
   const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ report: 'pali-review', date: new Date().toLocaleDateString('sv'), list: D.made, answers: out }, null, 1) + '\n'], { type: 'application/json' })), download: 'my-pali-review.json' });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };

@@ -39,6 +39,13 @@ def words(rows):
 def english(name, d):
     """english/: only what the user's own translation has (PaliTexts/translate/english), line for line; and none of the lines of the file with Bodhi's and Walshe's."""
     home, bad = Path.home() / 'PaliTexts', []
+    part = name.startswith('english-part/')
+    if name == 'english-part/names.json':
+        f = home / 'translate/titles.json'
+        ok = all(isinstance(v, str) and len(v) < 100 for v in d.values()) and (not home.exists() or (f.exists() and json.loads(f.read_text()) == d))
+        return [] if ok else [f'{name}: not the names in the user\'s own translation']
+    if name == 'english-part/index.json':
+        return [] if set(d) == {'suttas'} and all(set(x) <= {'key', 'rkey'} for x in d['suttas'].values()) else [f'{name}: unknown fields']
     if name == 'english/index.json':
         ok = set(d) == {'source', 'suttas'} and all(set(x) <= {'title', 'key', 'rkey'} for x in d['suttas'].values())
         return [] if ok else [f'{name}: unknown fields']
@@ -47,7 +54,7 @@ def english(name, d):
         if not all(re.fullmatch(re.escape(uid) + r':(R\d+\.\d+|[\d.\-]+[a-z]{0,2}(F\d+)?)|[a-z]{2,3}[\d.\-]+:[\d.\-]+[a-z]{0,2}(F\d+)?', k) and isinstance(v, str) for k, v in lines.items()):
             bad.append(f'{name}, {uid}: not numbered lines')
         if home.exists():
-            f = home / f'translate/english/{uid}.json'
+            f = home / f"translate/{'passages' if part else 'english'}/{uid}.json"
             mine = json.loads(f.read_text()) if f.exists() else {}
             bad += [f'{name}, {uid}: not in the user\'s own translation: {k} {v[:60]}' for k, v in lines.items() if mine.get(k) != v][:3]
         theirs = {x for x in other.get(uid, {}).get('lines', []) if len(x.split()) > 7}
@@ -71,7 +78,7 @@ def main():
             bad.append(f'{n}: this kind of file does not belong here')
         if n.endswith('.md') and n not in ('CLAUDE.md', 'PEYYALA.md', 'README.md') and not n.startswith(('vendor/', 'fonts/')):
             bad.append(f'{n}: a saved file, not part of the site')
-        if 'english' in n.lower() and not re.fullmatch(r'english/[a-z0-9]+\.json|bin/get_english\.mjs', n):
+        if 'english' in n.lower() and not re.fullmatch(r'english(-part)?/[a-z0-9]+\.json|bin/get_english\.mjs', n):
             bad.append(f'{n}: an English file')
         if not n.endswith('.json'):
             continue
@@ -80,7 +87,7 @@ def main():
             bad += [f'ids.json, {u}: not only numbers' for u, x in json.loads(p.read_text()).items()
                     if len(x) not in (2, 5, 6) or re.search('[A-Za-z]{3}', json.dumps(x[3:])) or not re.fullmatch(r'[0-9a-f]{12}', x[0]) or not re.fullmatch(f'{one}( {one})*', x[1])]
             continue
-        if n.startswith('english/'):
+        if n.startswith(('english/', 'english-part/')):
             bad += english(n, json.loads(p.read_text()))
             continue
         if n == 'words.json':

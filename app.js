@@ -1,6 +1,6 @@
 import { impose } from './impose.js';
 import { open, pageNow } from './viewer.js';
-import { $, FIELDS, FROM, NOTHING, S, add, build, changed, db, el, fold, hasEnglish, isOn, isSet, keep, load, loadChosen, loadEnglish, missing, nameOf, outdated, pali, put, recall, save,
+import { $, FIELDS, FROM, NOTHING, S, add, build, changed, db, el, fold, hasEnglish, inPart, isOn, isSet, keep, load, loadChosen, loadEnglish, missing, nameOf, outdated, pali, put, recall, save,
   shape, shortId, span, takeIn, tally, units } from './texts.js';
 import { pairs, tex } from './tex.js';
 import { cover, coverName, drawCover } from './cover.js';
@@ -53,8 +53,10 @@ function options() {
     if (old) say.push(`${n(old)}: “${nameOf.full()}” is out of date. Load the new file in the Reader, or choose another English.`);
     if (none) say.push(`${n(none)}: no English, so printed in Pāli only.`);
     for (const s of chosen) {
+      if (inPart(s) && !S.site.suttas[s.id].lines) { pali(s).then(options, () => {}); continue; }      // which lines have English is known once they are here
       const gone = missing(s);
-      if (gone?.length) say.push(`${s.ref}: ${gone.length} ${gone.length === 1 ? 'line has' : 'lines have'} no English yet${from(s, gone[0])}, so printed in Pāli only. Ask your AI for them, then load its file again.`);
+      if (gone?.length && inPart(s)) say.push(`${s.ref}: only the passages written out for …pe… are in English so far, so it is printed in Pāli only. Lines that all have English can be added as a section in the Reader.`);
+      else if (gone?.length) say.push(`${s.ref}: ${gone.length} ${gone.length === 1 ? 'line has' : 'lines have'} no English yet${from(s, gone[0])}, so printed in Pāli only. Ask your AI for them, then load its file again.`);
       else if (changed(s)) say.push(`${s.ref}: the Pāli has changed since this English was made. Look it over.`);
     }
     if (draft) say.push(`${n(draft)}: the Pāli and English lines were matched by computer and not yet checked by hand.`);

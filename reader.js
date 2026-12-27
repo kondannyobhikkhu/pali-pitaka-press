@@ -1,6 +1,6 @@
 // The Reader: find a sutta, read it, send it, a group or some of its lines to Books or to the AI page. Keys: s n N P, with or without Space before them.
-import { $, FIELDS, NOTHING, S, add, build, canSet, changed, db, el, fold, hasEnglish, isOn, keep, lineIds, load, loadChosen, loadEnglish, missing, nameOf, outdated, pali, put, recall, search, section, setAll, setAt, setHere,
-  shape, shortId, span, takeIn, tally, titleOf } from './texts.js';
+import { $, FIELDS, NOTHING, S, add, build, canSet, changed, db, el, fold, hasEnglish, inPart, isOn, keep, lineIds, load, loadChosen, loadEnglish, missing, nameOf, outdated, pali, put, recall, search, section, setAll, setAt, setHere,
+  shape, shortId, span, takeIn, tally, englishName } from './texts.js';
 
 const T = $('text'), side = $('list');
 let look = recall('view', 'side'), now = null, sel = null, from = null, last = null, turn = 0, what = [];      // the open sutta; the chosen lines [a, b]; a line number clicked first; the box ticked last
@@ -42,7 +42,7 @@ function box(b) {
   return i;
 }
 function leaf(s) {
-  const name = el('span', { textContent: s.title }), e = titleOf(s);
+  const name = el('span', { textContent: s.title }), e = englishName(s);
   if (e) name.append(el('small', { textContent: e }));
   const d = el('div', { className: 'leaf' }, box(s), el('button', { type: 'button', onclick: () => go(s) }, el('span', { className: 'ref', textContent: s.ref }), name));
   d.sutta = s;
@@ -141,7 +141,7 @@ async function show(fresh) {
   let line = null;
   const b = build(s, p, true), view = !b.eng ? 'pali' : spot && look === 'english' ? 'side' : look;
   T.className = view;
-  T.replaceChildren(el('h2', { textContent: s.title ? `${s.title}, ${s.ref}` : s.ref }), el('p', { className: 'sub', textContent: view === 'pali' ? '' : b.title }),
+  T.replaceChildren(el('h2', { textContent: s.title ? `${s.title}, ${s.ref}` : s.ref }), el('p', { className: 'sub', textContent: view === 'pali' ? '' : b.title || (englishName(s) ?? '') }),
     ...b.rows.map(r => {
       const no = r.id ? el('button', { type: 'button', className: 'no', tabIndex: -1, textContent: shortId(s, r.id), title: 'Choose lines: click the first number, then the last' }) : el('span');
       const here = r.i === line ? [] : [['p', 'Pāli'], ['e', 'English']].filter(([k]) => canSet(s, r.i, k) && (k === 'p' ? view !== 'english' : b.eng && view !== 'pali'));
@@ -171,6 +171,7 @@ async function show(fresh) {
   $('view').disabled = !b.eng; $('view').value = view;
   const gone = missing(s)?.length ?? 0, some = Object.keys(S.site.suttas).length || S.full;
   say(outdated(s) ? `“${nameOf.full()}” is out of date for this sutta. Load the new file.` : changed(s) ? 'The Pāli has changed since this English was made. Look it over.'
+    : gone && inPart(s) ? 'In English so far: only the passages written out for …pe…, and their originals.'
     : gone ? `${gone} ${gone === 1 ? 'line has' : 'lines have'} no English yet.` : some && !hasEnglish(s) ? `${nameOf[S.source]()} has no English of this sutta yet.` : '');
   document.title = `${s.ref} · Pali Piṭaka Press`;
 }

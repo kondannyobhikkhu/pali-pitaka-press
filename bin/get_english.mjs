@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // english/: the site's own English, from the user's translation (PaliTexts/translate/english). Only suttas that are named here, or that the site already has.
 //   get_english.mjs mn119 an6.70   puts these in; all others already there are brought up to date        get_english.mjs --out mn119   takes it out
-//   get_english.mjs --part         english-part/ (not in git, shown only on this computer): all of PaliTexts/translate/passages, English of single passages, for the user to look at
+//   get_english.mjs --part         english-part/: all of PaliTexts/translate/passages, English of single passages (user, 2026-12-27: after each batch "commit push and publish")
 // A sutta goes in only when every line has its English, short and in full. PaliTexts itself is only read.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -26,6 +26,13 @@ if (process.argv[2] === '--part') {
   if (strange.length) { console.log(`numbers no sutta has, nothing written: ${strange.slice(0, 5).join(', ')}`); process.exit(1); }
   mkdirSync(to, { recursive: true });
   for (const [k, d] of [...Object.entries(parts), ['index', { suttas }]]) writeFileSync(join(to, `${k}.json`), JSON.stringify(d) + '\n');
+  const names = join(FROM, '../titles.json');
+  if (existsSync(names)) {      // English names of the suttas, for the Reader's tree
+    const t = read(names), odd = Object.keys(t).filter(u => !all.has(u));
+    if (odd.length) { console.log(`names of no sutta: ${odd.slice(0, 5).join(', ')}`); process.exit(1); }
+    writeFileSync(join(to, 'names.json'), JSON.stringify(t) + '\n');
+    console.log(`${Object.keys(t).length} names`);
+  }
   console.log(`passages of ${Object.keys(suttas).length} suttas, ${n} lines, in english-part/`);
   process.exit(0);
 }

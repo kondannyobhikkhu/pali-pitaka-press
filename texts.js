@@ -43,15 +43,11 @@ export async function load() {
   loadChosen();
 }
 export async function loadEnglish() {
-  let site;
-  [S.full, S.own, site] = await Promise.all([db(s => s.get('english')).catch(() => null), db(s => s.get('own')).catch(() => null),
-    fetch('english/index.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null)]);
-  S.full ??= null; S.own ??= {};
-  if (site) S.site = site;
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {      // only on the maker's own computer: English of single passages, before it is published (get_english.mjs --part)
-    const some = await fetch('english-part/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-    if (some) S.site = { ...S.site, suttas: { ...Object.fromEntries(Object.entries(some.suttas).map(([u, x]) => [u, { ...x, folder: 'english-part' }])), ...S.site.suttas } };
-  }
+  let site, some, names_;
+  [S.full, S.own, site, some, names_] = await Promise.all([db(s => s.get('english')).catch(() => null), db(s => s.get('own')).catch(() => null),
+    ...['english/index', 'english-part/index', 'english-part/names'].map(f => fetch(`${f}.json`, { cache: 'no-cache' }).then(r => r.json()).catch(() => null))]);
+  S.full ??= null; S.own ??= {}; S.names = names_ ?? {};
+  if (site) S.site = { ...site, suttas: { ...Object.fromEntries(Object.entries(some?.suttas ?? {}).map(([u, x]) => [u, { ...x, some: true }])), ...site.suttas } };      // `some`: English of single passages only
 }
 const loaded = new Map();                         // the Pāli and the site's English, by part of the canon, fetched once
 function part(p, folder = 'suttas') {
@@ -62,7 +58,7 @@ function part(p, folder = 'suttas') {
 }
 /** The Pāli of a sutta; with it the site's English, where there is one. */
 export async function pali(s) {
-  const e = S.site.suttas[s.id], [all, eng] = await Promise.all([part(s.part), e && !e.lines ? part(s.part, e.folder ?? 'english') : null]), p = all[s.id];
+  const e = S.site.suttas[s.id], [all, eng] = await Promise.all([part(s.part), e && !e.lines ? part(s.part, e.some ? 'english-part' : 'english') : null]), p = all[s.id];
   if (eng) e.lines = eng[s.id];
   if (p?.key !== s.key || S.ids[s.id]?.[0] !== s.key || (p.rkey ?? null) !== (S.ids[s.id][2] ?? null)) throw new Error('the site has just been updated: reload the page');
   return p;
@@ -71,7 +67,7 @@ export async function pali(s) {
 // "mn 22", "sn12.1" (also inside a range such as SN 12.72-81), "sn 12", else any part of the names
 export function search(q) {
   const m = /^(dn|mn|sn|an|dhp|iti|snp|ud)(\d+)(?:\.(\d+))?$/.exec(q);
-  if (!m) return S.all.filter(s => fold(s.ref + ' ' + s.title + ' ' + (titleOf(s) ?? '')).includes(q));
+  if (!m) return S.all.filter(s => fold(s.ref + ' ' + s.title + ' ' + (englishName(s) ?? '')).includes(q));
   const [, book, a, b] = m;
   return S.all.filter(s => {
     const r = /^([a-z]+)(\d+)(?:\.(\d+))?(?:-(\d+))?$/.exec(s.id);
@@ -178,8 +174,10 @@ export const FROM = { site: s => S.site.suttas[s.id], full: s => S.full?.suttas[
 const entry = s => FROM[S.of(s)]?.(s);
 const facing = s => Array.isArray(entry(s)?.lines);      // PaliTexts' own file: line for line, not by number
 export const hasEnglish = s => !!entry(s);
+export const inPart = s => !!entry(s)?.some;      // the site has English only of the passages written out, and of their originals
 export const outdated = s => facing(s) && !fits(entry(s), s);
 export const changed = s => hasEnglish(s) && !facing(s) && !fits(entry(s), s);
+export const englishName = s => titleOf(s) ?? S.names?.[s.id];      // for finding one's way: also of suttas not yet in English
 export const titleOf = s => entry(s)?.title ?? entry(s)?.lines?.[`${s.id}:0.1`];
 export const nameOf = { site: () => 'Pali Piṭaka Press', full: () => S.full?.source || S.full?.name || 'My full version', own: s => S.own[s.id]?.source || S.own[s.id]?.name || 'My translation' };
 /** The numbers for which the English is wanting, as the peyyāla now stands. Null: no English, or none that goes by numbers. */

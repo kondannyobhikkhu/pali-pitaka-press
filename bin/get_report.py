@@ -79,7 +79,7 @@ function sunk() {
 }"""),
     ("note.oninput = () => { set({ note: note.value.trim() }); $('save').disabled = !Object.keys(marks).length; };", "note.oninput = () => { set({ note: note.value.trim() }); $('save').disabled = !order.some(toSave); };"),
     ("const out = order.filter(x => marks[idOf(x)]).map(", "const out = order.filter(toSave).map("),
-    ("const order = [...R.questions, ...R.decisions, ...R.items, ...R.forms.flatMap(g => g.xs)],", "const every = [...R.questions, ...R.decisions, ...R.items, ...R.forms.flatMap(g => g.xs)], order = [...every.filter(left), ...every.filter(x => !left(x))],"),
+    ("const order = [...R.questions, ...R.decisions, ...R.variations, ...R.items, ...R.forms.flatMap(g => g.xs)],", "const every = [...R.questions, ...R.decisions, ...R.variations, ...R.items, ...R.forms.flatMap(g => g.xs)], order = [...every.filter(left), ...every.filter(x => !left(x))],"),
     # the link goes to the place itself, with the words to mark there
     ("href: `${reader}#${uid}`", "href: `${reader}#${p}/${encodeURIComponent(want.join('~'))}`"),
     ("note: m.note ?? '' }; });", "note: m.note ?? '', ...(m.all ? { together: true } : {}) }; });"),
