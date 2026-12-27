@@ -14,17 +14,20 @@ const read = f => JSON.parse(readFileSync(f, 'utf8')), leaves = b => b.c ? b.c.f
 S.ids = read(join(ROOT, 'ids.json'));
 const all = new Map(leaves({ c: read(join(ROOT, 'suttas/index.json')) }).map(s => [s.id, s])), index = read(join(OUT, 'index.json'));
 if (process.argv[2] === '--part') {
-  const from = join(FROM, '../passages'), to = join(ROOT, 'english-part'), parts = {}, suttas = {}, strange = [];
+  const from = join(FROM, '../passages'), to = join(ROOT, 'english-part'), parts = {}, suttas = {}, strange = [], later = [];
   let n = 0;
   for (const f of readdirSync(from).filter(f => f.endsWith('.json'))) {
     const s = all.get(f.slice(0, -5)), e = read(join(from, f)), p = read(join(ROOT, `suttas/${s.part}.json`))[s.id], known = new Set(forAI(s, p).map(r => r[0]));
     strange.push(...Object.keys(e).filter(k => !known.has(k)));
+    const out = [...known].filter(k => /:R\d|F\d+$/.test(k));      // the lines written out: a sutta goes in once all of them have English
+    if (!out.length || out.some(k => !e[k]?.trim())) { later.push(s.id); continue; }
     n += Object.keys(e).length;
     (parts[s.part] ??= {})[s.id] = e;
     suttas[s.id] = { key: s.key, ...(p.rkey ? { rkey: p.rkey } : {}) };
   }
   if (strange.length) { console.log(`numbers no sutta has, nothing written: ${strange.slice(0, 5).join(', ')}`); process.exit(1); }
   mkdirSync(to, { recursive: true });
+  for (const f of readdirSync(to)) if (!['index.json', 'names.json'].includes(f) && !parts[f.slice(0, -5)]) rmSync(join(to, f));
   for (const [k, d] of [...Object.entries(parts), ['index', { suttas }]]) writeFileSync(join(to, `${k}.json`), JSON.stringify(d) + '\n');
   const names = join(FROM, '../titles.json');
   if (existsSync(names)) {      // English names of the suttas, for the Reader's tree
@@ -33,7 +36,7 @@ if (process.argv[2] === '--part') {
     writeFileSync(join(to, 'names.json'), JSON.stringify(t) + '\n');
     console.log(`${Object.keys(t).length} names`);
   }
-  console.log(`passages of ${Object.keys(suttas).length} suttas, ${n} lines, in english-part/`);
+  console.log(`passages of ${Object.keys(suttas).length} suttas, ${n} lines, in english-part/${later.length ? `; not yet complete: ${later.join(', ')}` : ''}`);
   process.exit(0);
 }
 const args = process.argv.slice(2), out = args[0] === '--out', named = args.filter(a => !a.startsWith('--'));
