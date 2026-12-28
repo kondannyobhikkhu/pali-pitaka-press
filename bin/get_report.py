@@ -69,6 +69,8 @@ const plain = s => s.normalize"""),
     ("const f = plain($('find').value.trim()), pass", "sunk(); const f = plain($('find').value.trim()), pass"),
     ("const fits = x => pass(x)", "const fits = x => left(x) && pass(x)"),
     ("const mine = xs.filter(x => x.g === i); return [", "const mine = xs.filter(x => x.g === i); return !mine.length ? [] : ["),
+    # an entry with no column in its group's table (SN's ablatives) is listed under it, not lost
+    ("g.heads ? matrix(g, mine) : table(mine)", "...(g.heads ? [mine.some(x => x.row) ? matrix(g, mine.filter(x => x.row)) : '', mine.some(x => !x.row) ? table(mine.filter(x => !x.row)) : ''] : [table(mine)])"),
     ("$('save').disabled = !Object.keys(marks).length;\n}", """$('save').disabled = !order.some(toSave);
 }
 const toSave = x => { const m = marks[idOf(x)]; return !!m && (left(x) || m.ok === false || !!m.note); };

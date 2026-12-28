@@ -52,7 +52,7 @@ function draw() {
   const xs = R.items.filter(fits), words = R.forms.map(g => ({ t: g.t, xs: g.xs.filter(fits) })).filter(g => g.xs.length);
   $('forms').replaceChildren(...(f || filter !== 'all' ? [] : [together('forms-all', R.forms.flatMap(g => g.xs).filter(left))]), ...(words.length ? words.flatMap(g => [el('h3', { textContent: g.t }), el('div', { className: 'chips' }, ...g.xs.map(button))]) : [el('p', { className: 'soft', textContent: 'None of these' })]));
   $('list').replaceChildren(...(f || filter !== 'all' ? [el('p', { className: 'soft', textContent: xs.length === 1 ? '1 change' : `${xs.length} changes`, style: 'margin-top:14px' }), xs.length ? table(xs) : ''] :
-    R.groups.flatMap((g, i) => { const mine = xs.filter(x => x.g === i); return !mine.length ? [] : [el('h3', { textContent: g.t }), g.intro ? el('p', { textContent: g.intro }) : '', together(`g${i}-all`, mine), g.heads ? matrix(g, mine) : table(mine)]; })));
+    R.groups.flatMap((g, i) => { const mine = xs.filter(x => x.g === i); return !mine.length ? [] : [el('h3', { textContent: g.t }), g.intro ? el('p', { textContent: g.intro }) : '', together(`g${i}-all`, mine), ...(g.heads ? [mine.some(x => x.row) ? matrix(g, mine.filter(x => x.row)) : '', mine.some(x => !x.row) ? table(mine.filter(x => !x.row)) : ''] : [table(mine)])]; })));
   $('save').disabled = !order.some(toSave);
 }
 const toSave = x => { const m = marks[idOf(x)]; return !!m && (left(x) || m.ok === false || !!m.note); };
