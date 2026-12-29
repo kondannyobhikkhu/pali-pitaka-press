@@ -9,6 +9,8 @@ EBGaramond-SemiBold.otf: Copyright:           Copyright 2017 The EB Garamond Pro
 EBGaramond-SemiBoldItalic.otf: Copyright:           Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
 LibertinusSerif-Regular.otf: Copyright:           Copyright © 2012-2024 The Libertinus Project Authors.
 LibertinusSerif-Semibold.otf: Copyright:           Copyright © 2012-2024 The Libertinus Project Authors.
+NotoSerifThai-Bold.ttf: Copyright:           Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+NotoSerifThai-Regular.ttf: Copyright:           Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
 
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

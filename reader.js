@@ -146,13 +146,12 @@ async function show(fresh) {
       const no = r.id ? el('button', { type: 'button', className: 'no', tabIndex: -1, textContent: shortId(s, r.id), title: 'Choose lines: click the first number, then the last' }) : el('span');
       const here = r.i === line ? [] : [['p', 'Pāli'], ['e', 'English']].filter(([k]) => canSet(s, r.i, k) && (k === 'p' ? view !== 'english' : b.eng && view !== 'pali'));
       line = r.i;
-      const row = el('div', { className: 'r' }, no, el('div', { className: 'p', lang: 'pi' }, ...(spot?.i === r.i ? marked : t => [t])(r.p.replace(/[¶¦]/g, ''))), el('div', { className: 'e', textContent: r.e }),
-        el('div', { className: 'sw' }, ...here.map(([k, name]) => {
+      const row = el('div', { className: 'r' }, el('div', { className: 'sw' }, ...here.map(([k, name]) => {
           const on = isOn(s, r.i, k), c = el('button', { type: 'button', role: 'switch', ariaChecked: String(on), ariaLabel: `${name} peyyāla written out here`, title: `${name}: ${on ? 'written out; click for …' : 'as printed; click to write it out'}`, textContent: name[0] });
           c.dataset.k = k;
           c.onclick = async () => { if (S.spot?.i === r.i) S.spot = null; setAt(s, r.i, k, !on); await show(); T.querySelector(`.r[data-i="${r.i}"] .sw [data-k=${k}]`)?.focus({ preventScroll: true }); };
           return c;
-        })));
+        })), no, el('div', { className: 'p', lang: 'pi' }, ...(spot?.i === r.i ? marked : t => [t])(r.p.replace(/[¶¦]/g, ''))), el('div', { className: 'e', textContent: r.e }));
       row.dataset.i = r.i;
       if (spot?.i === r.i) row.classList.add('spot');
       return row;

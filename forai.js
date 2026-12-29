@@ -1,4 +1,5 @@
 // What an AI gets: the word choices with the rules for using them, the form of its answer, and the Pāli. Used by words.js and app.js.
+const TH = !!globalThis.TH;                      // the pages are in Thai (lang.js): a Thai word list of its own, and a file that asks for Thai
 const today = () => new Date().toLocaleDateString('sv');
 /** The list everybody starts with: the user's own, by bin/words.py. It is put in place of nothing, or of a list nobody has touched. */
 export const LISTS = ['kondannyo-pali', 'khantiko-pali'];      // to choose from on the word page; each a file of that name (bin/words.py)
@@ -7,10 +8,17 @@ export async function getList(name) {
   return { name, words, answers };
 }
 export async function startList(now) {
+  if (TH) return now ?? { name: 'thai-words', lang: 'th', words: (await fetch('words.json', { cache: 'no-cache' }).then(r => r.json())).map(({ p, g }) => ({ p, g })), answers: {} };
   if (now && (now.cleared || now.unsaved || Object.keys(now.before ?? now.answers ?? {}).length || now.words?.some(w => w.r))) return now;
   return getList(LISTS[0]);
 }
-export const LIST = 'word-list';                  // localStorage: the one list of the word page
+export const LIST = TH ? 'word-list-th' : 'word-list';                  // localStorage: the one list of the word page
+
+// Pāli in Thai letters, as Thai editions print it: dukkha = ทุกฺข, kiṃ = กึ
+const CON = { kh: 'ข', gh: 'ฆ', ch: 'ฉ', jh: 'ฌ', 'ṭh': 'ฐ', 'ḍh': 'ฒ', th: 'ถ', dh: 'ธ', ph: 'ผ', bh: 'ภ', k: 'ก', g: 'ค', 'ṅ': 'ง', c: 'จ', j: 'ช', 'ñ': 'ญ', 'ṭ': 'ฏ', 'ḍ': 'ฑ', 'ṇ': 'ณ', t: 'ต', d: 'ท', n: 'น', p: 'ป', b: 'พ', m: 'ม', y: 'ย', r: 'ร', l: 'ล', v: 'ว', s: 'ส', h: 'ห', 'ḷ': 'ฬ' };
+const VOW = { a: ['', ''], 'ā': ['', 'า'], i: ['', 'ิ'], 'ī': ['', 'ี'], u: ['', 'ุ'], 'ū': ['', 'ู'], e: ['เ', ''], o: ['โ', ''] };
+export const thaiPali = s => s.normalize('NFC').toLowerCase().replace(/ṁ/g, 'ṃ').replace(/([kgcjṭḍtdpb]h|[kgṅcjñṭḍṇtdnpbmyrlvshḷ])?([aāiīuūeo])(ṃ)?|([kgcjṭḍtdpb]h|[kgṅcjñṭḍṇtdnpbmyrlvshḷ])/g,
+  (_, c, v, m, alone) => alone ? CON[alone] + 'ฺ' : VOW[v][0] + (c ? CON[c] : 'อ') + (m && v === 'i' ? 'ึ' : VOW[v][1] + (m ? 'ํ' : '')));
 
 const FORMAT = source => ['## The form of your answer', '',
   'The Pāli comes as JSON: each line has its SuttaCentral number, for example `"mn1:1.1": "evaṁ me sutaṁ -"`. Answer with the same JSON, the same numbers in the same order, and your English in place of the Pāli:', '',
@@ -27,12 +35,15 @@ const FORMAT = source => ['## The form of your answer', '',
 
 export function instructions(list, source = 'My translation, with an AI') {
   const cell = s => s.replace(/\s+/g, ' ').replace(/\|/g, '/'), A = list.answers, done = list.words.filter(w => A[w.p]), open = list.words.filter(w => !A[w.p]);
-  const out = [`# Word choices for translating Pāli suttas into English: ${cell(list.name)}`, '',
+  const thai = t => TH ? t.replaceAll('English', 'Thai') : t, keep = p => TH ? thaiPali(p) : p;
+  const out = [`# Word choices for translating Pāli suttas into ${TH ? 'Thai' : 'English'}: ${cell(list.name)}`, '',
     `Made on ${today()} with Pali Piṭaka Press. ${done.length} words decided${open.length ? `, ${open.length} not yet` : ''}.`, '',
     '## How to use these choices', '',
     '1. Translate from the Pāli itself. These are the translator’s own choices; use them in place of the words you would pick or remember from published translations.',
-    '2. A choice sets the direction; it is a guide, not a hard rule. Its grammatical form follows the sentence: “develop” may become “developing”, “developed” or “development”.',
-    '3. Where the English column has the Pāli word itself, marked “(Pāli)”, write that Pāli word in the English sentence and do not translate it: “This is the origin of dukkha”, not “of suffering”. Use the form given in the list, with its diacritics, whatever the case or number in the Pāli line; add an English plural or article where the sentence needs it. No English in brackets after it. Compounds of such words keep them too.',
+    TH ? '2. A choice sets the direction; it is a guide, not a hard rule. Fit it to the sentence with the usual Thai auxiliaries and prefixes (การ, ความ, ผู้, ย่อม and the like). Write natural, clear Thai, with the register used for the Buddha and for monastics. Follow the Pāli, not the readings of the commentaries.'
+      : '2. A choice sets the direction; it is a guide, not a hard rule. Its grammatical form follows the sentence: “develop” may become “developing”, “developed” or “development”.',
+    TH ? '3. Where the Thai column has the Pāli word itself, marked “(Pāli)”, write that Pāli word in Thai letters as given in the list, and do not translate it. No Thai in brackets after it. Compounds of such words keep them too.'
+      : '3. Where the English column has the Pāli word itself, marked “(Pāli)”, write that Pāli word in the English sentence and do not translate it: “This is the origin of dukkha”, not “of suffering”. Use the form given in the list, with its diacritics, whatever the case or number in the Pāli line; add an English plural or article where the sentence needs it. No English in brackets after it. Compounds of such words keep them too.',
     '4. “Also fine” words may be used where they fit the sentence better. “Pāli” there means the Pāli word may stay.',
     '5. “By context: yes” means the sense changes from passage to passage. Follow the note, and decide from the passage.',
     '6. The list has single words. Build compounds from their parts (sammādiṭṭhi from sammā and diṭṭhi). Opposites, verbs, adjectives and forms with sa- or a- follow their main word (savitakka and avitakka follow vitakka). A compound that has its own row uses that row.',
@@ -44,12 +55,12 @@ export function instructions(list, source = 'My translation, with an AI') {
   let g;
   for (const w of done) {
     const a = A[w.p];
-    if (w.g !== g) out.push(...(g === undefined ? [] : ['']), `### ${cell(g = w.g)}`, '', '| Pāli | English | Also fine | By context | Note |', '|---|---|---|---|---|');
-    out.push(`| ${[w.p, a.from === 'keep' ? `${w.p} (Pāli)` : a.choice, a.also.join(', '), a.context ? 'yes' : '', a.note].map(cell).join(' | ')} |`);
+    if (w.g !== g) out.push(...(g === undefined ? [] : ['']), `### ${cell(g = w.g)}`, '', thai('| Pāli | English | Also fine | By context | Note |'), '|---|---|---|---|---|');
+    out.push(`| ${[w.p, a.from === 'keep' ? `${keep(w.p)} (Pāli)` : a.choice, a.also.join(', '), a.context ? 'yes' : '', a.note].map(cell).join(' | ')} |`);
   }
-  if (open.length) out.push('', '## Not decided yet', '', 'Choose a fitting English word for each of these, use it consistently, and put it in your report:', '', open.map(w => w.p).join(', '));
-  out.push('', ...FORMAT(source));
-  return out.join('\n') + '\n';
+  if (open.length) out.push('', '## Not decided yet', '', thai('Choose a fitting English word for each of these, use it consistently, and put it in your report:'), '', open.map(w => w.p).join(', '));
+  out.push('', ...FORMAT(source).map(thai));
+  return (TH ? out.join('\n').replace('with the English you used', 'with the Thai you used').replace('gets the same English', 'gets the same Thai') : out.join('\n')) + '\n';
 }
 
 // texts: [{uid, title, rows: [[number, Pāli]]}]

@@ -31,6 +31,7 @@ main { display: grid; grid-template: minmax(24rem, auto) 4.6rem minmax(19rem, au
   .to svg { display: none; }
   .lobe, #lobe1, #lobe2, #lobe3 { position: static; transform: none; align-self: center; margin-top: .5rem; padding: .4rem .5rem; }
   #lobe1::after, #lobe3::after { content: " → Book Maker"; } #lobe2::after { content: " → AI Writer"; }
+  #lobe1:lang(th)::after, #lobe3:lang(th)::after { content: " → ทำหนังสือ"; } #lobe2:lang(th)::after { content: " → แปลด้วย AI"; }
   #to1, #to2 { display: none; } #write { margin-bottom: .6rem; } #to3 { align-self: center; height: 2.6rem; width: 2rem; } #to3 svg { display: block; position: static; width: 2rem; height: 2.6rem; }
   #dev { align-self: stretch; min-height: 0; margin-top: 1.2rem; border-radius: 3rem; }
 }

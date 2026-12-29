@@ -190,7 +190,7 @@ $('own-file').onchange = async () => {
 };
 $('own-remove').onclick = async () => {
   const n = Object.keys(S.own).length;
-  if (!confirm(`Remove the loaded English of ${n} ${n === 1 ? 'sutta' : 'suttas'} from this browser? The files on your computer stay.`)) return;
+  if (!confirm(globalThis.T(`Remove the loaded English of ${n} ${n === 1 ? 'sutta' : 'suttas'} from this browser? The files on your computer stay.`))) return;
   S.own = {}; drawOrder(); tell('Removed.');
   try { await db(s => s.delete('own')); } catch { /* private window: nothing was kept */ }
 };

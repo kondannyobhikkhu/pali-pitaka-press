@@ -97,6 +97,10 @@ def main():
         if n == 'words.json':
             bad += words(json.loads(p.read_text()))
             continue
+        if n == 'words-th.json':                         # the Thai words to choose from: Pāli word -> Thai, a * = the usual one
+            d = json.loads(p.read_text())
+            bad += [f'{n}: {k}: not a list of short Thai words' for k, v in d.items() if not isinstance(v, list) or any(not isinstance(t, str) or len(t) > 60 or re.search('[A-Za-z]', t) for t in v)]
+            continue
         if n.startswith('reviews/'):                     # a reviewer's answers to Pali Issues, as saved there
             d = json.loads(p.read_text())
             if set(d) != {'report', 'date', 'list', 'answers'} or any(set(a) - {'no', 'what', 'places', 'mark', 'note', 'together'} for a in d['answers']):

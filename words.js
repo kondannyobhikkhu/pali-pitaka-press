@@ -1,12 +1,13 @@
-import { LIST, LISTS, getList, startList } from './forai.js';
+import { LIST, LISTS, getList, startList, thaiPali } from './forai.js';
 // The word page: ONE list at a time, {name, words: [{p, g, r?: own renderings}], answers: {p: {choice, from, context, note, also, date}}, at: p,
 // before?: the answers before "Set all to Pāli", unsaved?}. It lives in localStorage; what the translators say about a word is in words.json.
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const FILE = 'pali-press', FIRST = 'Teaching words';
+const TH = globalThis.TH, T = globalThis.T;       // in Thai (lang.js): the Thai candidates of words-th.json in place of the English renderings, and a list of its own
+const FILE = 'pali-press', FIRST = TH ? 'thai-words' : 'Teaching words';
 const norm = s => s.normalize('NFC').trim().replace(/\s+/g, ' ').replace(/ṁ/g, 'ṃ');
 const today = () => new Date().toLocaleDateString('sv');
-let known, one, trail = [];
+let known, thai = {}, one, trail = [];
 const L = () => one, W = () => L().words, at = () => Math.max(0, W().findIndex(w => w.p === L().at));
 const blank = () => Object.create(null);
 
@@ -25,7 +26,7 @@ function recall() {
 }
 const fresh = name => ({ name, words: [...known.values()].map(({ p, g }) => ({ p, g })), answers: blank() });
 function changed() { one.unsaved = true; keep(); }
-const leave = () => !one.unsaved || !Object.keys(one.before ?? one.answers).length || confirm('Your choices are not saved to a file. Replace them?');
+const leave = () => !one.unsaved || !Object.keys(one.before ?? one.answers).length || confirm(T('Your choices are not saved to a file. Replace them?'));
 async function start() {                         // the site's list, if there is none here yet
   recall();
   try { one = await startList(one); one.answers = Object.assign(blank(), one.answers); } catch { one ??= fresh(FIRST); }
@@ -59,17 +60,18 @@ function renderings(w, a) {
     if (who) o.from.add(who);
     return o;
   };
-  w.r?.forEach(t => put(t, 'this list'));
+  w.r?.forEach(t => put(t, T('this list')));
   const kept = [];
-  for (const [who, [, rs]] of Object.entries(i?.r ?? {})) for (const [label, n] of rs) {
+  if (TH) for (const t of thai[w.p] ?? []) put(t.replace(/\*$/, ''), t.endsWith('*') && T('usual'));
+  else for (const [who, [, rs]] of Object.entries(i?.r ?? {})) for (const [label, n] of rs) {
     const ts = choices(label);
     if (label.endsWith('(Pāli)')) kept.push([ts[0], who, n]);
     else if (ts.length) { const o = put(ts[0]); ts.slice(1).forEach(t => { if (!o.forms.includes(t)) o.forms.push(t); }); o.n[who] = (o.n[who] ?? 0) + n; }
   }
-  if (i) { i.bb.forEach(t => put(t, 'Bodhi')); i.sc.forEach(t => put(t, 'Sujato')); i.ag.forEach(t => put(t, 'Aj. Geoff')); i.dpd.forEach(t => put(t, 'DPD')); }
+  if (i && !TH) { i.bb.forEach(t => put(t, 'Bodhi')); i.sc.forEach(t => put(t, 'Sujato')); i.ag.forEach(t => put(t, 'Aj. Geoff')); i.dpd.forEach(t => put(t, 'DPD')); }
   for (const [t, who, n] of kept) { const to = m.get(family(t))?.n ?? pali; to[who] = (to[who] ?? 0) + n; }
   const there = t => t === 'Pāli' || [...m.values()].some(o => o.forms.includes(t));
-  if (a) for (const t of [...(a.from === 'own' || a.from === 'keep' ? [] : [a.choice]), ...a.also]) if (!there(t)) put(t, 'your choice');      // nothing that was chosen goes missing
+  if (a) for (const t of [...(a.from === 'own' || a.from === 'keep' ? [] : [a.choice]), ...a.also]) if (!there(t)) put(t, T('your choice'));      // nothing that was chosen goes missing
   const weight = o => Object.entries(o.n).reduce((s, [who, n]) => s + (i.r[who][0] < FEW ? n / FEW / 4 : n / i.r[who][0]), 0);
   return [[...m.values()].sort((x, y) => weight(y) - weight(x)), pali];
 }
@@ -117,12 +119,12 @@ function draw() {
   $('form').hidden = $('see').hidden = !w;
   $('count').textContent = !w ? 'No words yet: add one below.' : done === W().length ? `All ${done} done` : `${done} of ${W().length} done`;
   $('bar').max = W().length || 1; $('bar').value = done;
-  let g; const out = [], q = plain($('find').value), shown = sorted().filter(x => !q || plain(x.p).includes(q) || ` ${plain(L().answers[x.p]?.choice ?? '').replace(/-/g, ' ')}`.includes(` ${q}`));
+  let g; const out = [], q = plain($('find').value), shown = sorted().filter(x => !q || plain(x.p).includes(q) || (TH && [thaiPali(x.p), L().answers[x.p]?.choice ?? ''].some(t => plain(t).includes(q))) || ` ${plain(L().answers[x.p]?.choice ?? '').replace(/-/g, ' ')}`.includes(` ${q}`));
   $('find-clear').disabled = !$('find').value;
   if (!shown.length && W().length) out.push(el('p', { className: 'soft', textContent: 'No word found.' }));
   shown.forEach(x => {
     if (order === 'group' && x.g !== g) out.push(el('h3', { textContent: g = x.g }));
-    const a = L().answers[x.p], b = el('button', { type: 'button', textContent: x.p, onclick: () => go(x.p) });
+    const a = L().answers[x.p], b = el('button', { type: 'button', textContent: TH ? `${x.p}  ${thaiPali(x.p)}` : x.p, onclick: () => go(x.p) });
     if (a) b.append(el('span', { textContent: '✓ ' + a.choice }));
     if (x === w) b.setAttribute('aria-current', 'true');
     out.push(b);
@@ -134,14 +136,14 @@ function draw() {
 }
 function drawWord(w) {
   const a = L().answers[w.p], i = known.get(w.p), own = el('input', { id: 'own', placeholder: 'Your own word', ariaLabel: 'Your own word', autocomplete: 'off' });
-  $('word').textContent = w.p;
-  $('info').textContent = [w.g, i && `in ${i.n.toLocaleString('en')} lines${i.mixed ? ' (the same form is often another word or sense)' : ''}`, i?.lit && `literally “${i.lit}”`].filter(Boolean).join(' · ');
+  $('word').textContent = TH ? `${w.p}  ${thaiPali(w.p)}` : w.p;
+  $('info').textContent = [w.g, i && `in ${i.n.toLocaleString('en')} lines${i.mixed ? ' (the same form is often another word or sense)' : ''}`, i?.lit && !TH && `literally “${i.lit}”`].filter(Boolean).join(' · ');
   const mine = el('input', { type: 'radio', name: 'c', value: 'OWN' });
   own.oninput = own.onfocus = () => { mine.checked = true; };
   const [rows, pali] = renderings(w, a), low = x => x.toLowerCase(), taken = a ? [a.choice, ...a.also].map(low) : [];
   const line = o => { const t = o.forms.find(v => v === a?.choice) ?? o.t; return row(t, t, i ? who(i, o.n, o.from) : [...o.from].join(', '), o.forms); };
   const folded = o => !Object.keys(o.n).length && [...o.from].join() === 'DPD' && !o.forms.some(x => taken.includes(low(x))), more = rows.filter(folded);      // only the dictionary has it, and it is not chosen
-  $('opts').replaceChildren(row('KEEP', `Keep as Pāli: ${w.p}`, 'keep', [], i ? who(i, pali) : ''),
+  $('opts').replaceChildren(row('KEEP', TH ? `คงคำบาลีไว้: ${thaiPali(w.p)}` : `Keep as Pāli: ${w.p}`, 'keep', [], i ? who(i, pali) : ''),
     ...rows.filter(o => !folded(o)).map(line), ...(more.length ? [el('details', {}, el('summary', { textContent: `More from the dictionary (${more.length})` }), ...more.map(line))] : []), el('label', {}, mine, own));
   if (a) {
     const hit = [...document.getElementsByName('c')].find(r => r !== mine && (a.from === 'keep' ? r.value === 'KEEP' : r.value === a.choice && r.value !== 'KEEP'));
@@ -175,7 +177,7 @@ $('skip').onclick = next;
 $('back').onclick = () => { const p = trail.pop(); if (W().some(w => w.p === p)) go(p, true); else draw(); };
 $('off').onclick = () => {
   const i = at(), w = W()[i];
-  if (!confirm(`Take ${w.p} off this list${L().answers[w.p] ? ', with your choice for it' : ''}?`)) return;
+  if (!confirm(T(`Take ${w.p} off this list${L().answers[w.p] ? ', with your choice for it' : ''}?`))) return;
   W().splice(i, 1); delete L().answers[w.p]; trail = trail.filter(p => p !== w.p);
   L().at = (W()[i] ?? W()[0])?.p; changed(); draw();
 };
@@ -209,7 +211,7 @@ function download(text, ending, type) {
   el('a', { href: url, download: `${name}${ending}` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
-const file = answers => JSON.stringify({ [FILE]: 'words', name: L().name, date: today(), words: W(), ...(answers && { answers }) }, null, 1);
+const file = answers => JSON.stringify({ [FILE]: 'words', name: L().name, ...(TH && { lang: 'th' }), date: today(), words: W(), ...(answers && { answers }) }, null, 1);
 $('save').onclick = () => { download(file(L().answers), '.json', 'application/json'); if (!one.before) { delete one.unsaved; keep(); } };
 $('save-words').onclick = () => download(file(), '-words-only.json', 'application/json');
 const text = x => typeof x === 'string' ? x.trim().slice(0, 500) : '';
@@ -247,7 +249,7 @@ function parse(s, name) {
   return Object.keys(answers).length ? [{ ...list, answers }, left] : null;
 }
 // what can be loaded: the lists of the site, or a file
-$('load').append(...[['', 'Load a list …'], ...LISTS.map(n => [n, n]), ['FILE', 'A file from your computer …']].map(([value, textContent]) => el('option', { value, textContent, hidden: !value, disabled: !value })));
+$('load').append(...[['', 'Load a list …'], ...(TH ? [] : LISTS).map(n => [n, n]), ['FILE', 'A file from your computer …']].map(([value, textContent]) => el('option', { value, textContent, hidden: !value, disabled: !value })));
 $('load').value = '';
 $('load').onchange = async () => {
   const name = $('load').value;
@@ -260,8 +262,11 @@ $('file').onchange = async () => {
   const f = $('file').files[0];
   $('file').value = '';
   if (!f) return;
-  const got = parse(await f.text(), f.name.replace(/\.[^.]*$/, ''));
+  const read = await f.text(), got = parse(read, f.name.replace(/\.[^.]*$/, ''));
   if (!got) return say('That is not a word list: it must be a file saved here, or plain text with one Pāli word on each line.', true);
+  const inThai = Object.values(got[0].answers).some(a => /[\u0e01-\u0e4e]/.test(a.choice)) || /"lang": ?"th"/.test(read);
+  if (!TH && inThai) return say('That list is in Thai. Press “ไทย” above first, then load it.', true);
+  if (TH && !inThai && Object.values(got[0].answers).some(a => a.from !== 'keep')) return say('That list is in English. Press “English” above first, then load it.', true);
   const [list, left] = got, n = Object.keys(list.answers).length;
   say(`Loaded: ${list.words.length} ${list.words.length === 1 ? 'word' : 'words'}, ${n} ${n === 1 ? 'choice' : 'choices'}.` + (left ? ` ${left} more in the file are for words not on the list, so they were left out.` : ''));
   list.at = list.words.find(w => !list.answers[w.p])?.p;
@@ -270,6 +275,7 @@ $('file').onchange = async () => {
 
 // ---- start
 known = new Map((await fetch('words.json', { cache: 'no-cache' }).then(r => r.json())).map(w => [w.p, w]));
+if (TH) thai = await fetch('words-th.json', { cache: 'no-cache' }).then(r => r.json());
 await start();
 if (!W().some(w => w.p === L().at)) L().at = W().find(w => !L().answers[w.p])?.p;
 draw();

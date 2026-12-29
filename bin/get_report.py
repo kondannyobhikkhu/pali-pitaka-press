@@ -56,8 +56,8 @@ def site(src, name, title):
     return change(f'{src}.html', page, [
         (f'<title>{title}</title>', f'''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
 <title>{title} · Pali Piṭaka Press</title><link rel="icon" href="data:,">'''),
-        ('</head>', '<link rel="stylesheet" href="dev.css">\n<script src="look.js"></script>\n</head>'),
-        ('<body>', '<body data-reader="reader.html">\n' + bar(name)),
+        ('</head>', '<link rel="stylesheet" href="dev.css">\n<script src="lang.js"></script>\n<script src="look.js"></script>\n</head>'),
+        ('<body>', '<body data-reader="reader.html" data-english>\n' + bar(name)),
         (f'src="{src}_data.js"', f'src="{name}-data.js"'), (f'src="{src}.js"', f'src="{name}.js"')])
 
 
