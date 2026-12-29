@@ -37,7 +37,8 @@ def words(rows):
 
 
 # idamavoca bhagavā …pe…; etaṁ mama, esohamasmi, eso me attā: there is hardly another way to say them
-STOCK = {'This is what the Blessed One said …', '‘This is mine, this I am, this is my self’?”'}
+STOCK = {'This is what the Blessed One said …', '‘This is mine, this I am, this is my self’?”',
+         '‘As before, so after; as after, so before;', 'as below, so above; as above, so below;'}      # yathā pure tathā pacchā, yathā adho tathā uddhaṁ
 
 
 def english(name, d):
