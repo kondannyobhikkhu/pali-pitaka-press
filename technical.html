@@ -40,6 +40,9 @@ code,pre{font:var(--small)/1.55 "JetBrainsMono Nerd Font",ui-monospace,monospace
 #tools{position:sticky;top:0;background:var(--bg);padding:10px 0;margin:0;border-bottom:1px solid var(--line);z-index:1}#find{width:190px}
 .same{columns:2;column-gap:32px;padding:0;list-style:none}.same li{break-inside:avoid;margin-bottom:4px}
 #close{display:none}
+.how{padding-left:1.3em;margin:0}.how li{margin:0 0 22px;padding-left:6px}.how li::marker{color:var(--accent);font-weight:600;font-size:var(--sub)}.how h3{margin:0 0 4px}.how p{margin:0 0 6px;max-width:74ch}.how b{font-weight:600}
+.tr{display:grid;grid-template-columns:300px minmax(0,1fr);gap:6px 28px;padding:16px 0;border-top:1px solid var(--line)}.tr h3{margin:0 0 4px}.tr p{margin:0}.tr pre{white-space:pre-wrap;overflow-wrap:anywhere}td code,th code{white-space:nowrap}
+@media(max-width:800px){.tr{grid-template-columns:minmax(0,1fr)}td code,th code{white-space:normal}}
 @media(max-width:1000px){.rev,.grow{grid-template-columns:minmax(0,1fr)}#count{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#card{position:fixed;inset:auto 0 0 0;max-height:62vh;border-radius:10px 10px 0 0;box-shadow:0 -4px 24px #0004;z-index:3}#card.idle{display:none}#close{display:inline-block}}
 @media(max-width:640px){.once{grid-template-columns:1fr}.same{columns:1}#pass .ln,#pass .ln.one{grid-template-columns:1fr}#tools{position:static}.ls .ch{display:none}h1{font-size:var(--head)}[role=tab]{font-size:var(--body)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -52,10 +55,11 @@ code,pre{font:var(--small)/1.55 "JetBrainsMono Nerd Font",ui-monospace,monospace
 <div id="site"><strong><a href="./" aria-label="Pali Piṭaka Press">Pali Pi<span class="dotb">t</span>aka Press</a></strong>
 <nav aria-label="Pages"><a href="reader.html">Pali Reader</a><a href="books.html">Book Maker</a><a href="ai.html">AI Writer</a><a href="pali-issues.html" aria-current="page">Development</a></nav>
 <button type="button" id="look"></button></div>
-<nav class="sub" aria-label="Development"><a href="pali-issues.html">Pali Issues</a><a href="technical.html" aria-current="page">Technical Details</a></nav>
+<nav class="sub" aria-label="Development"><a href="pali-issues.html">Pali Issues</a><a href="progress.html">Progress</a><a href="technical.html" aria-current="page">Technical Details</a></nav>
 <main>
 <h1>Technical Details</h1>
-<h2 style="margin-top:28px">Watch one sutta grow</h2>
+<nav id="jump" aria-label="On this page"><a href="#grow">Watch one sutta grow</a><a href="#flow">What flows where</a><a href="#how">How it is made</a><a href="#line">One line through every file</a><a href="#allbooks">Every book</a><a href="#ref">The data structure</a></nav>
+<h2 id="grow" style="margin-top:28px">Watch one sutta grow</h2>
 <p>MN 119, from VRI’s printed paragraph to a page in a book. Each step adds a layer. Nothing before it is overwritten.</p>
 <div class="row" id="steps"></div><p id="say" aria-live="polite"></p>
 <div class="grow"><div class="box" id="pass" tabindex="0" aria-label="A passage of MN 119 at this step"></div><div id="count"></div></div>
@@ -64,45 +68,101 @@ code,pre{font:var(--small)/1.55 "JetBrainsMono Nerd Font",ui-monospace,monospace
 <svg id="sky" viewBox="0 0 1130 330" role="img" aria-label="Every line of MN 119: Pāli above the middle, English below it"></svg>
 <p class="soft">Each column is one line of the sutta, taller where it holds more text. Pāli stands above the middle, its English below.</p>
 
-<h2>What flows where</h2>
+<h2 id="flow">What flows where</h2>
 <p>Choose something you might do, and see what it reaches.</p>
 <div class="row" id="acts"></div>
 <div class="scroll"><svg id="map" viewBox="0 0 1120 440" role="img" aria-label="The files and programs, and what each takes from the others"></svg></div>
 <ol id="what" aria-live="polite"></ol>
 
-<h2>How far each layer reaches</h2>
+<h2 id="how">How it is made, step by step</h2>
+<p>Programs do the copying, counting and checking. AI is used in two places only: to say what a …pe… stands for, and to translate.</p>
+<ol class="how">
+<li><h3>Take in the books</h3><p>The Pāli is the Vipassana Research Institute’s (VRI) edition of the Sixth Council text. The first books came as e-books, the Vinaya and the later Khuddaka books as VRI’s own XML files. Page numbers and notes on variant readings are left out, capitals become small letters, ṃ becomes ṁ, and …pe… becomes one mark. Nothing else is altered.</p><p class="soft"><b>Check:</b> Every word of a book taken from the XML is compared with VRI’s file, in order.</p></li>
+<li><h3>Divide and number the lines</h3><p>A program compares VRI’s text with SuttaCentral’s Pāli word by word. The words that are the same serve as anchors: they show where each sutta begins, and where each short line begins. Where the editions differ, the break is placed in proportion between two anchors. Only the numbers and the divisions are taken from SuttaCentral, never a word.</p><p class="soft"><b>Check:</b> The pieces put together again must be the whole book, word for word. After that only spaces and line breaks of a text file may change: every commit that changes a word is refused.</p></li>
+<li><h3>Write out the peyyāla</h3><p>For each gap an AI, Claude, answers one question: which passage does this …pe… stand for? It points to the place, in the same sutta or another, and names the words to exchange, such as eye for ear. A program then copies the words from VRI’s text. So the supplied Pāli is VRI’s wording, not a new composition. The exceptions are the exchanged words and a few corrections by hand.</p><p class="soft"><b>Check:</b> A supplied form that VRI prints nowhere is listed on Pali Issues for a reader who knows Pāli. Until it is approved, the sutta is marked as not yet checked.</p></li>
+<li><h3>Make the JSON</h3><p>One program reads the text files and the peyyāla files and writes everything out in one form, so that no other program has to work anything out. It also marks where VRI’s own paragraphs and verse lines begin.</p><p class="soft"><b>Check:</b> Each sutta gets a fingerprint of its printed Pāli and one of its supplied words. If either changes, every program sees it.</p></li>
+<li><h3>Write it in Thai letters</h3><p>A program changes the letters by rule, in the spelling of the Thai Tipiṭaka: พุทฺธํ, not พุทธัง.</p><p class="soft"><b>Check:</b> Every line is changed to Thai and back again and must come out the same.</p></li>
+<li><h3>Prepare a batch to translate</h3><p>The supplied lines of a stretch of suttas are gathered, together with the passages they were copied from. The same Pāli is listed once, however often it returns. Lines already translated elsewhere are filled in with that English, and only their punctuation is fitted. What is left is sorted so that lines much alike stand together.</p><p class="soft"><b>Check:</b> The number of lines and words is counted beforehand.</p></li>
+<li><h3>Translate</h3><p>Claude translates from the Pāli, with the project’s own word list and the decisions made so far. Other people’s translations are not opened for it. A doubt does not stop the work: it is written down and goes to Pali Issues.</p><p class="soft"><b>Check:</b> A program reports lines without English, unknown numbers, and the same Pāli with different English. Then the English is read against the Pāli once more.</p></li>
+<li><h3>Publish</h3><p>The finished lines are joined with their numbers and copied to the website. A sutta’s written-out English appears only when all its written-out lines have English.</p><p class="soft"><b>Check:</b> Before every commit the website’s files are searched for English that is not our own. If any is found, the commit is refused.</p></li>
+</ol>
+<p id="batched"></p>
+
+<h2 id="line">One line through every file</h2>
+<p id="traced"></p>
+<div id="trace"></div>
+
+<h2 id="far-h">How far each layer reaches</h2>
 <p id="far"></p>
 <div class="scroll"><table class="fill" id="fill"></table></div>
 
-<h2>Stored once, shown many times</h2>
+<h2 id="allbooks">Every book</h2>
+<p id="booksay"></p>
+<div class="scroll"><table id="books"></table></div>
+<p class="soft" style="margin-top:12px">“Written out” leaves some gaps as printed: long repetition series, and suttas that differ from a neighbour only in a name or a word. The books marked “as printed” came in on 29 December 2026, and their word counts will grow when their peyyāla is written out. A few of their lines count as having English because the same line stands in the Nikāyas.</p>
+
+<h2 id="once-h">Stored once, shown many times</h2>
 <p>A passage that returns is kept once, and each place points to it. A correction is made in one spot and shows everywhere. These are the three in MN 119; each square is a place that uses the passage.</p>
 <div class="once" id="once"></div>
 <h3>All suttas together</h3><div id="saved"></div>
 
-<h2>Reference</h2>
+<h2 id="ref">The data structure</h2>
+<p>Text, supplied words and English are kept apart, each in its own file, and joined only when they are shown. That is why a restoration can be corrected without touching the text, and the text re-divided without losing a restoration.</p>
 <details><summary>Where the files are</summary><div class="scroll"><p>The PaliTexts repository is private; the one of the website is public.</p><table><tbody>
 <tr><th>VRI’s books</th><td><a href="https://github.com/kondannyobhikkhu/PaliTexts">PaliTexts</a> <code>VRI_Original_Converts/</code></td><td>As they came</td></tr>
 <tr><th>Line numbers</th><td><a href="https://github.com/kondannyobhikkhu/PaliTexts">PaliTexts</a> <code>Nikayas_bilara/</code></td><td>SuttaCentral’s files. They supply divisions and numbers, no words.</td></tr>
 <tr><th>Pāli and aligned English</th><td><a href="https://github.com/kondannyobhikkhu/PaliTexts">PaliTexts</a> <code>Nikayas_bb_vri/&lt;NIK&gt;/texts/</code></td><td>One file for each sutta and language, line facing line</td></tr>
 <tr><th>Peyyāla</th><td><a href="https://github.com/kondannyobhikkhu/PaliTexts">PaliTexts</a> <code>Nikayas_bb_vri/&lt;NIK&gt;/data/</code></td><td>Only the supplied words, and where each belongs</td></tr>
-<tr><th>New English</th><td><a href="https://github.com/kondannyobhikkhu/PaliTexts">PaliTexts</a> <code>translate/english/</code></td><td>By line number</td></tr>
-<tr><th>JSON</th><td><a href="https://github.com/kondannyobhikkhu/PaliTexts">PaliTexts</a> <code>json/</code></td><td>Made by <code>bin/export_json.py</code></td></tr>
+<tr><th>New English</th><td><a href="https://github.com/kondannyobhikkhu/PaliTexts">PaliTexts</a> <code>translate/</code></td><td>By line number: whole suttas in <code>english/</code>, written-out passages in <code>passages/</code></td></tr>
+<tr><th>JSON</th><td><a href="https://github.com/kondannyobhikkhu/PaliTexts">PaliTexts</a> <code>json/</code></td><td>Made by <code>bin/export_json.py</code>: <code>pali/</code> for the website, <code>pali_thai/</code> in Thai letters, <code>pali_more/</code> the books not on it yet</td></tr>
 <tr><th>Website</th><td><a href="https://github.com/kondannyobhikkhu/pali-pitaka-press">pali-pitaka-press</a></td><td>Takes the Pāli with <code>bin/get_suttas.py</code> and the new English with <code>bin/get_english.mjs</code></td></tr></tbody></table></div></details>
+<details><summary>How a line is numbered</summary><div><p>Every program finds a line by its number. The number stays the same when a line break or a restoration is changed.</p><div class="scroll"><table><tbody>
+<tr><th><code>mn22:26.11</code></th><td>Sutta MN 22, section 26, line 11: the printed line.</td></tr>
+<tr><th><code>mn22:26.11F1</code></th><td>The same line written out in full. A second row of its own would be F2.</td></tr>
+<tr><th><code>mn22:R3.1</code></th><td>Line 1 of block R3, a supplied passage of this sutta. The number is the same wherever the passage returns.</td></tr>
+<tr><th><code>mn22:0.1</code></th><td>The title.</td></tr></tbody></table></div></div></details>
+<details><summary>Inside the list of suttas</summary><div><p><code>sutta_index.json</code>: collections, divisions and suttas, one inside the other. A sutta has:</p><div class="scroll"><table><tbody>
+<tr><th><code>uid</code> <code>path</code></th><td>Its name, and where its files are</td></tr>
+<tr><th><code>pali_title</code> <code>english_title</code></th><td>Names to browse by</td></tr>
+<tr><th><code>vri_exists</code> <code>vri_aligned</code></th><td>Is there Pāli; has a person checked its line breaks and locked it</td></tr>
+<tr><th><code>bb_exists</code> <code>bb_aligned</code></th><td>The same for the private English that faces it</td></tr></tbody></table></div></div></details>
 <details><summary>Inside the peyyāla file</summary><div><pre>{"n": 266, "vri_pali": {"w": [2218, 2219], "pe": [
   {"at": "word", "t": 2218, "text": "“taṁ kiṁ maññatha, bhikkhave,", "kind": "l", …},
   {"at": "pe",   "k": 23,   "text": "niccā vā aniccā vā”ti?", "put": ["R3"], "kind": "l",
    "set": "permanent or impermanent", "prev": ["bhikkhave","vedanā","saññā"], "next": ["saṅkhārā","viññāṇaṁ","niccaṁ"]}]}}
 
 "blocks": {"R3": ["“aniccā, bhante”.", "“yaṁ panāniccaṁ, dukkhaṁ vā taṁ sukhaṁ vā”ti?", … 6 lines]}</pre>
-<p>This is line 266 of MN 22. Places are counted in words (<code>t</code>) or marks (<code>k</code>), so moving a line break loses nothing. <code>prev</code> and <code>next</code> are the neighbouring words, as a check. <code>kind</code> and <code>set</code> let a program show a repeated passage always, the first time only, or never.</p></div></details>
+<p>This is line 266 of MN 22. Places are counted in words (<code>t</code>) or marks (<code>k</code>), so moving a line break loses nothing. <code>prev</code> and <code>next</code> are the neighbouring words, as a check. <code>kind</code> and <code>set</code> let a program show a repeated passage always, the first time only, or never. The files hold <span id="entries"></span> entries for the Pāli.</p><div class="scroll"><table><tbody>
+<tr><th><code>uid</code> <code>format</code></th><td>The sutta, and the version of this form</td></tr>
+<tr><th><code>peyyala.status</code></th><td><code>open</code> until a person has approved the restoration, then <code>approved</code></td></tr>
+<tr><th><code>sets</code></th><td>The repeated passages of the sutta, each with a name, its kind, and whether it is shown always, the first time only, or never</td></tr>
+<tr><th><code>lines</code></th><td>One record for each line that has something supplied</td></tr>
+<tr><th><code>n</code> <code>w</code></th><td>The line, and its first and last word. Worked out from the text each time; never used to find a place</td></tr>
+<tr><th><code>at</code></th><td><code>pe</code>: at the gap. <code>word</code>: in front of a word</td></tr>
+<tr><th><code>k</code> <code>t</code></th><td>Which gap of the text, or which word, counted from the beginning</td></tr>
+<tr><th><code>text</code></th><td>Supplied words that belong to the printed line itself</td></tr>
+<tr><th><code>put</code></th><td>Whole supplied lines after it: the names of blocks, in order</td></tr>
+<tr><th><code>tail</code></th><td>Supplied words in front of what is printed after the gap</td></tr>
+<tr><th><code>kind</code></th><td><code>l</code> a list with one item changed, <code>s</code> a refrain, <code>c</code> a passage from another sutta</td></tr>
+<tr><th><code>prev</code> <code>next</code></th><td>The words around the place, as a check</td></tr>
+<tr><th><code>src</code></th><td>The passage the words were copied from, where it is recorded</td></tr>
+<tr><th><code>by</code></th><td>Who made the entry: <code>ai</code>, <code>program</code>, <code>tags</code> (from marks set by hand) or <code>user</code></td></tr>
+<tr><th><code>blocks</code></th><td>Every supplied line of the sutta, stored once. R is Pāli, E is English</td></tr></tbody></table></div></div></details>
 <details><summary>Inside the JSON</summary><div><pre>"mn22": {"ref": "MN 22", "key": "cc7250017788", "rkey": …,
   "lines":  [… "vedanā …pe…", "saññā …pe…", …],
   "put":    {"261": ["vedanā niccā vā aniccā vā”ti?", {"b": "R3"}], …},
   "short":  [16, 17, …],
   "blocks": {"R3": ["“aniccā, bhante”.", …], …}}</pre>
-<table><tbody><tr><th><code>lines</code></th><td>The text as printed</td></tr><tr><th><code>put</code>, <code>blocks</code></th><td>What replaces a line when peyyāla is on</td></tr><tr><th><code>short</code></th><td>Lines that stay abbreviated until a reader opens them</td></tr><tr><th><code>key</code>, <code>rkey</code></th><td>Fingerprints of the printed Pāli and of what was supplied. English made for an older Pāli is found by them.</td></tr></tbody></table></div></details>
+<table><tbody><tr><th><code>lines</code></th><td>The text as printed</td></tr><tr><th><code>put</code>, <code>blocks</code></th><td>What replaces a line when peyyāla is on</td></tr><tr><th><code>short</code></th><td>Lines that stay abbreviated until a reader opens them</td></tr><tr><th><code>key</code>, <code>rkey</code></th><td>Fingerprints of the printed Pāli and of what was supplied. English made for an older Pāli is found by them.</td></tr><tr><th><code>face</code></th><td>Only with aligned English: which Pāli row each English row belongs to, where the two have not equally many</td></tr><tr><th><code>¶</code> <code>¦</code></th><td>In the Pāli: a paragraph or a verse line of VRI’s begins here</td></tr></tbody></table></div></details>
+<details><summary>Inside a batch and its English</summary><div><div class="scroll"><table><tbody>
+<tr><th><code>translate/batches/&lt;batch&gt;/01.txt</code></th><td>The lines to translate: number, tab, Pāli. <code>+3</code> after a number means that the same line stands in three more places</td></tr>
+<tr><th><code>translate/batches/&lt;batch&gt;/01.json</code></th><td>The answers: number and English</td></tr>
+<tr><th><code>translate/passages/&lt;sutta&gt;.json</code></th><td>All batches joined and spread to every place, one file for each sutta</td></tr>
+<tr><th><code>translate/english/&lt;sutta&gt;.json</code></th><td>Suttas translated whole, in the same form</td></tr>
+<tr><th><code>translate/pali/&lt;sutta&gt;.json</code></th><td>The Pāli that was translated from, so that a later change is noticed</td></tr>
+<tr><th><code>translate/questions.md</code></th><td>Doubts, for review</td></tr></tbody></table></div></div></details>
 <p class="soft" id="made" style="margin-top:18px"></p>
 <p><a href="plan.html">The plan of this website</a></p>
 </main>
-<script src="technical-data.js"></script><script src="technical.js"></script>
+<script src="technical-data.js"></script><script src="technical.js"></script><script src="jump.js"></script>
 </body></html>

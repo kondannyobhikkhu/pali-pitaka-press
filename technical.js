@@ -81,7 +81,7 @@ const ACTS = [
   ['Move a line break', 'pali pey json site pali-pey pali-json json-site', ['It is moved in the text file. A check makes sure that no word changed.', 'The peyyāla stays in place, because it is counted in words and not in lines.', 'The website shows it after the next JSON.', 'If that sutta already has new English, the translation tool reports that the Pāli changed, and those lines are matched again.']],
   ['Correct a restoration', 'pey json site new pey-json json-site json-new new-site', ['One entry in the peyyāla file changes. If the passage returns, every return changes with it.', 'The website shows it after the next JSON.', 'If the sutta has new English, only the written-out lines need another look.']],
   ['Approve a sutta’s peyyāla', 'pey json site pey-json json-site', ['The peyyāla file records it.', `The website then stops calling it unapproved, after the next JSON. Approved so far: ${F.approved} of ${F.files}.`]],
-  ['Translate a sutta', 'pali pey json new words site pali-json pey-json json-new words-new new-site', ['The translation starts from the Pāli in the JSON, with the peyyāla written out.', 'Your word choices decide how each term is translated.', 'The English is saved by line number. It goes to the website only when you approve it.']],
+  ['Translate a sutta', 'pali pey json new words site pali-json pey-json json-new words-new new-site', ['The translation starts from the Pāli in the JSON, with the peyyāla written out.', 'Your word choices decide how each term is translated.', 'The English is saved by line number. A whole sutta goes to the website only when you approve it; the written-out passages go there batch by batch.']],
   ['Change a word choice', 'words new site words-new new-site', ['Only the lines with that Pāli word are translated again.', 'The Pāli and the peyyāla are not touched.']],
 ];
 const actButtons = ACTS.map(([t], n) => { const b = el('button', { type: 'button', textContent: t, onclick: () => act(n) }); $('acts').append(b); return b; });
@@ -95,7 +95,7 @@ act(0);
 // ---- how far each layer reaches
 const NIK = { DN: 'Dīgha', MN: 'Majjhima', SN: 'Saṁyutta', AN: 'Aṅguttara', KN: 'Khuddaka' }, tot = f => Object.values(F.nik).reduce((a, n) => a + n[f], 0);
 $('far').textContent = `${fmt(tot('suttas'))} text files, ${fmt(tot('lines'))} lines of Pāli. Of the places VRI marks …pe…, ${fmt(tot('filled'))} of ${fmt(tot('gaps'))} lines are written out.`;
-const LAYERS = [['Pāli in lines', 'suttas', 'suttas', 'pali', 'text files'], ['Peyyāla written out', 'filled', 'gaps', 'sup', 'lines with …pe…'], ['Aligned English, private', 'bodhi', 'suttas', 'pali', 'text files'], ['New English', 'new', 'suttas', 'eng', 'text files']];
+const LAYERS = [['Pāli in lines', 'suttas', 'suttas', 'pali', 'text files'], ['Peyyāla written out', 'filled', 'gaps', 'sup', 'lines with …pe…'], ['Aligned English, private', 'bodhi', 'suttas', 'pali', 'text files'], ['English of the written-out passages', 'said', 'full', 'eng', 'text files with peyyāla'], ['Whole suttas in new English', 'new', 'suttas', 'eng', 'text files']];
 $('fill').append(el('thead', {}, el('tr', {}, el('th'), ...Object.values(NIK).map(t => el('th', { textContent: t })))), el('tbody', {}, ...LAYERS.map(([t, a, b, c, u]) => el('tr', {}, el('th', {}, t, el('br'), el('small', { textContent: u })), ...Object.keys(NIK).map(n => {
   const v = F.nik[n][a], w = F.nik[n][b], bar = el('b'); bar.style.width = v / w * 100 + '%'; bar.style.setProperty('--m', v ? '3px' : '0');
   return colour(el('td', {}, el('i', {}, bar), a === b ? fmt(v) : `${fmt(v)} of ${fmt(w)}`), c);
@@ -103,5 +103,25 @@ $('fill').append(el('thead', {}, el('tr', {}, el('th'), ...Object.values(NIK).ma
 for (const s of G.stored) $('once').append(el('div', { className: 'box' }, ...s.lines.map(t => el('div', { className: 'sup', textContent: t })), el('div', { className: 'uses' }, ...Array.from({ length: s.uses }, () => el('i'))), el('small', { textContent: `used in ${s.uses} places` })));
 const st = tot('stored'), ad = tot('added');
 $('saved').append(...[[st, `${fmt(st)} lines are stored in passages`], [ad, `${fmt(ad)} lines are added when everything is shown`]].map(([v, t]) => { const i = colour(el('i'), 'sup'); i.style.width = v / ad * 100 + '%'; return el('div', {}, el('div', { className: 'bar' }, i), el('span', { textContent: t })); }));
+// ---- one line through every file
+const T = D.trace, ABOUT = {
+  text: ['The text file', 'Our Pāli. One line of the file is one line of the sutta. The mark {pe} stands where VRI prints …pe…. No supplied word is ever written here.'],
+  number: ['The number', 'SuttaCentral’s file has the same line at the same place. Only its number is used.'],
+  data: ['The peyyāla file', 'Two entries belong to this line: words put in front of it, and words put at the gap. The lines that follow are in block R3, which several places use.'],
+  json: ['The JSON', `Everything worked out, ready to show. The line is now number ${T.k}, counted from 0, because headings and brackets are left out. “lines” is the printed line, “put” is what replaces it.`],
+  thai: ['In Thai letters', 'Made from the JSON by rule. The same places and the same block names; only the letters differ.'],
+  english: ['The English', 'By number. No ending = the printed line; F1 = the same line written out; R3.1 = the first line of block R3, translated once for all its places.'] };
+$('traced').textContent = `This is ${T.ref}: “saññā …pe…”, perception, the third of the five aggregates. The words below are read from the files themselves.`;
+$('trace').append(...T.at.map(([k, path, text]) => el('div', { className: 'tr' }, el('div', {}, el('h3', { textContent: ABOUT[k][0] }), el('p', { textContent: ABOUT[k][1] })), el('div', {}, el('code', { textContent: path }), el('pre', { textContent: text })))));
+
+// ---- every book
+const BK = F.books, all = i => BK.reduce((a, b) => a + b[i], 0), pct = (a, b) => `${(100 * a / b).toFixed(1)}%`;
+$('booksay').textContent = `${fmt(all(2))} text files with ${fmt(all(3))} words of Pāli. ${fmt(all(4))} words, ${pct(all(4), all(3))}, stand in a line whose exact Pāli already has English of ours somewhere.`;
+$('books').append(el('thead', {}, el('tr', {}, ...['Book', 'Text files', 'Words', 'With English', 'Peyyāla', 'On the website'].map(t => el('th', { textContent: t })))), el('tbody', {}, ...BK.flatMap(([h, name, n, w, d, on]) => [
+  h ? el('tr', {}, el('th', { colSpan: 6, className: 'soft', textContent: h })) : null,
+  el('tr', {}, el('td', { textContent: name }), el('td', { textContent: fmt(n) }), el('td', { textContent: fmt(w) }), el('td', { textContent: pct(d, w) }), el('td', { textContent: on ? 'written out' : 'as printed' }), el('td', { textContent: on ? 'yes' : 'not yet' }))].filter(Boolean))));
+const lines = F.batches.reduce((a, b) => a + b[1], 0), wds = F.batches.reduce((a, b) => a + b[2], 0);
+$('batched').textContent = `${F.batches.length} batches are finished: ${fmt(lines)} different lines, ${fmt(wds)} words of Pāli.`;
+$('entries').textContent = fmt(F.entries);
 $('made').textContent = `Figures of ${D.made}. bin/data_report.py makes them again from the files.`;
 })();

@@ -7,8 +7,8 @@ body { font: var(--body)/1.4 Garamond, serif; }
 #site nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; white-space: nowrap; margin: 0 auto 0 0; padding: 0; border: 0; overflow: visible; }
 #site nav a { color: var(--soft); text-decoration: none; padding: .1rem 0; border-bottom: 2px solid transparent; }
 #site nav a:hover, #site nav a[aria-current] { color: var(--ink); border-color: var(--accent); }
-#look { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); padding: .35rem .6rem; cursor: pointer; }
-nav.sub { display: flex; gap: .4rem; padding: .7rem 1.4rem; border: 0; }
+#look, #lang { font: inherit; width: auto; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); padding: .35rem .6rem; cursor: pointer; }
+nav.sub { display: flex; flex-wrap: wrap; white-space: nowrap; gap: .4rem; padding: .7rem 1.4rem; border: 0; }
 .sub a { color: var(--soft); text-decoration: none; padding: .25rem .9rem; border: 1px solid var(--line); border-radius: var(--round); }
 .sub a:hover { border-color: var(--accent); }
 .sub a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
