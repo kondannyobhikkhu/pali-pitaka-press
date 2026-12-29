@@ -1,4 +1,5 @@
-import { LIST, LISTS, getList, startList, thaiPali } from './forai.js';
+import { LIST, LISTS, getList, startList } from './forai.js';
+import { toThai } from './thai.js';
 // The word page: ONE list at a time, {name, words: [{p, g, r?: own renderings}], answers: {p: {choice, from, context, note, also, date}}, at: p,
 // before?: the answers before "Set all to Pāli", unsaved?}. It lives in localStorage; what the translators say about a word is in words.json.
 const $ = id => document.getElementById(id);
@@ -119,12 +120,12 @@ function draw() {
   $('form').hidden = $('see').hidden = !w;
   $('count').textContent = !w ? 'No words yet: add one below.' : done === W().length ? `All ${done} done` : `${done} of ${W().length} done`;
   $('bar').max = W().length || 1; $('bar').value = done;
-  let g; const out = [], q = plain($('find').value), shown = sorted().filter(x => !q || plain(x.p).includes(q) || (TH && [thaiPali(x.p), L().answers[x.p]?.choice ?? ''].some(t => plain(t).includes(q))) || ` ${plain(L().answers[x.p]?.choice ?? '').replace(/-/g, ' ')}`.includes(` ${q}`));
+  let g; const out = [], q = plain($('find').value), shown = sorted().filter(x => !q || plain(x.p).includes(q) || (TH && [toThai(x.p), L().answers[x.p]?.choice ?? ''].some(t => plain(t).includes(q))) || ` ${plain(L().answers[x.p]?.choice ?? '').replace(/-/g, ' ')}`.includes(` ${q}`));
   $('find-clear').disabled = !$('find').value;
   if (!shown.length && W().length) out.push(el('p', { className: 'soft', textContent: 'No word found.' }));
   shown.forEach(x => {
     if (order === 'group' && x.g !== g) out.push(el('h3', { textContent: g = x.g }));
-    const a = L().answers[x.p], b = el('button', { type: 'button', textContent: TH ? `${x.p}  ${thaiPali(x.p)}` : x.p, onclick: () => go(x.p) });
+    const a = L().answers[x.p], b = el('button', { type: 'button', textContent: TH ? `${x.p}  ${toThai(x.p)}` : x.p, onclick: () => go(x.p) });
     if (a) b.append(el('span', { textContent: '✓ ' + a.choice }));
     if (x === w) b.setAttribute('aria-current', 'true');
     out.push(b);
@@ -136,14 +137,14 @@ function draw() {
 }
 function drawWord(w) {
   const a = L().answers[w.p], i = known.get(w.p), own = el('input', { id: 'own', placeholder: 'Your own word', ariaLabel: 'Your own word', autocomplete: 'off' });
-  $('word').textContent = TH ? `${w.p}  ${thaiPali(w.p)}` : w.p;
+  $('word').textContent = TH ? `${w.p}  ${toThai(w.p)}` : w.p;
   $('info').textContent = [w.g, i && `in ${i.n.toLocaleString('en')} lines${i.mixed ? ' (the same form is often another word or sense)' : ''}`, i?.lit && !TH && `literally “${i.lit}”`].filter(Boolean).join(' · ');
   const mine = el('input', { type: 'radio', name: 'c', value: 'OWN' });
   own.oninput = own.onfocus = () => { mine.checked = true; };
   const [rows, pali] = renderings(w, a), low = x => x.toLowerCase(), taken = a ? [a.choice, ...a.also].map(low) : [];
   const line = o => { const t = o.forms.find(v => v === a?.choice) ?? o.t; return row(t, t, i ? who(i, o.n, o.from) : [...o.from].join(', '), o.forms); };
   const folded = o => !Object.keys(o.n).length && [...o.from].join() === 'DPD' && !o.forms.some(x => taken.includes(low(x))), more = rows.filter(folded);      // only the dictionary has it, and it is not chosen
-  $('opts').replaceChildren(row('KEEP', TH ? `คงคำบาลีไว้: ${thaiPali(w.p)}` : `Keep as Pāli: ${w.p}`, 'keep', [], i ? who(i, pali) : ''),
+  $('opts').replaceChildren(row('KEEP', TH ? `คงคำบาลีไว้: ${toThai(w.p)}` : `Keep as Pāli: ${w.p}`, 'keep', [], i ? who(i, pali) : ''),
     ...rows.filter(o => !folded(o)).map(line), ...(more.length ? [el('details', {}, el('summary', { textContent: `More from the dictionary (${more.length})` }), ...more.map(line))] : []), el('label', {}, mine, own));
   if (a) {
     const hit = [...document.getElementsByName('c')].find(r => r !== mine && (a.from === 'keep' ? r.value === 'KEEP' : r.value === a.choice && r.value !== 'KEEP'));
@@ -153,7 +154,7 @@ function drawWord(w) {
   for (const c of document.getElementsByName('also')) c.checked = !!a?.also.some(x => [c.value, ...c.forms].some(v => v.toLowerCase() === x.toLowerCase()));
   $('context').checked = !!a?.context; $('note').value = a?.note ?? ''; $('msg').textContent = '';
   $('says').replaceChildren(...says(i));
-  $('examples').replaceChildren(...(i?.ex.length ? [el('h2', { textContent: 'In the texts' })] : []), ...(i?.ex ?? []).map(([ref, p, e, at]) => el('p', { textContent: `${p}  (${ref})` }, el('span', {}, ...at.flatMap(([a, b], j) => [e.slice(j ? at[j - 1][1] : 0, a), el('b', { textContent: e.slice(a, b) })]), e.slice(at.at(-1)?.[1] ?? 0)))));
+  $('examples').replaceChildren(...(i?.ex.length ? [el('h2', { textContent: 'In the texts' })] : []), ...(i?.ex ?? []).map(([ref, p, e, at]) => el('p', { textContent: `${TH ? toThai(p) : p}  (${ref})` }, el('span', {}, ...at.flatMap(([a, b], j) => [e.slice(j ? at[j - 1][1] : 0, a), el('b', { textContent: e.slice(a, b) })]), e.slice(at.at(-1)?.[1] ?? 0)))));
   $('back').disabled = !trail.length;
 }
 function go(p, back) { if (!back && W().length) trail.push(W()[at()].p); L().at = p; keep(); draw(); }

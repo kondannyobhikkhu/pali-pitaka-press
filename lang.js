@@ -51,7 +51,7 @@
     // the Reader
     'Load a full version': 'นำเข้าคำแปลฉบับเต็ม', 'Load another': 'นำเข้าฉบับอื่น', 'Remove': 'ลบออก', 'Name or number, e.g. mn 22, sn 12.2, satipatthana': 'ชื่อหรือเลข เช่น mn 22, sn 12.2, satipatthana', 'Find a sutta': 'ค้นหาพระสูตร', 'Go to the Book Maker': 'ไปหน้าทำหนังสือ', 'Go to the AI Writer': 'ไปหน้าแปลด้วย AI',
     'Reading': 'การอ่าน', 'Show or hide the suttas': 'แสดงหรือซ่อนรายชื่อพระสูตร', 'Previous sutta (P)': 'พระสูตรก่อนหน้า (P)', 'Previous sutta': 'พระสูตรก่อนหน้า', 'Next sutta (N)': 'พระสูตรถัดไป (N)', 'Next sutta': 'พระสูตรถัดไป', 'View': 'มุมมอง', 'Side by side': 'เคียงกัน', 'Interwoven': 'สลับบรรทัด', 'Pāli only': 'บาลีเท่านั้น', 'English only': 'อังกฤษเท่านั้น',
-    'English:': 'อังกฤษ:', 'Peyyāla written out:': 'แสดงเปยยาลเต็ม:', 'Pāli': 'บาลี', 'English': 'อังกฤษ', 'On: the words that the printed text abbreviates are written out. Off: as printed, with its …pe…; a plain … is put where the printed text leaves words out without a mark': 'เปิด: แสดงข้อความที่ฉบับพิมพ์ย่อไว้อย่างเต็ม ปิด: ตามฉบับพิมพ์ มี …pe… และใส่ … ในที่ที่ฉบับพิมพ์ละไว้โดยไม่มีเครื่องหมาย',
+    'Pāli letters:': 'อักษรบาลี:', 'Roman': 'โรมัน', 'Thai': 'ไทย', 'English:': 'อังกฤษ:', 'Peyyāla written out:': 'แสดงเปยยาลเต็ม:', 'Pāli': 'บาลี', 'English': 'อังกฤษ', 'On: the words that the printed text abbreviates are written out. Off: as printed, with its …pe…; a plain … is put where the printed text leaves words out without a mark': 'เปิด: แสดงข้อความที่ฉบับพิมพ์ย่อไว้อย่างเต็ม ปิด: ตามฉบับพิมพ์ มี …pe… และใส่ … ในที่ที่ฉบับพิมพ์ละไว้โดยไม่มีเครื่องหมาย',
     'What to add': 'สิ่งที่จะเพิ่ม', 'Add to book': 'ใส่ในหนังสือ', 'Add to AI': 'ส่งให้ AI', 'Clear lines': 'ยกเลิกบรรทัดที่เลือก', 'The sutta': 'พระสูตร', 'Nothing in the book yet.': 'ยังไม่มีอะไรในหนังสือ', 'Nothing for the AI yet.': 'ยังไม่มีอะไรสำหรับ AI', 'Put in the book': 'ใส่ในหนังสือ', 'No sutta found.': 'ไม่พบพระสูตร',
     'Choose lines: click the first number, then the last': 'เลือกบรรทัด: คลิกเลขแรก แล้วคลิกเลขสุดท้าย', 'Pāli peyyāla written out here': 'แสดงเปยยาลบาลีเต็มตรงนี้', 'English peyyāla written out here': 'แสดงเปยยาลอังกฤษเต็มตรงนี้', 'Pāli: written out; click for …': 'บาลี: แสดงเต็ม คลิกเพื่อย่อ', 'Pāli: as printed; click to write it out': 'บาลี: ตามฉบับพิมพ์ คลิกเพื่อแสดงเต็ม',
     'English: written out; click for …': 'อังกฤษ: แสดงเต็ม คลิกเพื่อย่อ', 'English: as printed; click to write it out': 'อังกฤษ: ย่อไว้ คลิกเพื่อแสดงเต็ม', 'The Pāli has changed since this English was made. Look it over.': 'พระบาลีมีการแก้ไขหลังจากทำคำแปลนี้ โปรดตรวจดู',
@@ -110,7 +110,7 @@
   if (th) globalThis.T = say;
 
   // ---- the page
-  const NOT = '#text .p, #text .e, #text .no, #text h2, #text .sub, #list .leaf span, textarea, #cover-text, #order li > a, #order li > span, #word, #opts span, #examples p, #says tbody th, #says tbody td > span, #name:not(input), script, style, [data-raw]';
+  const NOT = '#list summary > span:not(.n), #text .p, #text .e, #text .no, #text h2, #text .sub, #list .leaf span, textarea, #cover-text, #order li > a, #order li > span, #word, #opts span, #examples p, #says tbody th, #says tbody td > span, #name:not(input), script, style, [data-raw]';
   const ATTR = ['title', 'placeholder', 'aria-label'];
   function change(n) {
     if (n.nodeType === 3) {

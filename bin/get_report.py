@@ -140,6 +140,8 @@ def main():
         left = re.findall(rf'.{{0,40}}(?:{words}).{{0,40}}', s.split('\n', 1)[1])
         if left:
             sys.exit(f'{name}: still there: {left[:3]}')
+    # question U named places four lines too early (2026-12-29, reported in ISSUES.md, 17); does nothing once PaliTexts has the right ones
+    out['pali-issues-data.js'] = out['pali-issues-data.js'].replace('["mn27/128","mn51/141","mn94/129","mn101/284","mn112/99"]', '["mn27/132","mn51/145","mn94/133","mn101/288","mn112/103"]')
     for name in ('pali-issues.js', 'technical.js'):
         out[name] = style(name, out[name])
     for name, s in out.items():

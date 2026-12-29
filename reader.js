@@ -1,6 +1,6 @@
 // The Reader: find a sutta, read it, send it, a group or some of its lines to Books or to the AI page. Keys: s n N P, with or without Space before them.
-import { $, FIELDS, NOTHING, S, add, build, canSet, changed, db, el, fold, hasEnglish, inPart, isOn, keep, lineIds, load, loadChosen, loadEnglish, missing, nameOf, outdated, pali, put, recall, search, section, setAll, setAt, setHere,
-  shape, shortId, span, takeIn, tally, englishName } from './texts.js';
+import { $, FIELDS, NOTHING, S, add, build, canSet, changed, db, el, fold, hasEnglish, inPart, isOn, keep, letters, lineIds, load, loadChosen, loadEnglish, missing, nameOf, outdated, pali, put, recall, search, section, setAll, setAt, setHere,
+  shape, shortId, shown, span, takeIn, tally, englishName } from './texts.js';
 
 const T = $('text'), side = $('list');
 let look = recall('view', 'side'), now = null, sel = null, from = null, last = null, turn = 0, what = [];      // the open sutta; the chosen lines [a, b]; a line number clicked first; the box ticked last
@@ -42,7 +42,7 @@ function box(b) {
   return i;
 }
 function leaf(s) {
-  const name = el('span', { textContent: s.title }), e = englishName(s);
+  const name = el('span', { textContent: shown(s.title) }), e = englishName(s);
   if (e) name.append(el('small', { textContent: e }));
   const d = el('div', { className: 'leaf' }, box(s), el('button', { type: 'button', onclick: () => go(s) }, el('span', { className: 'ref', textContent: s.ref }), name));
   d.sutta = s;
@@ -52,7 +52,7 @@ function fill(d) { if (!d.inside.firstChild) d.inside.append(...d.branch.c.map(b
 function branch(b) {
   if (!b.c) return leaf(b);
   const inside = el('div'), d = el('details', {},
-    el('summary', {}, box(b), el('span', { textContent: b.name }), el('span', { className: 'n', textContent: span(b.all) })), inside);
+    el('summary', {}, box(b), el('span', { textContent: shown(b.name) }), el('span', { className: 'n', textContent: span(b.all) })), inside);
   Object.assign(d, { branch: b, inside });
   d.ontoggle = () => { if (d.open) { fill(d); marks(); } };
   return d;
@@ -65,9 +65,9 @@ function drawList() {
     side.replaceChildren(...S.index.map(branch));
     if (now && was) reveal();
   } else {
-    const found = search(q), shown = found.slice(0, 200);
-    side.replaceChildren(...shown.map(leaf));
-    if (found.length > shown.length) side.append(el('p', { className: 'none', textContent: `and ${found.length - shown.length} more: type more of the name` }));
+    const found = search(q), some = found.slice(0, 200);
+    side.replaceChildren(...some.map(leaf));
+    if (found.length > some.length) side.append(el('p', { className: 'none', textContent: `and ${found.length - some.length} more: type more of the name` }));
     if (!found.length) side.append(el('p', { className: 'none', textContent: 'No sutta found.' }));
   }
   marks();
@@ -111,7 +111,7 @@ side.onkeydown = e => {                           // arrows: up and down the row
 let spot = null, seek = false;
 const LETTER = '[\\p{L}\\p{M}]';
 function marked(text) {
-  const out = [], re = new RegExp(`(?<!${LETTER})(?:${spot.words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?!${LETTER})`, 'giu');
+  const out = [], re = new RegExp(`(?<!${LETTER})(?:${spot.words.map(w => shown(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?!${LETTER})`, 'giu');
   let at = 0;
   if (spot.words.length) for (const m of text.matchAll(re)) { out.push(text.slice(at, m.index), el('mark', { textContent: m[0] })); at = m.index + m[0].length; }
   return [...out, text.slice(at)];
@@ -121,7 +121,7 @@ const step = d => go(S.all[(now?.n ?? -1) + d]);
 function empty() {                                // nothing is open until a sutta is chosen (user, 2026-12-26)
   turn++;
   T.className = ''; T.replaceChildren();
-  for (const x of $('tools').querySelectorAll('button, select, input')) if (x.id !== 'side-on') x.disabled = true;
+  for (const x of $('tools').querySelectorAll('button, select, input')) if (!['side-on', 'letters'].includes(x.id)) x.disabled = true;
   $('send').hidden = true; $('what').replaceChildren(); what = [];
   $('pe-p').checked = S.pe.p; $('pe-e').checked = S.pe.e;
   $('view').value = look;
@@ -140,8 +140,8 @@ async function show(fresh) {
   const top = fresh ? null : [...T.querySelectorAll('.r')].find(r => r.getBoundingClientRect().bottom > T.getBoundingClientRect().top + 4), off = top && top.getBoundingClientRect().top - T.getBoundingClientRect().top;
   let line = null;
   const b = build(s, p, true), view = !b.eng ? 'pali' : spot && look === 'english' ? 'side' : look;
-  T.className = view;
-  T.replaceChildren(el('h2', { textContent: s.title ? `${s.title}, ${s.ref}` : s.ref }), el('p', { className: 'sub', textContent: view === 'pali' ? '' : b.title || (englishName(s) ?? '') }),
+  T.className = view; T.classList.toggle('thai', letters() === 'thai');
+  T.replaceChildren(el('h2', { textContent: s.title ? `${shown(s.title)}, ${s.ref}` : s.ref }), el('p', { className: 'sub', textContent: view === 'pali' ? '' : b.title || (englishName(s) ?? '') }),
     ...b.rows.map(r => {
       const no = r.id ? el('button', { type: 'button', className: 'no', tabIndex: -1, textContent: shortId(s, r.id), title: 'Choose lines: click the first number, then the last' }) : el('span');
       const here = r.i === line ? [] : [['p', 'Pāli'], ['e', 'English']].filter(([k]) => canSet(s, r.i, k) && (k === 'p' ? view !== 'english' : b.eng && view !== 'pali'));
@@ -151,7 +151,7 @@ async function show(fresh) {
           c.dataset.k = k;
           c.onclick = async () => { if (S.spot?.i === r.i) S.spot = null; setAt(s, r.i, k, !on); await show(); T.querySelector(`.r[data-i="${r.i}"] .sw [data-k=${k}]`)?.focus({ preventScroll: true }); };
           return c;
-        })), no, el('div', { className: 'p', lang: 'pi' }, ...(spot?.i === r.i ? marked : t => [t])(r.p.replace(/[¶¦]/g, ''))), el('div', { className: 'e', textContent: r.e }));
+        })), no, el('div', { className: 'p', lang: 'pi' }, ...(spot?.i === r.i ? marked : t => [t])(shown(r.p.replace(/[¶¦]/g, '')))), el('div', { className: 'e', textContent: r.e }));
       row.dataset.i = r.i;
       if (spot?.i === r.i) row.classList.add('spot');
       return row;
@@ -228,6 +228,8 @@ $('prev').onclick = () => step(-1);
 $('next').onclick = () => step(1);
 $('side-on').onclick = () => document.querySelector('main').classList.toggle('wide');
 $('view').onchange = () => { spot = null; look = $('view').value; put('view', look); show(); };
+$('letters').value = letters();
+$('letters').onchange = () => { put('letters', $('letters').value); drawList(); show(); };
 $('source').onchange = () => { S.source = $('source').value; put('source', S.source); drawList(); show(); };
 for (const [id, k] of [['pe-p', 'p'], ['pe-e', 'e']]) $(id).onchange = () => { S.pe[k] = $(id).checked; put('peyyala', S.pe); S.spot = null; setAll(now, k); show(); };      // for all places, also those set one by one in this sutta
 $('tools').addEventListener('click', e => { if (e.detail && e.target.closest('button')) T.focus({ preventScroll: true }); });      // so that the keys go on working

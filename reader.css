@@ -18,7 +18,7 @@ main.wide #side { display: none; }
 #tools select { width: auto; }
 #tools button { padding: .3rem .7rem; }
 #pe { color: var(--soft); }
-#which-eng { display: flex; gap: .4rem; align-items: center; margin: 0; }
+#which-pali, #which-eng { display: flex; gap: .4rem; align-items: center; margin: 0; }
 #tools #source, #tools #what { max-width: 15rem; }
 #pe label { display: flex; gap: .3rem; align-items: center; margin: 0; color: var(--ink); }
 #pe input { width: auto; accent-color: var(--accent); }
@@ -37,6 +37,7 @@ main.wide #side { display: none; }
 #text .sw button { width: 1.35rem; height: 1.35rem; padding: 0; border-radius: 50%; font-size: var(--small); line-height: 1; color: var(--soft); background: none; }
 #text .sw [aria-checked=true] { background: var(--accent); border-color: var(--accent); color: var(--on); }
 #text .p { font-size: var(--read); overflow-wrap: anywhere; }
+#text.thai .p { line-height: 1.65; }
 #text .e { overflow-wrap: anywhere; }
 #text.woven .e, #text.side .e { color: color-mix(in srgb, var(--ink) 82%, var(--soft)); }
 #text.pali .e, #text.english .p { display: none; }

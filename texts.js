@@ -1,5 +1,6 @@
 // The texts, their English and what is chosen: used by the Reader (reader.js), Books (app.js) and the AI page (ai.js).
 import { answer, numbers } from './forai.js';
+import { toThai } from './thai.js';
 
 export const $ = id => document.getElementById(id);
 export const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -15,6 +16,9 @@ export const S = { index: [], all: [], site: { suttas: {} }, full: null, own: {}
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 export const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } };
 export const recall = get;
+/** The Pāli in the letters chosen in the Reader, roman or Thai; at first those of the pages' language. Only for show there: lists, books and files stay roman. */
+export const letters = () => { const l = get('letters', null); return l === 'thai' || l === 'roman' ? l : globalThis.TH ? 'thai' : 'roman'; };
+export const shown = t => letters() === 'thai' && !/[fwxqz]/i.test(t ?? '') ? toThai(t ?? '') : t;
 
 // ---- kept in this browser only (IndexedDB), never sent anywhere
 export const db = fn => new Promise((ok, no) => {
@@ -67,6 +71,7 @@ export async function pali(s) {
 // "mn 22", "sn12.1" (also inside a range such as SN 12.72-81), "sn 12", else any part of the names
 export function search(q) {
   const m = /^(dn|mn|sn|an|dhp|iti|snp|ud)(\d+)(?:\.(\d+))?$/.exec(q);
+  if (!m && /[\u0e01-\u0e5b]/.test(q)) return S.all.filter(s => fold(toThai(s.title ?? '')).includes(q));      // typed in Thai letters
   if (!m) return S.all.filter(s => fold(s.ref + ' ' + s.title + ' ' + (englishName(s) ?? '')).includes(q));
   const [, book, a, b] = m;
   return S.all.filter(s => {

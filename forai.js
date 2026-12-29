@@ -1,4 +1,5 @@
 // What an AI gets: the word choices with the rules for using them, the form of its answer, and the Pāli. Used by words.js and app.js.
+import { toThai } from './thai.js';
 const TH = !!globalThis.TH;                      // the pages are in Thai (lang.js): a Thai word list of its own, and a file that asks for Thai
 const today = () => new Date().toLocaleDateString('sv');
 /** The list everybody starts with: the user's own, by bin/words.py. It is put in place of nothing, or of a list nobody has touched. */
@@ -13,12 +14,6 @@ export async function startList(now) {
   return getList(LISTS[0]);
 }
 export const LIST = TH ? 'word-list-th' : 'word-list';                  // localStorage: the one list of the word page
-
-// Pāli in Thai letters, as Thai editions print it: dukkha = ทุกฺข, kiṃ = กึ
-const CON = { kh: 'ข', gh: 'ฆ', ch: 'ฉ', jh: 'ฌ', 'ṭh': 'ฐ', 'ḍh': 'ฒ', th: 'ถ', dh: 'ธ', ph: 'ผ', bh: 'ภ', k: 'ก', g: 'ค', 'ṅ': 'ง', c: 'จ', j: 'ช', 'ñ': 'ญ', 'ṭ': 'ฏ', 'ḍ': 'ฑ', 'ṇ': 'ณ', t: 'ต', d: 'ท', n: 'น', p: 'ป', b: 'พ', m: 'ม', y: 'ย', r: 'ร', l: 'ล', v: 'ว', s: 'ส', h: 'ห', 'ḷ': 'ฬ' };
-const VOW = { a: ['', ''], 'ā': ['', 'า'], i: ['', 'ิ'], 'ī': ['', 'ี'], u: ['', 'ุ'], 'ū': ['', 'ู'], e: ['เ', ''], o: ['โ', ''] };
-export const thaiPali = s => s.normalize('NFC').toLowerCase().replace(/ṁ/g, 'ṃ').replace(/([kgcjṭḍtdpb]h|[kgṅcjñṭḍṇtdnpbmyrlvshḷ])?([aāiīuūeo])(ṃ)?|([kgcjṭḍtdpb]h|[kgṅcjñṭḍṇtdnpbmyrlvshḷ])/g,
-  (_, c, v, m, alone) => alone ? CON[alone] + 'ฺ' : VOW[v][0] + (c ? CON[c] : 'อ') + (m && v === 'i' ? 'ึ' : VOW[v][1] + (m ? 'ํ' : '')));
 
 const FORMAT = source => ['## The form of your answer', '',
   'The Pāli comes as JSON: each line has its SuttaCentral number, for example `"mn1:1.1": "evaṁ me sutaṁ -"`. Answer with the same JSON, the same numbers in the same order, and your English in place of the Pāli:', '',
@@ -35,7 +30,7 @@ const FORMAT = source => ['## The form of your answer', '',
 
 export function instructions(list, source = 'My translation, with an AI') {
   const cell = s => s.replace(/\s+/g, ' ').replace(/\|/g, '/'), A = list.answers, done = list.words.filter(w => A[w.p]), open = list.words.filter(w => !A[w.p]);
-  const thai = t => TH ? t.replaceAll('English', 'Thai') : t, keep = p => TH ? thaiPali(p) : p;
+  const thai = t => TH ? t.replaceAll('English', 'Thai') : t, keep = p => TH ? toThai(p) : p;
   const out = [`# Word choices for translating Pāli suttas into ${TH ? 'Thai' : 'English'}: ${cell(list.name)}`, '',
     `Made on ${today()} with Pali Piṭaka Press. ${done.length} words decided${open.length ? `, ${open.length} not yet` : ''}.`, '',
     '## How to use these choices', '',
