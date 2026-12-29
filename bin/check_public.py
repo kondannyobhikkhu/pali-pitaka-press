@@ -36,6 +36,10 @@ def words(rows):
     return bad
 
 
+# idamavoca bhagavā …pe…; etaṁ mama, esohamasmi, eso me attā: there is hardly another way to say them
+STOCK = {'This is what the Blessed One said …', '‘This is mine, this I am, this is my self’?”'}
+
+
 def english(name, d):
     """english/: only what the user's own translation has (PaliTexts/translate/english), line for line; and none of the lines of the file with Bodhi's and Walshe's."""
     home, bad = Path.home() / 'PaliTexts', []
@@ -57,7 +61,7 @@ def english(name, d):
             f = home / f"translate/{'passages' if part else 'english'}/{uid}.json"
             mine = json.loads(f.read_text()) if f.exists() else {}
             bad += [f'{name}, {uid}: not in the user\'s own translation: {k} {v[:60]}' for k, v in lines.items() if mine.get(k) != v][:3]
-        theirs = {x for x in other.get(uid, {}).get('lines', []) if len(x.split()) > 7} - {'This is what the Blessed One said …'}      # idamavoca bhagavā …pe…: there is hardly another way to say it
+        theirs = {x for x in other.get(uid, {}).get('lines', []) if len(x.split()) > 7} - STOCK
         long = [v for v in lines.values() if len(v.split()) > 7]
         if long and sum(v in theirs for v in long) > len(long) / 5:
             bad.append(f'{name}, {uid}: much of it is the same as the file that must not be published')
