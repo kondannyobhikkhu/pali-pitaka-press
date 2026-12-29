@@ -2,38 +2,38 @@
 @font-face { font-family: Cinzel; font-weight: 600; src: url(fonts/Cinzel-Bold.ttf); }
 :root { --read: light-dark(#f8ecd0, #3a3120); --read-line: light-dark(#b98a2c, #d3a94f); --write: light-dark(#dfecea, #1f3533); --write-line: light-dark(#3f7f78, #74b5ad);
   --make: light-dark(#f7ded3, #43281d); --make-line: var(--accent); }
-main { display: grid; grid-template: "read to1 make" minmax(17rem, auto) "to3 . make" 5.6rem "write to2 make" minmax(17rem, auto) "dev dev dev" auto / minmax(0, 1fr) 10.5rem minmax(0, 1.18fr); gap: 0; max-width: 84rem; margin: 0 auto; padding: 1.2rem 1.4rem 1.6rem; align-items: stretch; }
+/* 20 columns: Reader and Book Maker the same size on one level; below, the AI Writer half its width in from under the Reader, and Development on its level (user, 2026-12-28) */
+main { display: grid; grid-template: minmax(24rem, auto) 4.6rem minmax(19rem, auto) / repeat(20, minmax(0, 1fr)); gap: 0; max-width: 84rem; margin: 0 auto; padding: 1.2rem 1.4rem 1.6rem; align-items: stretch; }
 .bubble { display: flex; flex-direction: column; justify-content: center; text-align: center; border-radius: 50%; border: 2px solid var(--edge); background: radial-gradient(ellipse at 34% 22%, color-mix(in srgb, var(--fill) 45%, var(--panel)), var(--fill) 70%);
   color: var(--ink); text-decoration: none; padding: 1.4rem 13%; transition: box-shadow .15s; }
 .bubble:hover, .bubble:focus-visible { box-shadow: 0 0 0 5px color-mix(in srgb, var(--edge) 35%, transparent); }
 .bubble h2 { font: 600 1.55rem/1.2 Cinzel, serif; margin: 0 0 .4rem; }
 .bubble p { margin: 0 0 .4rem; line-height: 1.3; }
 .bubble b { font-weight: 600; padding: 0 .25em; border-radius: 3px; background: color-mix(in srgb, var(--edge) 24%, transparent); }
-#read { position: relative; grid-area: read; --fill: var(--read); --edge: var(--read-line); }
-#write { position: relative; grid-area: write; --fill: var(--write); --edge: var(--write-line); }
-#make { grid-area: make; --fill: var(--make); --edge: var(--make-line); padding: 1.6rem 12%; background: radial-gradient(ellipse at 34% 22%, color-mix(in srgb, var(--fill) 45%, var(--panel)), var(--fill) 70%) !important; color: var(--ink) !important; font-size: 1em; }
-#make h2 { font-size: 1.9rem; }
-#make dl { margin: .3rem 0 .5rem; display: grid; gap: .35rem; line-height: 1.25; }
-#make dt { font-weight: 600; color: var(--accent); }
-#make dd { margin: 0; }
+#read { position: relative; grid-area: 1 / 1 / 2 / 9; --fill: var(--read); --edge: var(--read-line); }
+#write { position: relative; grid-area: 3 / 5 / 4 / 13; --fill: var(--write); --edge: var(--write-line); }
+#make { grid-area: 1 / 13 / 2 / 21; --fill: var(--make); --edge: var(--make-line); padding: 1.4rem 11%; background: radial-gradient(ellipse at 34% 22%, color-mix(in srgb, var(--fill) 45%, var(--panel)), var(--fill) 70%) !important; color: var(--ink) !important; font-size: 1em; }
+.steps { display: flex; flex-direction: column; gap: .1rem; font-size: 1.15rem; }
+#make .steps { margin: .1rem 0 .7rem; line-height: 1.35; } #make .steps b { font-size: 1.65rem; }
+#make dl { margin: 0; display: grid; gap: .15rem; font-size: .8rem; line-height: 1.25; color: var(--soft); }
+#make dt, #make dd { display: inline; margin: 0; } #make dt { font-weight: 600; } #make dt::after { content: ": "; }
 .to { position: relative; color: var(--edge); }
-.to svg { position: absolute; left: -.4rem; width: calc(100% + 1.1rem); height: 9rem; overflow: visible; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-#to1 { grid-area: to1; --edge: var(--read-line); } #to1 svg { top: 50%; } 
-#to3 { grid-area: to3; --edge: var(--read-line); } #to3 svg { left: calc(50% - 1rem); top: 1.5rem; width: 2rem; height: 3.7rem; overflow: visible; }
+.to svg { position: absolute; overflow: visible; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#to1 { grid-area: 1 / 9 / 2 / 13; --edge: var(--read-line); } #to1 svg { right: .3rem; top: calc(50% - 1rem); width: 5rem; height: 2rem; } #to1::before { content: ""; position: absolute; left: 0; right: 1.2rem; top: calc(50% - 2px); height: 4px; background: currentColor; }
+#to3 { grid-area: 2 / 5 / 3 / 9; --edge: var(--read-line); } #to3 svg { left: calc(50% - 1.2rem); bottom: -1.4rem; width: 2.4rem; height: 5.4rem; }
 .lobe { position: absolute; z-index: 1; padding: .4rem 1rem; border: 2px solid var(--edge); border-radius: 2rem; background: var(--panel); white-space: nowrap; line-height: 1.3; }
-#lobe1, #lobe3 { left: calc(100% - 3.4rem); top: 50%; transform: translateY(-50%); } #lobe2 { left: 50%; top: 100%; transform: translate(-50%, -50%); }
-#to2 { grid-area: to2; --edge: var(--write-line); } #to2 svg { bottom: 50%; }
-#dev { grid-area: dev; justify-self: center; width: min(40rem, 100%); margin-top: 1rem; --fill: var(--panel); --edge: var(--soft); border-style: dashed; padding: .9rem 4rem 1rem; }
+#lobe1 { left: calc(100% - 3.4rem); top: 50%; transform: translateY(-50%); } #lobe2 { left: 75%; top: 93.3%; transform: translate(-50%, -50%); } #lobe3 { left: 75%; top: 6.7%; transform: translate(-50%, -50%); }
+#to2 { grid-area: 2 / 10 / 3 / 14; --edge: var(--write-line); } #to2 svg { right: -.8rem; bottom: -.4rem; width: 9.6rem; height: 9rem; }
+#dev { grid-area: 3 / 14 / 4 / 21; align-self: center; min-height: 11rem; --fill: var(--panel); --edge: var(--soft); border-style: dashed; padding: 1rem 14%; }
 #dev h2 { font-size: 1.2rem; margin-bottom: .15rem; }
 #dev p { margin: 0; }
-@media (max-width: 1300px) { #read, #write { padding-left: 11%; padding-right: 17%; } }
+@media (max-width: 1300px) { .bubble { padding-left: 10%; padding-right: 10%; } #read { padding-right: 14%; } }
 @media (max-width: 1050px) {      /* one under the other */
-  main { grid-template: "read" auto "to1" auto "write" auto "to2" auto "make" auto "dev" auto / minmax(0, 1fr); gap: .5rem; max-width: 38rem; padding: 1rem .8rem; }
+  main { display: flex; flex-direction: column; gap: .5rem; max-width: 38rem; padding: 1rem .8rem; }
   .bubble, #make, #read, #write { border-radius: 5rem; padding: 1.4rem 1.6rem; }
   .to svg { display: none; }
-  #read, #write { grid-area: auto; } main { display: flex; flex-direction: column; }
   .lobe, #lobe1, #lobe2, #lobe3 { position: static; transform: none; align-self: center; margin-top: .5rem; padding: .4rem .5rem; }
   #lobe1::after, #lobe3::after { content: " → Book Maker"; } #lobe2::after { content: " → AI Writer"; }
   #to1, #to2 { display: none; } #write { margin-bottom: .6rem; } #to3 { align-self: center; height: 2.6rem; width: 2rem; } #to3 svg { display: block; position: static; width: 2rem; height: 2.6rem; }
-  #dev { margin-top: 1.2rem; border-radius: 3rem; }
+  #dev { align-self: stretch; min-height: 0; margin-top: 1.2rem; border-radius: 3rem; }
 }
