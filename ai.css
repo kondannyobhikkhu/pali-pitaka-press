@@ -1,10 +1,8 @@
 /* the AI page: one column */
 main { grid-template-columns: minmax(0, 36rem); gap: 1.7rem; }
-#intro { margin: 0; font-size: 1.15rem; }
+#intro { margin: 0; }
 section p { margin: .35rem 0 0; }
 .soft { color: var(--soft); }
-main a { color: var(--accent); }
-#save { background: var(--accent); color: var(--on); border-color: var(--accent); padding: .6rem 1.2rem; font-size: 1.15rem; }
 #then { list-style: decimal; padding-left: 1.3rem; }
 #then li { margin: .3rem 0; }
 #order li { grid-template-columns: minmax(0, 1fr) auto; }

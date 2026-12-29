@@ -76,7 +76,7 @@ def main():
             continue
         if n.lower().endswith(('.pdf', '.tex', '.txt')) and not n.split('/')[-1].startswith('LICENSE'):
             bad.append(f'{n}: this kind of file does not belong here')
-        if n.endswith('.md') and n not in ('CLAUDE.md', 'PEYYALA.md', 'README.md') and not n.startswith(('vendor/', 'fonts/')):
+        if n.endswith('.md') and n not in ('CLAUDE.md', 'PEYYALA.md', 'README.md', 'STYLE.md') and not n.startswith(('vendor/', 'fonts/')):
             bad.append(f'{n}: a saved file, not part of the site')
         if 'english' in n.lower() and not re.fullmatch(r'english(-part)?/[a-z0-9]+\.json|bin/get_english\.mjs', n):
             bad.append(f'{n}: an English file')

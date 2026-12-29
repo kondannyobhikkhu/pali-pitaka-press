@@ -4,16 +4,16 @@
 <title>Plan · Pali Piṭaka Press</title><link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#1b1a19);--panel:light-dark(#fff,#252322);--ink:light-dark(#23211f,#ece8e3);--soft:light-dark(#6a6560,#a9a29a);--line:light-dark(#dad7d2,#403c39);--accent:light-dark(#8c3b1d,#e08a62);--two:light-dark(#2f5d62,#86bcc0)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.45 Garamond,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:var(--body)/1.45 Garamond,serif}
 body>header,main{max-width:62rem;margin:auto;padding:0 1.4rem}body>header{padding-top:2.6rem}
-h1{font:600 2.6rem/1.15 Garamond,serif;margin:0 0 .5rem}body>header p{margin:0;color:var(--soft);max-width:44rem}
-h2{font-size:1.6rem;font-weight:600;line-height:1.2;margin:3rem 0 .7rem}h3{font-size:1.2rem;font-weight:600;margin:0 0 .3rem}
+h1{font:600 var(--title)/1.15 Garamond,serif;margin:0 0 .5rem}body>header p{margin:0;color:var(--soft);max-width:44rem}
+h2{font-size:var(--head);font-weight:600;line-height:1.2;margin:3rem 0 .7rem}h3{font-size:var(--sub);font-weight:600;margin:0 0 .3rem}
 p{max-width:44rem;margin:.5rem 0}ul,ol{margin:.4rem 0;padding-left:1.2rem;max-width:44rem}li{margin:.3rem 0}
 .fig{overflow-x:auto;margin:1.6rem 0 0}.fig svg{display:block;width:100%;min-width:680px;height:auto;font-family:Garamond,serif}
 .box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.out{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:6 5}
-.t{font:600 25px Garamond,serif;fill:var(--ink)}.s{font-size:18.5px;fill:var(--ink)}.q{font-size:18px;fill:var(--soft)}
+.t{font:600 26px Garamond,serif;fill:var(--ink)}.s{font-size:18px;fill:var(--ink)}.q{font-size:18px;fill:var(--soft)}
 .a{fill:none;stroke:var(--accent);stroke-width:2.5;marker-end:url(#m1)}.b{fill:none;stroke:var(--two);stroke-width:2.5;marker-end:url(#m2)}
-.la{font:600 19px Garamond,serif;fill:var(--accent)}.lb{font:600 19px Garamond,serif;fill:var(--two)}
+.la{font:600 18px Garamond,serif;fill:var(--accent)}.lb{font:600 18px Garamond,serif;fill:var(--two)}
 .pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(24rem,1fr));gap:1.4rem 2.4rem}.pages ul{margin:0}
 @media(max-width:30rem){.pages{grid-template-columns:1fr}}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:40rem}th{text-align:left;font-weight:600;color:var(--soft)}th,td{padding:.55rem 1.1rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:top}td:nth-child(1){white-space:nowrap;font-weight:600}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -24,7 +24,7 @@ i{font-style:normal;color:var(--accent)}
 <script src="look.js"></script>
 </head><body>
 <div id="site"><strong><a href="./" aria-label="Pali Piṭaka Press">Pali Pi<span class="dotb">t</span>aka Press</a></strong>
-<nav aria-label="Pages"><a href="reader.html">Pali Reader</a><a href="ai.html">AI Writer</a><a href="books.html">Book Maker</a><a href="pali-issues.html" aria-current="page">Development</a></nav>
+<nav aria-label="Pages"><a href="reader.html">Pali Reader</a><a href="books.html">Book Maker</a><a href="ai.html">AI Writer</a><a href="pali-issues.html" aria-current="page">Development</a></nav>
 <button type="button" id="look"></button></div>
 <nav class="sub" aria-label="Development"><a href="pali-issues.html">Pali Issues</a><a href="technical.html">Technical Details</a></nav>
 <header><h1>Pali Piṭaka Press</h1><p>Two paths to a book: with the site’s own English, or with one made by your own AI. Planned on 26 December 2026. The pages described here are built; the translation goes on, sutta by sutta.</p></header>

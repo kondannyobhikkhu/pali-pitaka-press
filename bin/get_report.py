@@ -32,6 +32,19 @@ def bar(page):
         f'<a href="{p}.html"{" aria-current=" + chr(34) + "page" + chr(34) if p == page else ""}>{t}</a>' for p, t in TABS) + '</nav>'
 
 
+# the sizes of the two pages as PaliTexts writes them -> the site's (base.css, STYLE.md)
+SIZES = {34: 'title', 30: 'head', 28: 'head', 27: 'head', 23: 'sub', 22: 'sub', 21: 'sub', 20: 'body', 19: 'body', 18: 'body', 16: 'small', 15: 'small'}
+
+
+def style(name, s):
+    def size(m):
+        if int(m[2]) not in SIZES:
+            sys.exit(f'{name}: a text size the site does not have: {m[2]}px. Add it to SIZES')
+        return f'{m[1]}var(--{SIZES[int(m[2])]})'
+    s = re.sub(r'(font(?:-size)?:\s*(?:\d00 )?)(\d+)px', size, s)
+    return re.sub(r'border-radius:(3|5|6)px(?=[;}])', 'border-radius:var(--round)', s)
+
+
 def site(src, name, title):
     """the parts every page needs: policy, title, bar, scripts"""
     page = (SRC / f'{src}.html').read_text()
@@ -39,6 +52,7 @@ def site(src, name, title):
     if n != 1:
         sys.exit(f'{src}.html: {n} bars of its own, not one')
     page = re.sub(r'(?:nav)?\.sub(?![\w-])[^{}]*\{[^}]*\}', '', page)  # the style of its own bar
+    page = style(f'{src}.html', page)
     return change(f'{src}.html', page, [
         (f'<title>{title}</title>', f'''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
 <title>{title} · Pali Piṭaka Press</title><link rel="icon" href="data:,">'''),
@@ -126,6 +140,8 @@ def main():
         left = re.findall(rf'.{{0,40}}(?:{words}).{{0,40}}', s.split('\n', 1)[1])
         if left:
             sys.exit(f'{name}: still there: {left[:3]}')
+    for name in ('pali-issues.js', 'technical.js'):
+        out[name] = style(name, out[name])
     for name, s in out.items():
         (ROOT / name).write_text(s)
     approvals.main()

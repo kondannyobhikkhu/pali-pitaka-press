@@ -1,0 +1,16 @@
+/* THE STYLE of the site: fonts, colours, sizes, roundings, once for all pages. How they are used: STYLE.md. No page has a size of its own */
+@font-face { font-family: Garamond; src: url(fonts/EBGaramond-Regular.otf); }
+@font-face { font-family: Garamond; font-weight: 600; src: url(fonts/EBGaramond-SemiBold.otf); }
+@font-face { font-family: Garamond; font-style: italic; src: url(fonts/EBGaramond-Italic.otf); }
+@font-face { font-family: Garamond; font-style: italic; font-weight: 600; src: url(fonts/EBGaramond-SemiBoldItalic.otf); }
+@font-face { font-family: Cinzel; src: url(fonts/Cinzel-Regular.ttf); }
+@font-face { font-family: Cinzel; font-weight: 600; src: url(fonts/Cinzel-Bold.ttf); }
+/* each colour: day, night. The computer's setting decides, until the visitor presses the button (look.js) */
+:root { color-scheme: light dark; --bg: light-dark(#f7f7f5, #1b1a19); --panel: light-dark(#fff, #252322); --ink: light-dark(#23211f, #ece8e3); --soft: light-dark(#6a6560, #a9a29a);
+  --line: light-dark(#dad7d2, #403c39); --accent: light-dark(#8c3b1d, #e08a62); --on: light-dark(#fff, #1b1a19); --bad: light-dark(#b3261e, #ff8a7a); --mark: light-dark(#ffdf7a, #7a5a00);
+  --title: 2.125rem; --head: 1.625rem; --sub: 1.3125rem; --read: 1.25rem; --body: 1.125rem; --small: .9375rem;      /* 34, 26, 21, 20, 18, 15 */
+  --round: 5px; --pill: 2rem; --side: 1.4rem; }
+:root[data-look=day] { color-scheme: light; }
+:root[data-look=night] { color-scheme: dark; }
+.dotb { position: relative; }      /* Cinzel has no dotted letters: the dot of ṭ is set under a plain t, as on the covers */
+.dotb::after { content: "."; position: absolute; left: 0; right: 0; top: .26em; text-align: center; line-height: inherit; }

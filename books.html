@@ -14,7 +14,7 @@
 <body>
 <header>
   <h1><a href="./" aria-label="Pali Piṭaka Press">Pali Pi<span class="dotb">t</span>aka Press</a></h1>
-  <nav aria-label="Pages"><a href="reader.html">Pali Reader</a><a href="ai.html">AI Writer</a><a href="books.html" aria-current="page">Book Maker</a><a href="pali-issues.html">Development</a></nav>
+  <nav aria-label="Pages"><a href="reader.html">Pali Reader</a><a href="books.html" aria-current="page">Book Maker</a><a href="ai.html">AI Writer</a><a href="pali-issues.html">Development</a></nav>
   <button type="button" id="look"></button>
 </header>
 <main>
@@ -55,7 +55,7 @@
       <label>Contents page <select name="contents"><option value="no">no</option><option value="yes">yes</option></select></label>
       <label id="sig">Signatures <select name="sheets"><option value="0">one, all sheets together</option><option value="3">3 sheets each</option><option value="4">4 sheets each</option><option value="5">5 sheets each</option><option value="6">6 sheets each</option></select></label>
     </section>
-    <button id="make" type="submit" disabled>Make the book</button>
+    <button id="make" class="first" type="submit" disabled>Make the book</button>
     <div id="tex-kind" role="radiogroup" aria-label="The .tex file">
       <label><input type="radio" name="texkind" value="book" checked> Formatted book</label>
       <label title="Only the Pāli and English pairs, to \input in your own LaTeX document"><input type="radio" name="texkind" value="text"> Text only</label>
@@ -65,7 +65,7 @@
   </form>
   <section id="result" hidden>
     <div id="actions">
-      <a id="print" target="_blank" rel="noopener">Open for printing</a>
+      <a id="print" class="first" target="_blank" rel="noopener">Open for printing</a>
       <a id="save-print">Save print sheets</a>
       <a id="save-read">Save reading copy</a>
     </div>

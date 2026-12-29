@@ -89,7 +89,7 @@ function open(x) {
       same ? el('p', {}, el('span', { className: 'lab', textContent: 'As VRI prints it' }), ...rich(near(t.p, want), want)) : null,
       same ? null : el('p', {}, el('span', { className: 'lab', textContent: 'VRI prints' }), near(t.p, want) || '(nothing here)'),
       same ? null : el('div', {}, el('span', { className: 'lab', textContent: 'Written out' }), a ? el('p', { textContent: '…' }) : null, ...t.r.slice(a, b).map(r => el('p', {}, ...rich(near(r, want), want))), b < t.r.length ? el('p', { className: 'soft', textContent: `… and ${t.r.length - b} more lines` }) : null),
-      t.before.length ? el('details', {}, el('summary', { textContent: 'Lines before', style: 'font-size:16px;padding:4px 0' }), ...t.before.map(r => el('p', { textContent: near(r, []) }))) : null);
+      t.before.length ? el('details', {}, el('summary', { textContent: 'Lines before', style: 'font-size:var(--small);padding:4px 0' }), ...t.before.map(r => el('p', { textContent: near(r, []) }))) : null);
   }).concat((x.places ?? []).map(t => el('div', { className: 'ps' },
     el('p', {}, el('b', { textContent: t.ref + (t.no ? ':' + t.no : '') }), reader ? ' ' : null, reader ? el('a', { href: reader + '#' + t.k, textContent: 'Open in the Reader' }) : null),
     el('p', {}, ...rich(near(t.p, want), want)), el('p', {}, ...rich(near(t.e, want), want))))).filter(Boolean), few = show.slice(0, 3), rest = show.slice(3);
