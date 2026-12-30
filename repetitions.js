@@ -11,50 +11,61 @@ const save = c => {
   const date = new Date().toISOString();
   for (const k in c) R[k] = c[k] = { ...c[k], date };
   try { localStorage.setItem(KEY, JSON.stringify({ ...read(), ...c })); if ($('say').className) $('say').hidden = true; }
-  catch { say('This browser does not keep your ticks (a private window?). Press “Save the review” before you close the page.', null, true); }
+  catch { say('This browser does not keep your answers (a private window?). Press “Save the review” before you close the page.', null, true); }
 };
-const set = (x, c) => { const m = { ok: false, en: '', note: '', ...R[x.id], ...c }; R[x.id] = m; paint(x); count(); save({ [x.id]: m }); };
-const english = x => R[x.id]?.en || x.e || '', grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+const set = (x, c) => { const m = { ok: false, en: '', note: '', ...(stale(x) ? {} : R[x.id]), ...c }; save({ [x.id]: m }); paint(x); count(); };
+// approved, in review (something was submitted for it), or open. Only "Approve" approves. x.asked: what a review asked and what was done, to be seen first: an answer from before it no longer counts
+const stale = x => !!x.asked && (R[x.id]?.date ?? '') < x.asked.date, english = x => !stale(x) && R[x.id]?.en || x.e || '', grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+const state = x => { const m = R[x.id]; return stale(x) ? '' : m?.ok ? 'ok' : m?.note ? 'rev' : ''; };
 function paint(x) {
-  const r = rows.get(x.id), m = R[x.id] ?? {};
-  r.root.className = 'r' + (m.ok ? ' ok' : ''); r.box.checked = !!m.ok; r.word.textContent = m.ok ? 'Approved' : 'Approve';
-  if (document.activeElement !== r.en) { r.en.value = english(x); grow(r.en); }
-  r.own.hidden = !m.en; r.was.textContent = x.e;
+  const r = rows.get(x.id), m = R[x.id] ?? {}, st = state(x);
+  r.root.className = 'r ' + st; r.yes.ariaPressed = String(st === 'ok'); r.look.ariaPressed = String(st === 'rev'); r.yes.textContent = st === 'ok' ? 'Approved' : 'Approve'; r.look.textContent = st === 'rev' ? 'In review' : 'Review';
+  r.en.textContent = english(x); r.own.hidden = !m.en || stale(x); r.was.textContent = x.e;
+  r.said.hidden = !m.note || stale(x); r.said.replaceChildren(el('b', { textContent: st === 'rev' ? 'Submitted for review: ' : 'Your note: ' }), m.note ?? '');
+  if (document.activeElement !== r.text) { r.text.value = m.draft ?? (stale(x) ? '' : m.note) ?? ''; if (m.draft) r.box.hidden = false; }
+  tell(x);
 }
+function tell(x) { const r = rows.get(x.id), m = R[x.id] ?? {}, t = r.text.value.trim(); r.submit.disabled = !t || state(x) === 'rev' && t === m.note; r.told.textContent = m.draft ? 'Not submitted yet' : ''; }
 function row(x) {
-  const r = {}; rows.set(x.id, r);
-  r.en = el('textarea', { rows: 1, value: english(x), id: 'en-' + x.id, ariaLabel: 'English of phrase ' + x.id.slice(1), placeholder: 'not translated yet', oninput: () => grow(r.en) });
-  r.en.onchange = () => { const v = r.en.value.trim(), en = v === x.e ? '' : v; if (en === (R[x.id]?.en ?? '')) return; set(x, { en, ok: en ? true : !!R[x.id]?.ok }); };
-  r.box = el('input', { type: 'checkbox', id: 'ok-' + x.id, disabled: !x.e, onchange: () => set(x, { ok: r.box.checked }) }); r.word = el('span');
-  r.was = el('span'); r.own = el('div', { className: 'own', hidden: true }, el('small', {}, 'Your wording. Before: ', r.was, ' '), el('button', { textContent: 'Put it back', style: 'min-height:32px;padding:0 10px;font-size:var(--small)', onclick: () => { r.en.value = x.e; set(x, { en: '', ok: false }); r.en.value = x.e; grow(r.en); } }));
-  const alt = (x.alt ?? []).map(([e, why]) => el('div', { className: 'alt' }, el('button', { textContent: 'Use this', onclick: () => { set(x, { en: e, ok: true }); r.en.value = e; grow(r.en); } }), 'or: ', e, why ? el('span', { className: 'soft', textContent: ' (' + why + ')' }) : null));
-  const note = el('input', { className: 'note', id: 'note-' + x.id, value: R[x.id]?.note ?? '', placeholder: 'A note', ariaLabel: 'Note on phrase ' + x.id.slice(1) }); note.onchange = () => set(x, { note: note.value.trim() });
+  const r = {}, no = x.id.slice(1); rows.set(x.id, r);
+  r.en = el('div', { className: 'en' });
+  r.yes = el('button', { type: 'button', id: 'ok-' + x.id, className: 'yes', disabled: !x.e, onclick: () => set(x, { ok: !R[x.id]?.ok }) });
+  r.look = el('button', { type: 'button', id: 'rev-' + x.id, className: 'look', onclick: () => { r.box.hidden = !r.box.hidden; if (!r.box.hidden) { grow(r.text); r.text.focus(); } } });
+  r.text = el('textarea', { rows: 2, id: 'text-' + x.id, ariaLabel: 'Review of phrase ' + no, placeholder: 'Suggest a change, ask, or write a new translation' });
+  r.text.oninput = () => { grow(r.text); const t = r.text.value.trim(); R[x.id] = { ok: false, en: '', note: '', ...(stale(x) ? {} : R[x.id]), draft: t && t !== (stale(x) ? '' : R[x.id]?.note) ? t : undefined }; save({ [x.id]: R[x.id] }); tell(x); };
+  r.submit = el('button', { type: 'button', textContent: 'Submit', onclick: () => { const note = r.text.value.trim(); r.box.hidden = true; set(x, { note, ok: false, draft: undefined }); r.look.focus(); } });
+  r.told = el('span', { className: 'soft', role: 'status' });
+  r.box = el('div', { className: 'box', hidden: true }, r.text, el('div', { className: 'do' }, r.submit, r.told));
+  r.was = el('span'); r.own = el('div', { className: 'own', hidden: true }, el('small', {}, 'Your wording. Before: ', r.was, ' '), el('button', { type: 'button', textContent: 'Put it back', onclick: () => set(x, { en: '', ok: false }) }));
+  const asked = !x.asked ? null : el('div', { className: 'asked' }, ...[['You asked: ', x.asked.q], ['Before: ', x.asked.was], ['Now: ', x.asked.now], ['How we understood it: ', x.asked.how]].filter(a => a[1]).map(([a, b]) => el('p', {}, el('b', { textContent: a }), b)));
+  r.said = el('div', { className: 'said', hidden: true });
+  const alt = (x.alt ?? []).map(([e, why]) => el('div', { className: 'alt' }, el('button', { type: 'button', textContent: 'Use this', onclick: () => set(x, { note: 'Use: ' + e, ok: false, draft: undefined }) }), 'or: ', e, why ? el('span', { className: 'soft', textContent: ' (' + why + ')' }) : null));
   const more = el('details', {}, el('summary', { textContent: `In ${x.n} suttas` + (x.v.length ? `, with ${x.v.length + x.more} variation${x.v.length + x.more > 1 ? 's' : ''}` : '') }),
     ...x.ex.map(q => el('p', {}, el('b', { textContent: q.ref + '  ' }), q.p, q.e ? el('br') : null, q.e ? el('span', { className: 'e', textContent: q.e }) : null)),
-    x.v.length ? el('p', {}, el('b', { textContent: 'Variations, to be translated later' }), ...x.v.flatMap(v => [el('br'), v]), x.more ? el('br') : null, x.more ? `and ${x.more} more` : null) : null, note);
-  r.root = el('div', { className: 'r' }, el('div', { className: 'n', textContent: x.id.slice(1) }), el('div', { className: 'pa', lang: 'pi', textContent: x.p }), el('div', {}, r.en, r.own, ...alt), el('label', { htmlFor: 'ok-' + x.id }, r.box, r.word), more);
+    x.v.length ? el('p', {}, el('b', { textContent: 'Variations, to be translated later' }), ...x.v.flatMap(v => [el('br'), v]), x.more ? el('br') : null, x.more ? `and ${x.more} more` : null) : null);
+  r.root = el('div', { className: 'r' }, el('div', { className: 'n', textContent: no }), el('div', { className: 'pa', lang: 'pi', textContent: x.p }), el('div', {}, r.en, r.own, asked, ...alt, r.said, r.box), el('div', { className: 'act' }, r.yes, r.look), more);
   return r.root;
 }
-const pass = x => { const m = R[x.id] ?? {}, f = flat($('find').value.trim()); return ({ all: true, open: !m.ok, own: !!m.en, alt: !!x.alt?.length, note: !!m.note })[filter] && (!f || x.id.slice(1) === f || flat(x.p).includes(f) || flat(english(x)).includes(f)); };
-const left = () => L.filter(x => x.e && !R[x.id]?.ok && !rows.get(x.id).root.hidden);
+const pass = x => { const m = R[x.id] ?? {}, f = flat($('find').value.trim()); return ({ all: true, open: !state(x), rev: state(x) === 'rev', own: !!m.en, alt: !!x.alt?.length })[filter] && (!f || x.id.slice(1) === f || flat(x.p).includes(f) || flat(english(x)).includes(f)); };
+const left = () => L.filter(x => x.e && !state(x) && !x.asked && !R[x.id]?.draft && !rows.get(x.id).root.hidden);
 function count() {
-  const n = L.filter(x => R[x.id]?.ok).length, own = L.filter(x => R[x.id]?.en).length, k = left().length;
-  $('count').textContent = `${n} of ${L.length} approved` + (own ? `, ${own} in your own wording` : ''); $('bar').firstChild.style.width = 100 * n / L.length + '%';
-  $('all').textContent = k ? `Approve ${k === 1 ? 'the 1' : `all ${k}`} shown` : 'All shown are approved'; $('all').disabled = !k;
+  const n = L.filter(x => R[x.id]?.ok).length, rev = L.filter(x => state(x) === 'rev').length, own = L.filter(x => R[x.id]?.en).length, k = left().length;
+  $('count').textContent = `${n} of ${L.length} approved` + (rev ? `, ${rev} in review` : '') + (own ? `, ${own} in your own wording` : ''); $('bar').firstChild.style.width = 100 * n / L.length + '%';
+  $('all').textContent = k ? `Approve ${k === 1 ? 'the 1' : `all ${k}`} shown` : 'Nothing left to approve here'; $('all').disabled = !k;
 }
-function show() { let k = 0; for (const x of L) { const v = pass(x); rows.get(x.id).root.hidden = !v; if (v) { k++; } } $('none').hidden = k > 0; for (const x of L) if (!rows.get(x.id).root.hidden) grow(rows.get(x.id).en); count(); }
+function show() { let k = 0; for (const x of L) { const v = pass(x); rows.get(x.id).root.hidden = !v; if (v) { k++; } } $('none').hidden = k > 0; count(); }
 $('find').oninput = show;
 for (const b of document.querySelectorAll('[data-f]')) b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.ariaPressed = String(x === b)); show(); };
-const many = (xs, ok) => { const c = {}; for (const x of xs) { c[x.id] = R[x.id] = { en: '', note: '', ...R[x.id], ok }; paint(x); } show(); save(c); };
+const many = (xs, ok) => { const c = {}; for (const x of xs) c[x.id] = R[x.id] = { en: '', note: '', ...R[x.id], ok }; save(c); xs.forEach(paint); show(); };
 $('all').onclick = () => { const xs = left(); many(xs, true); say(`${xs.length} approved.`, () => many(xs, false)); };
-addEventListener('resize', () => rows.forEach(r => grow(r.en)));
+addEventListener('resize', () => rows.forEach(r => { if (!r.box.hidden) grow(r.text); }));
 addEventListener('storage', e => { if (e.key === KEY) { R = { ...D.review, ...read() }; L.forEach(paint); show(); } });
 const D = window.REPETITIONS;
 $('save').onclick = async () => {
   const day = new Date().toLocaleDateString('sv'), answers = {};
-  for (const x of L) { const m = R[x.id]; if (m && (m.ok || m.en || m.note)) answers[x.id] = { ok: !!m.ok, en: m.en, note: m.note, date: m.date, was: x.e }; }
+  for (const x of L) { const m = R[x.id]; if (m && !(stale(x) && !m.draft) && (m.ok || m.en || m.note || m.draft)) answers[x.id] = { state: m.ok ? 'approved' : m.note || m.draft ? 'review' : 'open', ok: !!m.ok, en: m.en, note: m.draft || m.note, date: m.date, was: x.e }; }
   const n = Object.keys(answers).length;
-  if (!n) return say('Nothing is ticked yet.');
+  if (!n) return say('Nothing is approved or in review yet.');
   const text = JSON.stringify({ report: 'repetitions-review', date: day, list: D.made, answers }, null, 1) + '\n';
   let name = `repetitions-review-${day}.json`;
   if (window.showSaveFilePicker) {                 // the browser's own "Save as" box, where it has one
@@ -72,5 +83,4 @@ $('save').onclick = async () => {
 };
 L = D.list; R = { ...D.review, ...read() };
 $('list').append(...L.map(row)); L.forEach(paint); show();
-document.fonts.ready.then(show);
 }

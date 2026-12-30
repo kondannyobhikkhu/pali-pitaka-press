@@ -46,7 +46,9 @@ main.wide #side { display: none; }
 #text .r.on { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 @media (max-width: 800px) {
   main, main.wide { grid-template-columns: minmax(0, 1fr); padding: .6rem .6rem 0; }
-  main:not(.wide) { grid-template-rows: 45% minmax(0, 1fr); }
+  main:not(.wide) { flex: none; height: calc(100dvh + 6rem); grid-template-rows: 33dvh minmax(0, 1fr); }   /* tree and text need more than one screen */
+  #text { padding-bottom: 1rem; }                                     /* the room below the last line, so that the text can still get lower than this */
+  #text::after { content: ""; display: block; height: 40vh; }
   #text h2, #text .sub { margin-left: .4rem; }
   #text .r, #text.side .r { column-gap: .5rem; }
   #text.side .r { grid-template-columns: 1.6rem 2.6rem minmax(0, 1fr) minmax(0, 1fr); }

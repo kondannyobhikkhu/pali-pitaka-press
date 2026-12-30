@@ -21,8 +21,11 @@ def entries(d):
         what = x.get('t') or ''.join(x['new'])
         if 'g' in x:
             what = f"{x.get('old') or r['groups'][x['g']]['heads'][x['col']][0]} → {what}"
-        out[str(x.get('id', x.get('n')))] = what, {p.split('/')[0] for p in x['at']}, bool(x.get('done'))
+        out[str(x.get('id', x.get('n')))] = what, {p.split('/')[0] for p in x['at']}, bool(x.get('done')), x.get('asked', {}).get('date', '')
     return out
+
+
+YES, NO = ('right', 'leave', 'approved'), ('wrong', 'change', 'review')      # the first two of each: files until 2026-12-29
 
 
 def main():
@@ -36,10 +39,11 @@ def main():
                 continue
             if all_.get(no, [None])[0] != a['what']:
                 sys.exit(f"{f.name}: no. {no} is “{a['what']}”, but in the list {all_.get(no, ['nothing'])[0]}")
-            if a['mark'] != 'note only':
-                marks[no] = a['mark']
-    yes = [no for no, x in all_.items() if x[2] or marks.get(no) in ('right', 'leave')]
-    waiting = {u for no, (_, suttas, _) in all_.items() if no not in yes for u in suttas}
+            if a['mark'] in YES + NO:
+                marks[no] = a['mark'], a.get('date') or json.loads(f.read_text())['date']
+    # changed for a review (`asked`): open until a person has seen it and approved it after that (user, 2026-12-30)
+    yes = [no for no, (_, _, done, asked) in all_.items() if (m := marks.get(no, ('', '')))[0] in YES and m[1] >= asked or done and not asked and m[1] <= '2026-12-29']
+    waiting = {u for no, (_, suttas, _, _) in all_.items() if no not in yes for u in suttas}
     LIST.write_text(f'{text}{MARK}{json.dumps(yes, ensure_ascii=False)};\n')
 
     index, was, now = json.loads(SRC.read_text()), 0, 0

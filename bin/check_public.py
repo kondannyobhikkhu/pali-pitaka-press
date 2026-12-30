@@ -104,7 +104,7 @@ def main():
             continue
         if n.startswith('reviews/'):                     # a reviewer's answers to Pali Issues, as saved there
             d = json.loads(p.read_text())
-            if set(d) != {'report', 'date', 'list', 'answers'} or any(set(a) - {'no', 'what', 'places', 'mark', 'note', 'together'} for a in d['answers']):
+            if set(d) != {'report', 'date', 'list', 'answers'} or any(set(a) - {'no', 'what', 'places', 'mark', 'note', 'together', 'date'} for a in d['answers']):
                 bad.append(f'{n}: unknown fields')
             continue
         if re.fullmatch(r'[a-z]+-pali\.json', n):

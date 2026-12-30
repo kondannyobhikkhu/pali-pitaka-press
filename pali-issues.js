@@ -21,7 +21,8 @@ function rich(text, marks = [], all = false) {
 const R = D.review, KEY = 'report-review';
 let marks = {}, now = null, filter = 'all';
 try { marks = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { /* private window */ }
-const YES = new Set(D.approved ?? []), left = x => !YES.has(idOf(x)), idOf = x => String(x.id ?? x.n), word = x => x.new.join(''), state = x => { const m = marks[idOf(x)]; return !m ? '' : m.ok === true ? 'ok' : m.ok === false ? 'no' : 'said'; };
+// an entry is approved, in review, or open. Only a person's "Approve" approves. x.asked: what was asked of us and what we did, to be seen first: a mark from before it no longer counts
+const YES = new Set(D.approved ?? []), idOf = x => String(x.id ?? x.n), left = x => !YES.has(idOf(x)), stale = x => !!x.asked && (marks[idOf(x)]?.date ?? '') < x.asked.date, word = x => x.new.join(''), state = x => { const m = marks[idOf(x)]; return !m || stale(x) ? '' : m.ok === true ? 'ok' : m.ok === false || m.note ? 'look' : ''; };
 const form = x => [x.new[0], x.new[1] ? el('mark', { textContent: x.new[1] }) : '', x.new[2]];
 const oldOf = x => x.old ?? R.groups[x.g].heads[x.col][0], changeOf = x => x.ch ?? R.groups[x.g].heads[x.col][1];
 const button = x => el('button', { type: 'button', className: `f ${state(x)}`, ariaPressed: String(now === x), onclick: () => open(x) }, ...form(x));
@@ -35,19 +36,20 @@ function matrix(g, xs) {
   return el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { textContent: 'for' }), ...g.heads.map(([w, c]) => el('th', {}, w, el('br'), el('small', { textContent: c }))))), el('tbody', {}, ...names.map(r =>
     el('tr', {}, el('th', { textContent: r }), ...g.heads.map((_, c) => el('td', {}, ...xs.filter(x => x.row === r && x.col === c).map(x => el('div', {}, button(x), el('span', { className: 'num', textContent: ` ${x.n}` }), x.nw ? el('span', { className: 'nw', textContent: ' not in VRI' }) : null)))))))));
 }
-// ---- one button for a whole group: only what has no mark yet; `all` = marked this way
+// ---- one button for a whole group: only what is still open and was not changed for a review; can be taken back
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch { /* private window */ } };
-function together(id, xs, right = 'right') {
-  const open_ = xs.filter(x => !marks[idOf(x)]), done = xs.filter(x => marks[idOf(x)]?.all);
+const stamp = () => new Date().toISOString();
+function together(id, xs) {
+  const open_ = xs.filter(x => !state(x) && !x.asked && !marks[idOf(x)]?.draft), done = xs.filter(x => marks[idOf(x)]?.all);
   const act = f => () => { f(); keep(); const y = scrollY; draw(); if (now && !$('card').classList.contains('idle')) open(now); scrollTo(0, y); document.querySelector(`#${id} button`)?.focus({ preventScroll: true }); };
   return el('div', { className: 'row together', id },
-    open_.length ? el('button', { type: 'button', textContent: open_.length === xs.length ? `Mark all ${xs.length} as ${right}` : `Mark the other ${open_.length} as ${right}`, onclick: act(() => open_.forEach(x => { marks[idOf(x)] = { ok: true, all: true }; })) }) : null,
-    done.length ? el('button', { type: 'button', textContent: `Undo (${done.length} marked together)`, onclick: act(() => done.forEach(x => { const m = marks[idOf(x)]; if (m.note) marks[idOf(x)] = { note: m.note }; else delete marks[idOf(x)]; })) }) : null);
+    open_.length ? el('button', { type: 'button', textContent: `Approve ${open_.length === xs.length ? 'all' : 'the other'} ${open_.length}`, onclick: act(() => open_.forEach(x => { marks[idOf(x)] = { ok: true, all: true, date: stamp() }; })) }) : null,
+    done.length ? el('button', { type: 'button', textContent: `Undo (${done.length} approved together)`, onclick: act(() => done.forEach(x => delete marks[idOf(x)])) }) : null);
 }
 const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 function draw() {
-  ask('qs', R.questions); ask('ds', R.decisions); $('ds-all')?.remove(); $('ds').before(together('ds-all', R.decisions.filter(left), 'agreed')); ask('vs', R.variations);
-  sunk(); const f = plain($('find').value.trim()), pass = { all: () => true, nw: x => x.nw || isForm(x), open: x => !state(x), no: x => state(x) === 'no' }[filter];
+  ask('qs', R.questions); ask('ds', R.decisions); $('ds-all')?.remove(); $('ds').before(together('ds-all', R.decisions.filter(left))); ask('vs', R.variations);
+  sunk(); const f = plain($('find').value.trim()), pass = { all: () => true, nw: x => x.nw || isForm(x), open: x => !state(x), look: x => state(x) === 'look' }[filter];
   const fits = x => left(x) && pass(x) && (!f || (/^\d+$/.test(f) ? String(x.n) === f : plain(word(x)).includes(f) || !isForm(x) && plain(oldOf(x)).includes(f)));
   const xs = R.items.filter(fits), words = R.forms.map(g => ({ t: g.t, xs: g.xs.filter(fits) })).filter(g => g.xs.length);
   $('forms').replaceChildren(...(f || filter !== 'all' ? [] : [together('forms-all', R.forms.flatMap(g => g.xs).filter(left))]), ...(words.length ? words.flatMap(g => [el('h3', { textContent: g.t }), el('div', { className: 'chips' }, ...g.xs.map(button))]) : [el('p', { className: 'soft', textContent: 'None of these' })]));
@@ -55,7 +57,7 @@ function draw() {
     R.groups.flatMap((g, i) => { const mine = xs.filter(x => x.g === i); return !mine.length ? [] : [el('h3', { textContent: g.t }), g.intro ? el('p', { textContent: g.intro }) : '', together(`g${i}-all`, mine), ...(g.heads ? [mine.some(x => x.row) ? matrix(g, mine.filter(x => x.row)) : '', mine.some(x => !x.row) ? table(mine.filter(x => !x.row)) : ''] : [table(mine)])]; })));
   $('save').disabled = !order.some(toSave);
 }
-const toSave = x => { const m = marks[idOf(x)]; return !!m && (left(x) || m.ok === false || !!m.note); };
+const toSave = x => { const m = marks[idOf(x)], st = state(x); return !!m && !!(st || m.draft) && (left(x) || st === 'look' || !!m.note || !!m.draft); };
 function sunk() {
   const xs = order.filter(x => !left(x)), box = $('approved');
   box.hidden = !xs.length;
@@ -73,13 +75,26 @@ const every = [...R.questions, ...R.decisions, ...R.variations, ...R.items, ...R
 function open(x) {
   const y = scrollY; now = x; draw(); scrollTo(0, y);
   const q = !!x.id, f = isForm(x), want = q ? x.w : [word(x)], mine = marks[idOf(x)] ?? {}, at = order.indexOf(x), reader = document.body.dataset.reader;
-  const set = c => { const m = { ...marks[idOf(x)], ...c }; if (m.ok == null && !m.note) delete marks[idOf(x)]; else marks[idOf(x)] = m; try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch { /* private window */ } };
-  const yes = el('button', { type: 'button', textContent: q ? 'Leave it' : 'Right' }), nay = el('button', { type: 'button', textContent: q ? 'Change it' : 'Wrong' });
-  const paint = () => { const ok = marks[idOf(x)]?.ok; yes.ariaPressed = String(ok === true); nay.ariaPressed = String(ok === false); };
-  const press = v => () => { set({ ok: marks[idOf(x)]?.ok === v ? null : v, all: undefined }); paint(); const s = scrollY; draw(); scrollTo(0, s); };
-  yes.onclick = press(true); nay.onclick = press(false); paint();
-  const note = el('textarea', { value: mine.note ?? '', placeholder: q ? 'Your answer' : 'A note, or the right form', ariaLabel: 'Note' });
-  note.oninput = () => { set({ note: note.value.trim() }); $('save').disabled = !order.some(toSave); }; note.onchange = () => draw();
+  const set = c => { const m = { ...marks[idOf(x)], ...c, date: stamp() }; if (m.ok == null && !m.note && !m.draft) delete marks[idOf(x)]; else marks[idOf(x)] = m; keep(); };
+  const redraw = () => { const s = scrollY; draw(); scrollTo(0, s); };
+  const yes = el('button', { type: 'button', id: 'approve' }), look = el('button', { type: 'button', id: 'review' });
+  const note = el('textarea', { value: mine.draft ?? (stale(x) ? '' : mine.note) ?? '', placeholder: 'Suggest a change, ask, or write it as it should be', ariaLabel: 'Your review' });
+  const submit = el('button', { type: 'button', id: 'submit', textContent: 'Submit' }), told = el('span', { className: 'soft', role: 'status' });
+  const answer = el('div', { hidden: true }, note, el('div', { className: 'row', style: 'margin:8px 0' }, submit, told)), said = el('p', { className: 'lookat' });
+  const paint = () => {
+    const m = marks[idOf(x)] ?? {}, st = state(x), t = note.value.trim();
+    yes.textContent = st === 'ok' ? 'Approved' : 'Approve'; look.textContent = st === 'look' ? 'In review' : 'Review'; yes.ariaPressed = String(st === 'ok'); look.ariaPressed = String(st === 'look');
+    submit.disabled = !t || st === 'look' && t === m.note; told.textContent = m.draft ? 'Not submitted yet' : '';
+    said.hidden = stale(x) || !m.note && st !== 'look'; said.replaceChildren(el('b', { textContent: st === 'look' ? 'Submitted for review: ' : 'Your note: ' }), m.note || 'no words were added');
+  };
+  answer.hidden = !mine.draft;
+  yes.onclick = () => { set({ ok: state(x) === 'ok' ? null : true, all: undefined }); paint(); redraw(); };
+  look.onclick = () => { answer.hidden = !answer.hidden; if (!answer.hidden) note.focus(); };
+  note.oninput = () => { const t = note.value.trim(), m = marks[idOf(x)] ?? {}, st = state(x); if (stale(x)) marks[idOf(x)] = { draft: t || undefined }; else marks[idOf(x)] = { ...m, draft: t && !(st === 'look' && t === m.note) ? t : undefined }; if (!Object.values(marks[idOf(x)]).some(v => v != null)) delete marks[idOf(x)]; keep(); paint(); $('save').disabled = !order.some(toSave); };
+  submit.onclick = () => { set({ note: note.value.trim(), ok: false, draft: undefined, all: undefined }); answer.hidden = true; paint(); redraw(); look.focus(); };
+  paint();
+  // what a review asked for, and what was done: seen here before it can be approved
+  const asked = !x.asked ? '' : el('div', { className: 'asked' }, el('p', {}, el('b', { textContent: 'Asked: ' }), x.asked.q), x.asked.was ? el('p', {}, el('b', { textContent: 'Before: ' }), x.asked.was) : '', x.asked.now ? el('p', {}, el('b', { textContent: 'Now: ' }), x.asked.now) : '', x.asked.how ? el('p', {}, el('b', { textContent: 'How we understood it: ' }), x.asked.how) : '');
   const go = d => el('button', { type: 'button', textContent: d < 0 ? 'Previous' : 'Next', disabled: !order[at + d], onclick: () => open(order[at + d]) });
   const seen = new Set(), show = x.at.map(p => {
     const t = D.passages[p], hit = t.r.findIndex(r => rich(r, want).some(e => e.querySelector('mark'))), c = Math.max(0, hit), a = Math.max(0, c - 1), b = Math.min(t.r.length, c + (q ? 5 : 2)), uid = p.split('/')[0];
@@ -98,13 +113,13 @@ function open(x) {
   $('card').className = 'box';
   $('card').replaceChildren(el('div', { className: 'row', style: 'margin:0 0 10px' }, go(-1), go(1), el('button', { type: 'button', id: 'close', textContent: 'Close', onclick: () => { $('card').className = 'box idle'; } })),
     q ? el('h3', { textContent: x.t }) : el('h3', {}, f ? null : el('span', { className: 'num', textContent: `${x.n}  ` }), ...form(x)), x.now ? el('p', {}, 'Now: ', el('b', { textContent: x.now }), el('br'), 'Also possible: ', el('b', { textContent: x.other })) : '', el('p', { textContent: q ? x.x : f ? 'VRI prints this word nowhere. It was made by changing one part of a passage VRI does print.' : `Copied from ${oldOf(x)}. ${changeOf(x)}.${x.nw ? ' VRI prints this form nowhere.' : ''}` }),
-    x.done ? el('p', {}, el('b', { textContent: 'Settled. ' }), x.done) : '', el('div', { className: 'row', style: 'margin:0' }, yes, nay), note, ...few, more ?? '');
+    x.done ? el('p', {}, el('b', { textContent: 'Settled. ' }), x.done) : '', asked, el('div', { className: 'row', style: 'margin:0' }, yes, look), said, answer, ...few, more ?? '');
   $('card').scrollTop = 0;
 }
 $('find').oninput = draw;
 for (const b of document.querySelectorAll('[data-f]')) b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
 $('save').onclick = async () => {
-  const out = order.filter(toSave).map(x => { const m = marks[idOf(x)]; return { no: x.id ?? x.n, what: x.t ?? (isForm(x) ? word(x) : `${oldOf(x)} → ${word(x)}`), places: x.places ? x.places.map(t => t.ref + (t.no ? ':' + t.no : '')) : x.at.map(p => `${D.passages[p].ref}:${D.passages[p].no}`), mark: m.ok === true ? (x.id ? 'leave' : 'right') : m.ok === false ? (x.id ? 'change' : 'wrong') : 'note only', note: m.note ?? '', ...(m.all ? { together: true } : {}) }; });
+  const out = order.filter(toSave).map(x => { const m = { ...marks[idOf(x)] }; if (m.draft) m.note = m.draft; return { no: x.id ?? x.n, what: x.t ?? (isForm(x) ? word(x) : `${oldOf(x)} → ${word(x)}`), places: x.places ? x.places.map(t => t.ref + (t.no ? ':' + t.no : '')) : x.at.map(p => `${D.passages[p].ref}:${D.passages[p].no}`), mark: state(x) === 'ok' && !m.draft ? 'approved' : 'review', note: m.note ?? '', date: m.date, ...(m.all ? { together: true } : {}) }; });
   const text = JSON.stringify({ report: 'pali-review', date: new Date().toLocaleDateString('sv'), list: D.made, answers: out }, null, 1) + '\n';
   let name = `pali-review-${new Date().toLocaleDateString('sv')}.json`;
   if (window.showSaveFilePicker) {                 // the browser's own "Save as" box, where it has one

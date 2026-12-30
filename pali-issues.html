@@ -36,7 +36,7 @@ code,pre{font:var(--small)/1.55 "JetBrainsMono Nerd Font",ui-monospace,monospace
 #card h3{margin:0 0 6px;font-size:var(--sub)}#card .ps{border-top:1px solid var(--line);padding:10px 0}#card .ps p{margin:0 0 5px}#card textarea{width:100%;min-height:74px;margin:8px 0}#card .lab{color:var(--soft);font-size:var(--small);display:block}
 .qs{list-style:none;margin:0;padding:0}.qs li{border-top:1px solid var(--line)}.qs button{display:grid;grid-template-columns:32px 1fr auto;width:100%;text-align:left;background:none;border:0;padding:10px 0;border-radius:0}.qs button:hover{color:var(--accent)}.qs b{font-weight:600}
 .f{background:none;border:0;padding:2px 4px;margin:-2px -4px;min-height:32px;text-align:left;border-radius:var(--round)}.f:hover{background:var(--panel);outline:1px solid var(--accent)}.f[aria-pressed=true]{background:var(--ink)}.f[aria-pressed=true] mark{background:none;text-decoration:underline}
-.num{color:var(--soft);font-size:var(--small)}.ok::after{content:" ✓";color:var(--sup);font-weight:700}.no::after{content:" ✗";color:var(--bad);font-weight:700}.said::after{content:" ✎";color:var(--accent)}.nw{color:var(--accent);font-size:var(--small);white-space:nowrap}
+.num{color:var(--soft);font-size:var(--small)}.ok::after{content:" ✓";color:var(--sup);font-weight:700}.look::after{content:" in review";color:var(--accent);font-size:var(--small);font-weight:400}#approve[aria-pressed=true]{background:var(--sup);border-color:var(--sup)}#review[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}.lookat{color:var(--accent);margin:8px 0 0}.asked{border-left:3px solid var(--accent);padding-left:12px;margin:0 0 12px}.asked p{margin:0 0 6px}.nw{color:var(--accent);font-size:var(--small);white-space:nowrap}
 #tools{position:sticky;top:0;background:var(--bg);padding:10px 0;margin:0;border-bottom:1px solid var(--line);z-index:1}#find{width:190px}
 .same{columns:2;column-gap:32px;padding:0;list-style:none}.same li{break-inside:avoid;margin-bottom:4px}
 #close{display:none}
@@ -61,13 +61,13 @@ code,pre{font:var(--small)/1.55 "JetBrainsMono Nerd Font",ui-monospace,monospace
 <div class="rev"><div>
 <h2 id="q" style="margin-top:24px">Questions</h2><p>Places where we are unsure. Choose one to see the passage.</p><ol id="qs" class="qs"></ol>
 <h2 id="decisions">Peyyāla decisions</h2><p>What we took an abbreviation to stand for, where it was not plain.</p><ol id="ds" class="qs"></ol>
-<h2 id="variations">Reviewable variations</h2><p>These are about the English, not the Pāli. One rendering has been chosen, and another is possible. Choose one to see the places side by side: “Leave it” keeps what stands now, “Change it” asks for the other.</p><ol id="vs" class="qs"></ol>
+<h2 id="variations">Reviewable variations</h2><p>These are about the English, not the Pāli. One rendering has been chosen, and another is possible. Choose one to see the places side by side, and approve what stands now or say in a review which you prefer.</p><ol id="vs" class="qs"></ol>
 <h2 id="changes">Changes of ending</h2><p id="changes-say"></p>
-<div class="row" id="tools"><input id="find" type="search" placeholder="Find a word or number" aria-label="Find a word or number"><button data-f="all" aria-pressed="true">All</button><button data-f="nw">Not in VRI</button><button data-f="open">Not yet marked</button><button data-f="no">Wrong</button><button id="save" disabled>Save my review</button></div>
+<div class="row" id="tools"><input id="find" type="search" placeholder="Find a word or number" aria-label="Find a word or number"><button data-f="all" aria-pressed="true">All</button><button data-f="nw">Not in VRI</button><button data-f="open">Still open</button><button data-f="look">In review</button><button id="save" disabled>Save my review</button></div>
 <div id="list"></div>
 <h2 id="nowhere">Words VRI does not print</h2><p id="nowhere-say"></p><div id="forms"></div>
 </div>
-<aside id="card" class="box idle" aria-live="polite"><p class="soft" style="margin:0">Choose a question or a word. Its passage appears here, and you can mark it and write a note. When you are done, press “Save my review” and send us the file.</p></aside></div>
+<aside id="card" class="box idle" aria-live="polite"><p class="soft" style="margin:0">Choose a question or a word. Its passage appears here. Press “Approve” when it is right. Otherwise press “Review”: suggest a change, ask, or write it as it should be, and submit it. What we change for a review comes back here to be approved. When you are done, press “Save my review” and send us the file.</p></aside></div>
 <h2 id="how">How passages were written out</h2>
 <table><tbody>
 <tr><th>Repeated unchanged</th><td>ghānaviññeyyā gandhā <span class="sup">iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā</span></td><td>MN 145. The words given for the eye are repeated as they are.</td></tr>

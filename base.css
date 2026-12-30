@@ -21,3 +21,9 @@
 @media (max-width: 800px) { #look { margin-right: auto; } }
 .dotb { position: relative; }      /* Cinzel has no dotted letters: the dot of ṭ is set under a plain t, as on the covers */
 .dotb::after { content: "."; position: absolute; left: 0; right: 0; top: .26em; text-align: center; line-height: inherit; }
+
+/* the link at the foot of every page (look.js) */
+#repo { margin: 0; font-size: var(--small); text-align: center; padding: .4rem var(--side); }
+#repo a { color: var(--soft); }
+#repo a:hover { color: var(--accent); }
+footer > p + #repo { text-align: left; padding: 0; }

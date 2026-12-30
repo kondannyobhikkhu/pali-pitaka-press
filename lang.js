@@ -14,7 +14,7 @@
 
   const D = {
     // the bar
-    'Pali Reader': 'อ่านพระสูตร', 'Book Maker': 'ทำหนังสือ', 'AI Writer': 'แปลด้วย AI', 'Development': 'การจัดทำ', 'Pages': 'หน้าต่าง ๆ', 'File for your AI': 'ไฟล์สำหรับ AI', 'Words': 'คำศัพท์', 'Pali Issues': 'ประเด็นบาลี', 'Repetitions': 'ข้อความที่ซ้ำ', 'Technical Details': 'รายละเอียดทางเทคนิค',
+    'Pali Reader': 'อ่านพระสูตร', 'Book Maker': 'ทำหนังสือ', 'AI Writer': 'แปลด้วย AI', 'Development': 'การจัดทำ', 'Pages': 'หน้าต่าง ๆ', 'File for your AI': 'ไฟล์สำหรับ AI', 'Words': 'คำศัพท์', 'Pali Issues': 'ประเด็นบาลี', 'Repetitions': 'ข้อความที่ซ้ำ', 'The repository of this website': 'คลังไฟล์ของเว็บไซต์นี้', 'Technical Details': 'รายละเอียดทางเทคนิค',
     '☀\uFE0E Day': '☀\uFE0E กลางวัน', '☾\uFE0E Night': '☾\uFE0E กลางคืน', 'Day colours': 'สีสำหรับกลางวัน', 'Night colours': 'สีสำหรับกลางคืน',
     // Progress
     'Four Nikāyas': 'นิกายทั้งสี่', 'Dīgha': 'ทีฆนิกาย', 'Majjhima': 'มัชฌิมนิกาย', 'Saṁyutta': 'สังยุตตนิกาย', 'Aṅguttara': 'อังคุตตรนิกาย', 'Khuddaka': 'ขุททกนิกาย', 'Dhammapada': 'ธรรมบท', 'Udāna': 'อุทาน', 'Itivuttaka': 'อิติวุตตกะ', 'Suttanipāta': 'สุตตนิบาต', 'Khuddakapāṭha': 'ขุททกปาฐะ',
