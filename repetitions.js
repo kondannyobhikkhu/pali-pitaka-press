@@ -40,15 +40,15 @@ function row(x) {
   const asked = !x.asked ? null : el('div', { className: 'asked' }, ...[['You asked: ', x.asked.q], ['Before: ', x.asked.was], ['Now: ', x.asked.now], ['How we understood it: ', x.asked.how]].filter(a => a[1]).map(([a, b]) => el('p', {}, el('b', { textContent: a }), b)));
   r.said = el('div', { className: 'said', hidden: true });
   const alt = (x.alt ?? []).map(([e, why]) => el('div', { className: 'alt' }, el('button', { type: 'button', textContent: 'Use this', onclick: () => set(x, { note: 'Use: ' + e, ok: false, seen: undefined, draft: undefined }) }), 'or: ', e, why ? el('span', { className: 'soft', textContent: ' (' + why + ')' }) : null));
-  r.pi = el('div', { textContent: x.p });
+  r.pi = el('div', {}, ...Gloss.link(x.p));
   r.gloss = el('button', { type: 'button', id: 'gloss-' + x.id, className: 'gloss', textContent: 'gloss', ariaPressed: 'false', onclick: async () => {       // the meanings in place, under the words; again: the plain text
     const on = r.gloss.ariaPressed !== 'true'; r.gloss.ariaPressed = String(on);
-    if (!on) return r.pi.replaceChildren(x.p);
-    if (!await Gloss.fill(r.pi, x.p)) { r.gloss.ariaPressed = 'false'; say('The word meanings could not be loaded.'); } else if (r.gloss.ariaPressed !== 'true') r.pi.replaceChildren(x.p);
+    if (!on) return r.pi.replaceChildren(...Gloss.link(x.p));
+    if (!await Gloss.fill(r.pi, x.p)) { r.gloss.ariaPressed = 'false'; say('The word meanings could not be loaded.'); } else if (r.gloss.ariaPressed !== 'true') r.pi.replaceChildren(...Gloss.link(x.p));
   } });
-  const more = el('details', {}, el('summary', { textContent: `In ${x.n} suttas` + (x.v.length ? `, with ${x.v.length + x.more} variation${x.v.length + x.more > 1 ? 's' : ''}` : '') }),
-    ...x.ex.map(q => el('p', {}, el('b', { textContent: q.ref + '  ' }), q.p, q.e ? el('br') : null, q.e ? el('span', { className: 'e', textContent: q.e }) : null)),
-    x.v.length ? el('p', {}, el('b', { textContent: 'Variations, to be translated later' }), ...x.v.flatMap(v => [el('br'), v]), x.more ? el('br') : null, x.more ? `and ${x.more} more` : null) : null);
+  const more = el('details', {}, el('summary', { textContent: `In ${x.n} suttas` + (x.v.length ? `, with ${x.v.length + x.more} variation${x.v.length + x.more > 1 ? 's' : ''}` : '') }));
+  more.addEventListener('toggle', () => more.append(...x.ex.map(q => el('p', {}, el('b', { textContent: q.ref + '  ' }), ...Gloss.link(q.p), q.e ? el('br') : null, q.e ? el('span', { className: 'e', textContent: q.e }) : null)),
+    ...(x.v.length ? [el('p', {}, el('b', { textContent: 'Variations, to be translated later' }), ...x.v.flatMap(v => [el('br'), ...Gloss.link(v)]), x.more ? el('br') : null, x.more ? `and ${x.more} more` : null)] : [])), { once: true });       // made when first opened: thousands of links
   r.root = el('div', { className: 'r' }, el('div', { className: 'n', textContent: no }), el('div', { className: 'pa', lang: 'pi' }, r.pi, r.gloss), el('div', {}, r.en, r.own, asked, ...alt, r.said, r.box), el('div', { className: 'act' }, r.yes, r.look), more);
   return r.root;
 }
@@ -67,6 +67,7 @@ $('all').onclick = () => { const xs = left(); many(xs, true); say(`${xs.length} 
 addEventListener('resize', () => rows.forEach(r => { if (!r.box.hidden) grow(r.text); }));
 addEventListener('storage', e => { if (e.key === KEY) { R = latest(); L.forEach(paint); show(); } });
 const D = window.REPETITIONS;
+// the published answers and those of this browser: for each phrase the later one counts; a draft is never lost
 function latest() {
   const mine = read(), out = { ...D.review }, when = m => Date.parse(m?.date) || 0;
   for (const k in mine) out[k] = !out[k] || when(mine[k]) >= when(out[k]) ? mine[k] : { ...out[k], ...(mine[k].draft ? { draft: mine[k].draft } : {}) };

@@ -1,4 +1,5 @@
 // A short meaning under each word of any Pāli line, looked up when it is asked for. The words: gloss/, made by bin/gloss.py from the Digital Pāli Dictionary.
+// Gloss.link(text) -> the text as nodes, each word a link to the dictionary (dpdict.net) in a new tab; nothing is loaded for it.
 // Gloss.line(text) -> promise of [{ w: word as printed, g: meaning or null }]; Gloss.fill(element, text) puts the glossed text into the element.
 window.Gloss = (() => {
   const at = document.currentScript.src.replace(/[^/]*$/, ''), PUNCT = '“”‘’"\'.,;:!?()[]-—–…', known = new Map(), files = new Map(), pairs = new Map(); let first = [];
@@ -24,13 +25,15 @@ window.Gloss = (() => {
     }
     return u.filter(x => x.w);
   }
+  // the word without its marks, and without the ti of a quotation, is looked up; what is no word stays plain text. Not reached with Tab, so that the buttons are
+  const link = text => text.split(/(\s+)/).filter(Boolean).map(s => { const k = words(s)[0]?.k; if (!k || k === 'pe') return s; const a = document.createElement('a'); a.className = 'dpd'; a.href = 'https://dpdict.net/?q=' + encodeURIComponent(k); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.tabIndex = -1; a.textContent = s; return a; });
   // the text of the element, each word with its meaning under it; false if the words could not be loaded
   async function fill(box, text) {
     const make = (c, t, l) => { const e = document.createElement('span'); e.className = c; e.textContent = t; if (l) e.lang = l; return e; };
     let a; try { a = await line(text); } catch { return false; }
-    box.replaceChildren(...a.flatMap(x => { const e = make('gl', ''); e.append(make('gw', x.w, 'pi'), ' ', make('gm', x.g ?? '–', 'en')); return [e, ' ']; })); return true;
+    box.replaceChildren(...a.flatMap(x => { const e = make('gl', ''); const g = make('gw', '', 'pi'); g.append(...link(x.w)); e.append(g, ' ', make('gm', x.g ?? '–', 'en')); return [e, ' ']; })); return true;
   }
   return {
-    start(w, p, f) { for (const k in w) known.set(k, w[k]); for (const k in p) pairs.set(k, p[k]); first = f; }, add(_, w) { for (const k in w) known.set(k, w[k]); }, line, fill
+    start(w, p, f) { for (const k in w) known.set(k, w[k]); for (const k in p) pairs.set(k, p[k]); first = f; }, add(_, w) { for (const k in w) known.set(k, w[k]); }, line, fill, link
   };
 })();

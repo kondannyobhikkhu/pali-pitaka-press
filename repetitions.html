@@ -18,7 +18,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .r textarea{width:100%;resize:none;overflow:hidden;display:block;line-height:1.42}.r .en{padding-top:4px}
 .act{display:flex;flex-direction:column;gap:6px}.act button{width:100%}.yes[aria-pressed=true]{background:var(--ok);color:var(--bg);border-color:var(--ok)}.look[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .r .own{color:var(--accent);padding-top:4px}.r .own button,.r .alt button{min-height:34px;padding:2px 10px;margin-right:6px;font-size:var(--small)}.r .alt,.r .said{padding-top:6px;font-size:var(--small)}.r .said{color:var(--accent)}.r .box{padding-top:8px}.asked{border-left:3px solid var(--accent);padding-left:12px;margin-top:8px;font-size:var(--small)}.asked p{margin:0 0 6px}.r .do{display:flex;gap:12px;align-items:center;margin-top:8px}
-.r .gloss{font-size:var(--small);min-height:28px;padding:0 10px;margin-top:6px;color:var(--soft)}.r .gloss[aria-pressed=true]{color:var(--bg)}.gl{display:inline-block;vertical-align:top;margin:0 8px 4px 0}.gw,.gm{display:block}.gm{color:var(--soft);font-size:var(--small);line-height:1.1}
+.r .gloss{font-size:var(--small);min-height:28px;padding:0 10px;margin-top:6px;color:var(--soft)}.r .gloss[aria-pressed=true]{color:var(--bg)}.dpd{color:inherit;text-decoration:none}.dpd:hover{text-decoration:underline;text-underline-offset:3px}.gl{display:inline-block;vertical-align:top;margin:0 8px 4px 0}.gw,.gm{display:block}.gm{color:var(--soft);font-size:var(--small);line-height:1.1}
 .r details{grid-column:2/4;font-size:var(--small)}.r summary{cursor:pointer;color:var(--soft);padding:4px 0}.r details p{margin:0 0 8px;max-width:none}.r details b{font-weight:600}.r .e{color:var(--soft)}
 #say{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:var(--round);padding:10px 18px;z-index:2;display:flex;gap:14px;align-items:center;max-width:94vw}#say button{background:none;color:inherit;border-color:currentColor;min-height:34px}
 #say.bad{background:var(--bad)}
@@ -34,6 +34,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <main>
 <h1>Repetitions</h1>
 <p>The 300 phrases that are repeated most often, the most widespread first. Press <b>Approved</b> when the English is right. Otherwise press <b>Review</b>: suggest a change, ask, or write a new translation, and submit it. What we change for it comes back here to be seen; only your “Approved” approves it.</p>
+<p>Click a Pāli word to look it up in the <a href="https://dpdict.net/">Digital Pāli Dictionary</a>, in a new tab.</p>
 <p><b>gloss</b> puts a short meaning under each Pāli word, from the <a href="https://dpdict.net/">Digital Pāli Dictionary</a> (Bodhirasa, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>); the likeliest meaning was picked beforehand and may not fit.</p>
 <p>Your answers stay in this browser, also when the page is closed. When you stop, press “Save the review” and send the file.</p>
 <div id="bar"><i></i></div><div id="count" class="soft" aria-live="polite"></div>
