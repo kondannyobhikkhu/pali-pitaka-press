@@ -40,10 +40,16 @@ function row(x) {
   const asked = !x.asked ? null : el('div', { className: 'asked' }, ...[['You asked: ', x.asked.q], ['Before: ', x.asked.was], ['Now: ', x.asked.now], ['How we understood it: ', x.asked.how]].filter(a => a[1]).map(([a, b]) => el('p', {}, el('b', { textContent: a }), b)));
   r.said = el('div', { className: 'said', hidden: true });
   const alt = (x.alt ?? []).map(([e, why]) => el('div', { className: 'alt' }, el('button', { type: 'button', textContent: 'Use this', onclick: () => set(x, { note: 'Use: ' + e, ok: false, seen: undefined, draft: undefined }) }), 'or: ', e, why ? el('span', { className: 'soft', textContent: ' (' + why + ')' }) : null));
+  r.pi = el('div', { textContent: x.p });
+  r.gloss = el('button', { type: 'button', id: 'gloss-' + x.id, className: 'gloss', textContent: 'gloss', ariaPressed: 'false', onclick: async () => {       // the meanings in place, under the words; again: the plain text
+    const on = r.gloss.ariaPressed !== 'true'; r.gloss.ariaPressed = String(on);
+    if (!on) return r.pi.replaceChildren(x.p);
+    if (!await Gloss.fill(r.pi, x.p)) { r.gloss.ariaPressed = 'false'; say('The word meanings could not be loaded.'); } else if (r.gloss.ariaPressed !== 'true') r.pi.replaceChildren(x.p);
+  } });
   const more = el('details', {}, el('summary', { textContent: `In ${x.n} suttas` + (x.v.length ? `, with ${x.v.length + x.more} variation${x.v.length + x.more > 1 ? 's' : ''}` : '') }),
     ...x.ex.map(q => el('p', {}, el('b', { textContent: q.ref + '  ' }), q.p, q.e ? el('br') : null, q.e ? el('span', { className: 'e', textContent: q.e }) : null)),
     x.v.length ? el('p', {}, el('b', { textContent: 'Variations, to be translated later' }), ...x.v.flatMap(v => [el('br'), v]), x.more ? el('br') : null, x.more ? `and ${x.more} more` : null) : null);
-  r.root = el('div', { className: 'r' }, el('div', { className: 'n', textContent: no }), el('div', { className: 'pa', lang: 'pi', textContent: x.p }), el('div', {}, r.en, r.own, asked, ...alt, r.said, r.box), el('div', { className: 'act' }, r.yes, r.look), more);
+  r.root = el('div', { className: 'r' }, el('div', { className: 'n', textContent: no }), el('div', { className: 'pa', lang: 'pi' }, r.pi, r.gloss), el('div', {}, r.en, r.own, asked, ...alt, r.said, r.box), el('div', { className: 'act' }, r.yes, r.look), more);
   return r.root;
 }
 const pass = x => { const m = R[x.id] ?? {}, f = flat($('find').value.trim()); return ({ all: true, open: !state(x), rev: state(x) === 'rev', note: !!(m.note || m.draft) && !stale(x) || !!x.asked, own: !!m.en, alt: !!x.alt?.length })[filter] && (!f || x.id.slice(1) === f || flat(x.p).includes(f) || flat(english(x)).includes(f)); };

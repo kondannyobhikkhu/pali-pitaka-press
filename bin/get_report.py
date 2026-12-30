@@ -3,6 +3,7 @@
 same three). Puts the site's bar on top; in the technical one it turns drive paths into links to the repositories and leaves out the programs that are not part of this project.
 Stops if a page no longer has the text it looks for, or if something technical is in Pali Issues. usage: get_report.py"""
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -109,6 +110,9 @@ def main():
         out[name] = style(name, out[name])
     for name, s in out.items():
         (ROOT / name).write_text(s)
+    (ROOT / 'gloss.js').write_text((SRC / 'gloss.js').read_text())          # the meaning of each word (Digital Pāli Dictionary), looked up as a line is shown; for any page
+    shutil.rmtree(ROOT / 'gloss', ignore_errors=True)
+    shutil.copytree(SRC / 'gloss', ROOT / 'gloss')
     approvals.main()
     print(*out)
 
