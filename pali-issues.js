@@ -21,8 +21,8 @@ function rich(text, marks = [], all = false) {
 const R = D.review, KEY = 'report-review';
 let marks = {}, now = null, filter = 'all';
 try { marks = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { /* private window */ }
-// an entry is approved, in review, or open. Only a person's "Approve" approves. x.asked: what was asked of us and what we did, to be seen first: a mark from before it no longer counts
-const YES = new Set(D.approved ?? []), idOf = x => String(x.id ?? x.n), left = x => !YES.has(idOf(x)), stale = x => !!x.asked && (marks[idOf(x)]?.date ?? '') < x.asked.date, word = x => x.new.join(''), state = x => { const m = marks[idOf(x)]; return !m || stale(x) ? '' : m.ok === true ? 'ok' : m.ok === false || m.note ? 'look' : ''; };
+// an entry is approved, in review, or open. Only a person's "Approved" approves, and with a note only if it was pressed after the note (`seen`). x.asked: what was asked of us and what we did, to be seen first: a mark from before it no longer counts
+const YES = new Set(D.approved ?? []), idOf = x => String(x.id ?? x.n), left = x => !YES.has(idOf(x)), stale = x => !!x.asked && (marks[idOf(x)]?.date ?? '') < x.asked.date, word = x => x.new.join(''), state = x => { const m = marks[idOf(x)]; return !m || stale(x) ? '' : m.ok === true && (!m.note || m.seen) ? 'ok' : m.ok != null || m.note ? 'look' : ''; };
 const form = x => [x.new[0], x.new[1] ? el('mark', { textContent: x.new[1] }) : '', x.new[2]];
 const oldOf = x => x.old ?? R.groups[x.g].heads[x.col][0], changeOf = x => x.ch ?? R.groups[x.g].heads[x.col][1];
 const button = x => el('button', { type: 'button', className: `f ${state(x)}`, ariaPressed: String(now === x), onclick: () => open(x) }, ...form(x));
@@ -43,7 +43,7 @@ function together(id, xs) {
   const open_ = xs.filter(x => !state(x) && !x.asked && !marks[idOf(x)]?.draft), done = xs.filter(x => marks[idOf(x)]?.all);
   const act = f => () => { f(); keep(); const y = scrollY; draw(); if (now && !$('card').classList.contains('idle')) open(now); scrollTo(0, y); document.querySelector(`#${id} button`)?.focus({ preventScroll: true }); };
   return el('div', { className: 'row together', id },
-    open_.length ? el('button', { type: 'button', textContent: `Approve ${open_.length === xs.length ? 'all' : 'the other'} ${open_.length}`, onclick: act(() => open_.forEach(x => { marks[idOf(x)] = { ok: true, all: true, date: stamp() }; })) }) : null,
+    open_.length ? el('button', { type: 'button', textContent: `Mark ${open_.length === xs.length ? 'all' : 'the other'} ${open_.length} as Approved`, onclick: act(() => open_.forEach(x => { marks[idOf(x)] = { ok: true, all: true, date: stamp() }; })) }) : null,
     done.length ? el('button', { type: 'button', textContent: `Undo (${done.length} approved together)`, onclick: act(() => done.forEach(x => delete marks[idOf(x)])) }) : null);
 }
 const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -83,15 +83,15 @@ function open(x) {
   const answer = el('div', { hidden: true }, note, el('div', { className: 'row', style: 'margin:8px 0' }, submit, told)), said = el('p', { className: 'lookat' });
   const paint = () => {
     const m = marks[idOf(x)] ?? {}, st = state(x), t = note.value.trim();
-    yes.textContent = st === 'ok' ? 'Approved' : 'Approve'; look.textContent = st === 'look' ? 'In review' : 'Review'; yes.ariaPressed = String(st === 'ok'); look.ariaPressed = String(st === 'look');
+    yes.textContent = st === 'ok' ? '✓ Approved' : 'Approved'; look.textContent = st === 'look' ? 'In review' : 'Review'; yes.ariaPressed = String(st === 'ok'); look.ariaPressed = String(st === 'look');
     submit.disabled = !t || st === 'look' && t === m.note; told.textContent = m.draft ? 'Not submitted yet' : '';
     said.hidden = stale(x) || !m.note && st !== 'look'; said.replaceChildren(el('b', { textContent: st === 'look' ? 'Submitted for review: ' : 'Your note: ' }), m.note || 'no words were added');
   };
   answer.hidden = !mine.draft;
-  yes.onclick = () => { set({ ok: state(x) === 'ok' ? null : true, all: undefined }); paint(); redraw(); };
+  yes.onclick = () => { const ok = state(x) !== 'ok'; set({ ok: ok || null, seen: ok || undefined, all: undefined }); paint(); redraw(); };
   look.onclick = () => { answer.hidden = !answer.hidden; if (!answer.hidden) note.focus(); };
   note.oninput = () => { const t = note.value.trim(), m = marks[idOf(x)] ?? {}, st = state(x); if (stale(x)) marks[idOf(x)] = { draft: t || undefined }; else marks[idOf(x)] = { ...m, draft: t && !(st === 'look' && t === m.note) ? t : undefined }; if (!Object.values(marks[idOf(x)]).some(v => v != null)) delete marks[idOf(x)]; keep(); paint(); $('save').disabled = !order.some(toSave); };
-  submit.onclick = () => { set({ note: note.value.trim(), ok: false, draft: undefined, all: undefined }); answer.hidden = true; paint(); redraw(); look.focus(); };
+  submit.onclick = () => { set({ note: note.value.trim(), ok: false, seen: undefined, draft: undefined, all: undefined }); answer.hidden = true; paint(); redraw(); look.focus(); };
   paint();
   // what a review asked for, and what was done: seen here before it can be approved
   const asked = !x.asked ? '' : el('div', { className: 'asked' }, el('p', {}, el('b', { textContent: 'Asked: ' }), x.asked.q), x.asked.was ? el('p', {}, el('b', { textContent: 'Before: ' }), x.asked.was) : '', x.asked.now ? el('p', {}, el('b', { textContent: 'Now: ' }), x.asked.now) : '', x.asked.how ? el('p', {}, el('b', { textContent: 'How we understood it: ' }), x.asked.how) : '');
