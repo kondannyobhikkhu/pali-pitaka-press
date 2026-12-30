@@ -1,0 +1,2603 @@
+{
+ "report": "pali-review",
+ "date": "2026-12-30",
+ "list": "2026-12-30",
+ "answers": [
+  {
+   "no": "F",
+   "what": "MN 114: how the passage opens",
+   "places": [
+    "MN 114:51-58.11",
+    "MN 114:51-58.12"
+   ],
+   "mark": "review",
+   "note": "This doesn't seem correct. It looks correct in the PTS version here: https://accesstoinsight.org/tipitaka/sltp/mn_iii_utf8#pts.037"
+  },
+  {
+   "no": "O",
+   "what": "SN 2.17: how the discourse closes",
+   "places": [
+    "SN 2.17:4.1"
+   ],
+   "mark": "review",
+   "note": "No, this is a question and answer, so the Buddha doesn't agree with the deva's question here.... but responds with his own. It should match up with a similar deva/Buddha question and answer sutta. I would take out the closing entirely."
+  },
+  {
+   "no": "U",
+   "what": "MN 27, 51, 94, 101 and 112: viparāmosāalopa",
+   "places": [
+    "MN 27:13.26",
+    "MN 51:14.26",
+    "MN 94:16.25",
+    "MN 101:32.26",
+    "MN 112:14.18"
+   ],
+   "mark": "review",
+   "note": "Should be -viparāmosaālopasahasākārā."
+  },
+  {
+   "no": "P5",
+   "what": "MN 99: householder and one gone forth",
+   "places": [
+    "MN 99:20.6",
+    "MN 99:20.7",
+    "MN 99:20.8"
+   ],
+   "mark": "review",
+   "note": "For these 5 qualities comparing a householder and one gone forth, I would follow the PTS edition which alternates back and forth for each quality."
+  },
+  {
+   "no": "P7",
+   "what": "Marks where nothing is missing",
+   "places": [
+    "MN 40:13.3",
+    "MN 49:20.1",
+    "MN 79:27.2",
+    "MN 84:5.10",
+    "MN 114:39.2",
+    "MN 119:38.1",
+    "AN 5.133:3.1",
+    "AN 7.70:19.1",
+    "AN 8.19:9.2",
+    "AN 8.48:8.2",
+    "AN 10.217:20.2"
+   ],
+   "mark": "review",
+   "note": "For MN 40, there are some mistakes in the expansion. There should be a period in place of the first set of marks. Also, the expansion is not complete for the southern direction."
+  },
+  {
+   "no": "P9",
+   "what": "DN 3–13: the gradual training in full",
+   "places": [
+    "DN 3:2.2.7",
+    "DN 4:23.4",
+    "DN 5:27.4",
+    "DN 6:16.4",
+    "DN 7:2.1",
+    "DN 8:18.3",
+    "DN 8:19.1",
+    "DN 8:19.2",
+    "DN 9:7.7",
+    "DN 10:1.28.1",
+    "DN 11:9-66.1",
+    "DN 12:20-55.1",
+    "DN 13:40-75.2"
+   ],
+   "mark": "approved",
+   "note": ""
+  },
+  {
+   "no": "P10",
+   "what": "DN 26: the second to the sixth wheel-turning king",
+   "places": [
+    "DN 26:8.1",
+    "DN 26:8.2",
+    "DN 26:8.3",
+    "DN 26:8.4",
+    "DN 26:8.5"
+   ],
+   "mark": "review",
+   "note": "The full passage appears correct here: https://accesstoinsight.org/tipitaka/sltp/dn_iii_utf8#pts.058"
+  },
+  {
+   "no": "P11",
+   "what": "DN 14: the Buddhas after Vipassī",
+   "places": [
+    "DN 14:3.31.22",
+    "DN 14:3.31.23",
+    "DN 14:3.31.25"
+   ],
+   "mark": "approved",
+   "note": ""
+  },
+  {
+   "no": "P12",
+   "what": "DN 5: which people were not consulted",
+   "places": [
+    "DN 5:17.9"
+   ],
+   "mark": "approved",
+   "note": ""
+  },
+  {
+   "no": "P13",
+   "what": "Dīgha: marks where nothing is missing",
+   "places": [
+    "DN 5:16.13",
+    "DN 26:23.2",
+    "DN 33:2.2.61"
+   ],
+   "mark": "approved",
+   "note": ""
+  },
+  {
+   "no": "P14",
+   "what": "Suttanipāta: “pe.” beside the mark",
+   "places": [
+    "Snp 2.7:34.2",
+    "Snp 3.6:5.3"
+   ],
+   "mark": "approved",
+   "note": ""
+  },
+  {
+   "no": "P15",
+   "what": "SN 45.150–160: a second mark after the path",
+   "places": [
+    "SN 45.150:1.4",
+    "SN 45.151:1.5",
+    "SN 45.154:1.8",
+    "SN 45.155:1.5",
+    "SN 45.158:1.4",
+    "SN 45.159:2.16",
+    "SN 45.160:1.19"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:31:42.012Z"
+  },
+  {
+   "no": "P16",
+   "what": "SN 40.11 and SN 16.10: left as they are",
+   "places": [
+    "SN 40.11:1.1",
+    "SN 40.11:5.1",
+    "SN 16.10:6.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:35:25.122Z"
+  },
+  {
+   "no": 110,
+   "what": "diṭṭhi → taṇhā",
+   "places": [
+    "AN 7.54:4.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:39:07.032Z",
+   "together": true
+  },
+  {
+   "no": 111,
+   "what": "diṭṭhiṁ → taṇhaṁ",
+   "places": [
+    "AN 7.54:4.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:39:07.032Z",
+   "together": true
+  },
+  {
+   "no": 112,
+   "what": "diṭṭhi → saññā",
+   "places": [
+    "AN 7.54:4.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:39:07.032Z",
+   "together": true
+  },
+  {
+   "no": 113,
+   "what": "diṭṭhiṁ → saññaṁ",
+   "places": [
+    "AN 7.54:4.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:39:07.032Z",
+   "together": true
+  },
+  {
+   "no": 114,
+   "what": "diṭṭhi → maññitaṁ",
+   "places": [
+    "AN 7.54:4.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:39:07.032Z",
+   "together": true
+  },
+  {
+   "no": 115,
+   "what": "diṭṭhiṁ → maññitaṁ",
+   "places": [
+    "AN 7.54:4.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:39:07.032Z",
+   "together": true
+  },
+  {
+   "no": 116,
+   "what": "diṭṭhi → papañcitaṁ",
+   "places": [
+    "AN 7.54:4.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:39:07.032Z",
+   "together": true
+  },
+  {
+   "no": 117,
+   "what": "diṭṭhiṁ → papañcitaṁ",
+   "places": [
+    "AN 7.54:4.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:39:07.032Z",
+   "together": true
+  },
+  {
+   "no": 118,
+   "what": "diṭṭhi → upādānaṁ",
+   "places": [
+    "AN 7.54:4.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:39:07.032Z",
+   "together": true
+  },
+  {
+   "no": 119,
+   "what": "diṭṭhiṁ → upādānaṁ",
+   "places": [
+    "AN 7.54:4.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:39:07.032Z",
+   "together": true
+  },
+  {
+   "no": 120,
+   "what": "aniccaṁ → aniccā",
+   "places": [
+    "MN 22:26.10",
+    "MN 22:26.11",
+    "MN 22:26.12",
+    "MN 35:20.13",
+    "MN 35:20.14",
+    "MN 35:20.15",
+    "MN 109:12.9",
+    "MN 109:12.10",
+    "MN 109:12.11",
+    "MN 109:16.2",
+    "MN 109:16.3",
+    "MN 109:16.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 121,
+   "what": "niccaṁ → niccā",
+   "places": [
+    "MN 22:26.10",
+    "MN 22:26.11",
+    "MN 22:26.12",
+    "MN 35:20.13",
+    "MN 35:20.14",
+    "MN 35:20.15",
+    "MN 109:16.2",
+    "MN 109:16.3",
+    "MN 109:16.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 122,
+   "what": "dukkhaṁ → dukkhā",
+   "places": [
+    "MN 109:12.9",
+    "MN 109:12.10",
+    "MN 109:12.11"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 123,
+   "what": "vipariṇāmadhammaṁ → vipariṇāmadhammā",
+   "places": [
+    "MN 109:12.9",
+    "MN 109:12.10",
+    "MN 109:12.11"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 124,
+   "what": "atītānāgatapaccuppannaṁ → atītānāgatapaccuppannā",
+   "places": [
+    "MN 35:24.7",
+    "MN 35:24.8",
+    "MN 35:24.9",
+    "MN 35:25.3",
+    "MN 35:25.4",
+    "MN 35:25.5",
+    "MN 109:13.3",
+    "MN 109:13.4",
+    "MN 109:13.5",
+    "MN 109:17.1",
+    "MN 109:17.2",
+    "MN 109:17.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 125,
+   "what": "oḷārikaṁ → oḷārikā",
+   "places": [
+    "MN 22:27.2",
+    "MN 22:27.3",
+    "MN 22:27.4",
+    "MN 35:24.7",
+    "MN 35:24.8",
+    "MN 35:24.9",
+    "MN 35:25.3",
+    "MN 35:25.4",
+    "MN 35:25.5",
+    "MN 109:13.3",
+    "MN 109:13.4",
+    "MN 109:13.5",
+    "MN 109:17.1",
+    "MN 109:17.2",
+    "MN 109:17.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 126,
+   "what": "sukhumaṁ → sukhumā",
+   "places": [
+    "MN 22:27.2",
+    "MN 22:27.3",
+    "MN 22:27.4",
+    "MN 35:24.7",
+    "MN 35:24.8",
+    "MN 35:24.9",
+    "MN 35:25.3",
+    "MN 35:25.4",
+    "MN 35:25.5",
+    "MN 109:13.3",
+    "MN 109:13.4",
+    "MN 109:13.5",
+    "MN 109:17.1",
+    "MN 109:17.2",
+    "MN 109:17.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 127,
+   "what": "hīnaṁ → hīnā",
+   "places": [
+    "MN 22:27.2",
+    "MN 22:27.3",
+    "MN 22:27.4",
+    "MN 35:24.7",
+    "MN 35:24.8",
+    "MN 35:24.9",
+    "MN 35:25.3",
+    "MN 35:25.4",
+    "MN 35:25.5",
+    "MN 109:13.3",
+    "MN 109:13.4",
+    "MN 109:13.5",
+    "MN 109:17.1",
+    "MN 109:17.2",
+    "MN 109:17.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 128,
+   "what": "paṇītaṁ → paṇītā",
+   "places": [
+    "MN 22:27.2",
+    "MN 22:27.3",
+    "MN 22:27.4",
+    "MN 35:24.7",
+    "MN 35:24.8",
+    "MN 35:24.9",
+    "MN 35:25.3",
+    "MN 35:25.4",
+    "MN 35:25.5",
+    "MN 109:13.3",
+    "MN 109:13.4",
+    "MN 109:13.5",
+    "MN 109:17.1",
+    "MN 109:17.2",
+    "MN 109:17.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 129,
+   "what": "sabbaṁ → sabbā",
+   "places": [
+    "MN 22:27.2",
+    "MN 22:27.3",
+    "MN 109:17.1",
+    "MN 109:17.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 130,
+   "what": "sabbaṁ → sabbe",
+   "places": [
+    "MN 22:27.4",
+    "MN 35:24.9",
+    "MN 35:25.5",
+    "MN 109:13.5",
+    "MN 109:17.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 131,
+   "what": "yaṁ → yā",
+   "places": [
+    "MN 22:27.2",
+    "MN 22:27.3",
+    "MN 35:24.7",
+    "MN 35:24.8",
+    "MN 35:25.3",
+    "MN 35:25.4",
+    "MN 109:12.9",
+    "MN 109:12.10",
+    "MN 109:13.3",
+    "MN 109:13.4",
+    "MN 109:17.1",
+    "MN 109:17.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 132,
+   "what": "yaṁ → ye",
+   "places": [
+    "MN 22:27.4",
+    "MN 35:24.9",
+    "MN 35:25.5",
+    "MN 109:12.11",
+    "MN 109:13.5",
+    "MN 109:17.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 133,
+   "what": "taṁ → sā",
+   "places": [
+    "MN 138:20.8",
+    "MN 138:20.9",
+    "MN 138:21.8",
+    "MN 138:21.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 134,
+   "what": "taṁ → te",
+   "places": [
+    "MN 138:20.10",
+    "MN 138:21.10"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 135,
+   "what": "so → sā",
+   "places": [
+    "AN 8.6:3.11",
+    "AN 8.6:3.12",
+    "AN 8.6:5.8",
+    "AN 8.6:5.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 136,
+   "what": "sā → taṁ",
+   "places": [
+    "AN 7.54:4.3",
+    "AN 7.54:4.4",
+    "AN 7.54:4.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 137,
+   "what": "uppanno → uppannā",
+   "places": [
+    "AN 8.6:3.11",
+    "AN 8.6:3.12",
+    "AN 8.6:5.8",
+    "AN 8.6:5.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 138,
+   "what": "anicco → aniccā",
+   "places": [
+    "AN 8.6:3.11",
+    "AN 8.6:3.12",
+    "AN 8.6:5.8",
+    "AN 8.6:5.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 139,
+   "what": "dukkho → dukkhā",
+   "places": [
+    "AN 8.6:3.11",
+    "AN 8.6:3.12",
+    "AN 8.6:5.8",
+    "AN 8.6:5.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 140,
+   "what": "vipariṇāmadhammo → vipariṇāmadhammā",
+   "places": [
+    "AN 8.6:3.11",
+    "AN 8.6:3.12",
+    "AN 8.6:5.8",
+    "AN 8.6:5.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 141,
+   "what": "vigato → vigataṁ",
+   "places": [
+    "AN 4.12:2.1",
+    "AN 4.12:3.1",
+    "AN 4.12:4.1",
+    "AN 4.12:5.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 142,
+   "what": "ṭhitā → ṭhitaṁ",
+   "places": [
+    "AN 7.15:4.8",
+    "AN 7.15:4.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 143,
+   "what": "bhāvitā → bhāvitāni",
+   "places": [
+    "AN 8.28:6.2",
+    "AN 10.90:6.3",
+    "AN 10.90:6.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 144,
+   "what": "subhāvitā → subhāvitāni",
+   "places": [
+    "AN 8.28:6.2",
+    "AN 10.90:6.3",
+    "AN 10.90:6.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 145,
+   "what": "ajjhattikañceva → ajjhattikā ceva",
+   "places": [
+    "MN 28:33-34.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 146,
+   "what": "ajjhattikañceva → ajjhattiko ceva",
+   "places": [
+    "MN 28:35-36.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 147,
+   "what": "aparibhinnaṁ → aparibhinnā",
+   "places": [
+    "MN 28:33-34.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 148,
+   "what": "aparibhinnaṁ → aparibhinno",
+   "places": [
+    "MN 28:35-36.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 149,
+   "what": "abalaṁ → abale",
+   "places": [
+    "MN 112:6.5"
+   ],
+   "mark": "review",
+   "note": "In the PTS version, it keeps neuter sg. See here: https://accesstoinsight.org/tipitaka/sltp/mn_iii_utf8#pts.025",
+   "date": "2026-12-30T17:46:52.224Z"
+  },
+  {
+   "no": 150,
+   "what": "virāgunaṁ → virāgune",
+   "places": [
+    "MN 112:6.5"
+   ],
+   "mark": "review",
+   "note": "In the PTS version, it keeps neuter sg. See here: https://accesstoinsight.org/tipitaka/sltp/mn_iii_utf8#pts.025",
+   "date": "2026-12-30T17:46:44.367Z"
+  },
+  {
+   "no": 151,
+   "what": "anassāsikanti → anassāsiketi",
+   "places": [
+    "MN 112:6.5"
+   ],
+   "mark": "review",
+   "note": "In the PTS version, it keeps neuter sg. See here: https://accesstoinsight.org/tipitaka/sltp/mn_iii_utf8#pts.025",
+   "date": "2026-12-30T17:46:58.225Z"
+  },
+  {
+   "no": 152,
+   "what": "tassā → tassa",
+   "places": [
+    "MN 87:15-21.6",
+    "MN 87:15-21.7",
+    "MN 87:15-21.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 153,
+   "what": "samaṇo → samaṇaṁ",
+   "places": [
+    "MN 95:9.18",
+    "MN 95:9.19",
+    "MN 95:9.21",
+    "MN 95:9.23",
+    "MN 95:9.24",
+    "MN 95:9.25"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 154,
+   "what": "gotamo → gotamaṁ",
+   "places": [
+    "MN 95:9.18",
+    "MN 95:9.19",
+    "MN 95:9.21",
+    "MN 95:9.23",
+    "MN 95:9.24",
+    "MN 95:9.25"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 155,
+   "what": "māsā → māso",
+   "places": [
+    "AN 10.46:10.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 156,
+   "what": "māsāni → māso",
+   "places": [
+    "MN 85:59.22"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 157,
+   "what": "bhikkhave → bhikkhu",
+   "places": [
+    "MN 134:8-13.9",
+    "MN 134:8-13.11"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 158,
+   "what": "bhummānaṁ → nimmānaratīnaṁ",
+   "places": [
+    "AN 7.69:16.6",
+    "MN 31:21.14"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 159,
+   "what": "bhummānaṁ → paranimmitavasavattīnaṁ",
+   "places": [
+    "AN 7.69:16.7",
+    "MN 31:21.15"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 160,
+   "what": "brahmakāyikānaṁ → nimmānaratīnaṁ",
+   "places": [
+    "MN 41:18-42.10"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 161,
+   "what": "brahmakāyikānaṁ → paranimmitavasavattīnaṁ",
+   "places": [
+    "MN 41:18-42.11"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 162,
+   "what": "brahmakāyikānaṁ → sudassīnaṁ",
+   "places": [
+    "MN 41:18-42.32"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 163,
+   "what": "cātumahārājikānaṁ → nimmānaratīnaṁ",
+   "places": [
+    "AN 7.52:9.3",
+    "MN 42:18-42.10"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 164,
+   "what": "cātumahārājikānaṁ → paranimmitavasavattīnaṁ",
+   "places": [
+    "AN 7.52:10.3",
+    "MN 42:18-42.11"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 165,
+   "what": "cātumahārājikānaṁ → sudassīnaṁ",
+   "places": [
+    "MN 42:18-42.32"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 166,
+   "what": "paranimmitavasavattīnaṁ → appamāṇasubhānaṁ",
+   "places": [
+    "MN 120:20.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 167,
+   "what": "paranimmitavasavattīnaṁ → appamāṇābhānaṁ",
+   "places": [
+    "MN 120:19.8"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 168,
+   "what": "paranimmitavasavattīnaṁ → atappānaṁ",
+   "places": [
+    "MN 120:21-30.8"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 169,
+   "what": "paranimmitavasavattīnaṁ → avihānaṁ",
+   "places": [
+    "MN 120:21-30.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 170,
+   "what": "paranimmitavasavattīnaṁ → parittasubhānaṁ",
+   "places": [
+    "MN 120:20.6"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 171,
+   "what": "paranimmitavasavattīnaṁ → parittābhānaṁ",
+   "places": [
+    "MN 120:19.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 172,
+   "what": "paranimmitavasavattīnaṁ → sudassānaṁ",
+   "places": [
+    "MN 120:21-30.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 173,
+   "what": "paranimmitavasavattīnaṁ → tusitānaṁ",
+   "places": [
+    "AN 8.35:3.6",
+    "MN 120:7-11.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 174,
+   "what": "paranimmitavasavattīnaṁ → tāvatiṁsānaṁ",
+   "places": [
+    "AN 8.35:3.4",
+    "MN 120:7-11.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 175,
+   "what": "paranimmitavasavattīnaṁ → vehapphalānaṁ",
+   "places": [
+    "MN 120:21-30.6"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 176,
+   "what": "paranimmitavasavattīnaṁ → yāmānaṁ",
+   "places": [
+    "AN 8.35:3.5",
+    "MN 120:7-11.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 177,
+   "what": "paranimmitavasavattīnaṁ → ābhānaṁ",
+   "places": [
+    "MN 120:19.6"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 178,
+   "what": "pūraṇo → makkhali",
+   "places": [
+    "MN 77:6.35"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 179,
+   "what": "pūraṇaṁ → makkhaliṁ",
+   "places": [
+    "MN 77:6.35"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 180,
+   "what": "pūraṇassa → makkhalissa",
+   "places": [
+    "MN 77:6.35"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 181,
+   "what": "sunetto → aranemi",
+   "places": [
+    "AN 6.54:15.1",
+    "AN 7.73:2.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 182,
+   "what": "sunettassa → aranemissa",
+   "places": [
+    "AN 6.54:15.1",
+    "AN 7.73:2.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 183,
+   "what": "bhikkhū → bhikkhuniyo",
+   "places": [
+    "MN 5:22-24.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 184,
+   "what": "bhikkhū → upāsakā",
+   "places": [
+    "AN 8.70:7.4",
+    "MN 5:22-24.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 185,
+   "what": "upāsikā → bhikkhuniyo",
+   "places": [
+    "AN 8.70:7.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 186,
+   "what": "brāhmaṇā → bhikkhū",
+   "places": [
+    "AN 9.33:1.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 187,
+   "what": "bhikkhūnaṁ → bhikkhunīnaṁ",
+   "places": [
+    "MN 5:18-20.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 188,
+   "what": "bhikkhūnaṁ → upāsakānaṁ",
+   "places": [
+    "MN 5:18-20.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 189,
+   "what": "bhikkhu → ariyasāvako",
+   "places": [
+    "MN 125:16.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 190,
+   "what": "mātaraṁ → bhaginiṁ",
+   "places": [
+    "MN 87:9-14.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 191,
+   "what": "pajāpatiṁ → pitaraṁ",
+   "places": [
+    "MN 87:15-21.6"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 192,
+   "what": "pajāpatiṁ → bhātaraṁ",
+   "places": [
+    "MN 87:15-21.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 193,
+   "what": "pajāpatiṁ → dhītaraṁ",
+   "places": [
+    "MN 87:15-21.10"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 194,
+   "what": "pajāpatiṁ → puttaṁ",
+   "places": [
+    "MN 87:15-21.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 195,
+   "what": "gāvo → urabbhe",
+   "places": [
+    "AN 6.18:4.3"
+   ],
+   "mark": "review",
+   "note": "Here is what PTS has: https://accesstoinsight.org/tipitaka/sltp/an_iii_utf8#pts.303",
+   "date": "2026-12-30T18:05:39.087Z"
+  },
+  {
+   "no": 196,
+   "what": "gāvo → sūkare",
+   "places": [
+    "AN 6.18:4.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 197,
+   "what": "gāvo → sakuṇe",
+   "places": [
+    "AN 6.18:4.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 198,
+   "what": "hatthīnaṁ → assānaṁ",
+   "places": [
+    "AN 10.177:12.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 199,
+   "what": "hatthīnaṁ → gunnaṁ",
+   "places": [
+    "AN 10.177:12.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 200,
+   "what": "pūgassa → senāya",
+   "places": [
+    "AN 6.17:3.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 201,
+   "what": "kāyasakkhī → diṭṭhippatto",
+   "places": [
+    "AN 7.56:10.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 202,
+   "what": "kāyasakkhī → saddhāvimutto",
+   "places": [
+    "AN 7.56:10.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 203,
+   "what": "kodhano → makkhī",
+   "places": [
+    "AN 6.36:2.1",
+    "MN 104:7-11.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 204,
+   "what": "kodhano → issukī",
+   "places": [
+    "AN 6.36:2.2",
+    "MN 104:7-11.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 205,
+   "what": "upanāhī → micchādiṭṭhi",
+   "places": [
+    "AN 6.36:2.4",
+    "MN 104:7-11.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 206,
+   "what": "dussīlo → sīlavā",
+   "places": [
+    "AN 10.75:15.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 207,
+   "what": "micchāsaṅkappā → micchāsatī",
+   "places": [
+    "MN 117:37.8"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 208,
+   "what": "micchāsaṅkappā → micchāsamādhī",
+   "places": [
+    "MN 117:37.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 209,
+   "what": "micchāsaṅkappā → micchāñāṇī",
+   "places": [
+    "MN 117:37.10"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 210,
+   "what": "mātaraṁ → arahantaṁ",
+   "places": [
+    "MN 115:13.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 211,
+   "what": "sāmikaṁ → pitaraṁ",
+   "places": [
+    "MN 87:9-14.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 212,
+   "what": "sāmikaṁ → bhātaraṁ",
+   "places": [
+    "MN 87:9-14.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 306,
+   "what": "samaṇo → samaṇe",
+   "places": [
+    "DN 4:6.26",
+    "DN 5:7.26"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 307,
+   "what": "gotamo → gotame",
+   "places": [
+    "DN 4:6.26",
+    "DN 5:7.26"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 308,
+   "what": "vassaṁ → vassāni",
+   "places": [
+    "DN 14:3.27.6",
+    "DN 14:3.27.7",
+    "DN 14:3.27.8"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 309,
+   "what": "nikkhantaṁ → nikkhantāni",
+   "places": [
+    "DN 14:3.27.6",
+    "DN 14:3.27.7",
+    "DN 14:3.27.8"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 310,
+   "what": "nijjiṇṇā → nijjiṇṇo",
+   "places": [
+    "DN 34:2.3.115",
+    "DN 34:2.3.117",
+    "DN 34:2.3.118",
+    "DN 34:2.3.119",
+    "DN 34:2.3.121"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 311,
+   "what": "vasavattī → suyāmo",
+   "places": [
+    "DN 11:73.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 312,
+   "what": "vasavattiṁ → suyāmaṁ",
+   "places": [
+    "DN 11:73.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 313,
+   "what": "vasavattī → santussito",
+   "places": [
+    "DN 11:75.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 314,
+   "what": "vasavattiṁ → santussitaṁ",
+   "places": [
+    "DN 11:75.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 315,
+   "what": "vasavattī → sunimmito",
+   "places": [
+    "DN 11:77.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 316,
+   "what": "vasavattiṁ → sunimmitaṁ",
+   "places": [
+    "DN 11:77.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 317,
+   "what": "tāvatiṁsā, tāvatiṁse → nimmānaratī",
+   "places": [
+    "DN 11:76.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 318,
+   "what": "tāvatiṁsā, tāvatiṁse → paranimmitavasavattī",
+   "places": [
+    "DN 11:77.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 319,
+   "what": "caṅkī → soṇadaṇḍo",
+   "places": [
+    "DN 4:5.9",
+    "DN 4:5.10",
+    "DN 4:5.11",
+    "DN 4:5.12",
+    "DN 4:5.13",
+    "DN 4:5.14",
+    "DN 4:5.16",
+    "DN 4:5.17",
+    "DN 4:5.18"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 320,
+   "what": "caṅkiṁ → soṇadaṇḍaṁ",
+   "places": [
+    "DN 4:5.9",
+    "DN 4:5.10",
+    "DN 4:5.11",
+    "DN 4:5.12",
+    "DN 4:5.13",
+    "DN 4:5.14",
+    "DN 4:5.16",
+    "DN 4:5.17",
+    "DN 4:5.18"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 321,
+   "what": "vipassī → vessabhū",
+   "places": [
+    "DN 14:3.29.19",
+    "DN 14:3.31.1",
+    "DN 14:3.31.23"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 322,
+   "what": "vipassissa → vessabhussa",
+   "places": [
+    "DN 14:3.29.19",
+    "DN 14:3.31.1",
+    "DN 14:3.31.23"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 323,
+   "what": "vipassissa → kakusandhassa",
+   "places": [
+    "DN 14:3.29.19",
+    "DN 14:3.31.1",
+    "DN 14:3.31.25"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 324,
+   "what": "vipassissa → koṇāgamanassa",
+   "places": [
+    "DN 14:3.29.19",
+    "DN 14:3.31.1",
+    "DN 14:3.31.25"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 325,
+   "what": "vipassissa → kassapassa",
+   "places": [
+    "DN 14:3.29.19",
+    "DN 14:3.31.1",
+    "DN 14:3.31.25"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 326,
+   "what": "bandhumā → aruṇo",
+   "places": [
+    "DN 14:3.29.19",
+    "DN 14:3.31.1",
+    "DN 14:3.31.22"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 327,
+   "what": "bandhumassa → aruṇassa",
+   "places": [
+    "DN 14:3.29.19",
+    "DN 14:3.31.1",
+    "DN 14:3.31.22"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 328,
+   "what": "bandhumā → suppatito",
+   "places": [
+    "DN 14:3.29.19",
+    "DN 14:3.31.1",
+    "DN 14:3.31.23"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 329,
+   "what": "bandhumassa → suppatitassa",
+   "places": [
+    "DN 14:3.29.19",
+    "DN 14:3.31.1",
+    "DN 14:3.31.23"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 330,
+   "what": "daḷhanemi → cakkavattī",
+   "places": [
+    "DN 26:7.1",
+    "DN 26:8.1",
+    "DN 26:8.2",
+    "DN 26:8.3",
+    "DN 26:8.4",
+    "DN 26:8.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 331,
+   "what": "micchādiṭṭhikā → abhijjhāluno",
+   "places": [
+    "DN 5:16.11"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 332,
+   "what": "sammādiṭṭhikā → anabhijjhāluno",
+   "places": [
+    "DN 5:16.11"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 333,
+   "what": "akkodhano → amakkhī",
+   "places": [
+    "DN 25:15.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 334,
+   "what": "akkodhano → anissukī",
+   "places": [
+    "DN 25:15.6"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 335,
+   "what": "uṇhīsasīso → dīghaṅgulī",
+   "places": [
+    "DN 14:1.32.10"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 336,
+   "what": "suppatiṭṭhitapādo → dīghaṅguli",
+   "places": [
+    "DN 30:1.2.7"
+   ],
+   "mark": "review",
+   "note": "This should be the same as 335 - dīghaṅgulī",
+   "date": "2026-12-30T18:17:01.742Z"
+  },
+  {
+   "no": 337,
+   "what": "uṇhīsasīso → āyatapaṇhī",
+   "places": [
+    "DN 14:1.32.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 338,
+   "what": "suppatiṭṭhitapādo → āyatapaṇhi",
+   "places": [
+    "DN 30:1.2.6"
+   ],
+   "mark": "review",
+   "note": "I would suggest āyatapaṇhī here, too.",
+   "date": "2026-12-30T18:28:45.568Z"
+  },
+  {
+   "no": 339,
+   "what": "uṇhīsasīso, suppatiṭṭhitapādo → rasaggasaggī",
+   "places": [
+    "DN 14:1.32.27",
+    "DN 30:1.2.24"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 340,
+   "what": "uṇhīsasīso, suppatiṭṭhitapādo → sīhahanu",
+   "places": [
+    "DN 14:1.32.28",
+    "DN 30:1.2.25"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.898Z",
+   "together": true
+  },
+  {
+   "no": 341,
+   "what": "suppatiṭṭhitapādo → sukhumacchavi",
+   "places": [
+    "DN 30:1.2.15"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.899Z",
+   "together": true
+  },
+  {
+   "no": 371,
+   "what": "cakkhusmā → sotasmā",
+   "places": [
+    "SN 35.17:1.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:37:47.117Z",
+   "together": true
+  },
+  {
+   "no": 372,
+   "what": "cakkhusmā → ghānasmā",
+   "places": [
+    "SN 35.17:1.8"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:37:47.117Z",
+   "together": true
+  },
+  {
+   "no": 373,
+   "what": "cakkhuto → sotato",
+   "places": [
+    "SN 35.30:1.8",
+    "SN 35.31:1.8",
+    "SN 35.90:2.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:37:47.117Z",
+   "together": true
+  },
+  {
+   "no": 374,
+   "what": "cakkhuto → ghānato",
+   "places": [
+    "SN 35.30:1.8",
+    "SN 35.31:1.8",
+    "SN 35.90:2.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:37:47.117Z",
+   "together": true
+  },
+  {
+   "no": 375,
+   "what": "jivhāti → sotanti",
+   "places": [
+    "SN 35.69:2.8"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:37:47.117Z",
+   "together": true
+  },
+  {
+   "no": 376,
+   "what": "jivhāti → ghānanti",
+   "places": [
+    "SN 35.69:2.8"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:37:47.117Z",
+   "together": true
+  },
+  {
+   "no": 377,
+   "what": "jivhāti → kāyoti",
+   "places": [
+    "SN 35.69:2.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:37:47.117Z",
+   "together": true
+  },
+  {
+   "no": 378,
+   "what": "rūpā → saṅkhārehi",
+   "places": [
+    "SN 22.39:1.5",
+    "SN 22.89:7.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:38:09.049Z",
+   "together": true
+  },
+  {
+   "no": 379,
+   "what": "acchiddehi → acchiddesu",
+   "places": [
+    "SN 55.16:1.7",
+    "SN 55.17:2.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 380,
+   "what": "asabalehi → asabalesu",
+   "places": [
+    "SN 55.16:1.7",
+    "SN 55.17:2.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 381,
+   "what": "akammāsehi → akammāsesu",
+   "places": [
+    "SN 55.16:1.7",
+    "SN 55.17:2.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 382,
+   "what": "bhujissehi → bhujissesu",
+   "places": [
+    "SN 55.16:1.7",
+    "SN 55.17:2.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 383,
+   "what": "viññuppasatthehi → viññuppasatthesu",
+   "places": [
+    "SN 55.16:1.7",
+    "SN 55.17:2.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 384,
+   "what": "aparāmaṭṭhehi → aparāmaṭṭhesu",
+   "places": [
+    "SN 55.16:1.7",
+    "SN 55.17:2.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 385,
+   "what": "acchiddehi → acchiddāni",
+   "places": [
+    "SN 55.13:5.2",
+    "SN 55.26:8.2",
+    "SN 55.54:2.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 386,
+   "what": "bhujissehi → bhujissāni",
+   "places": [
+    "SN 55.13:5.2",
+    "SN 55.26:8.2",
+    "SN 55.54:2.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 387,
+   "what": "atītasmiṁ → atītāya",
+   "places": [
+    "SN 22.9:1.7",
+    "SN 22.79:9.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 388,
+   "what": "paccuppannassa → paccuppannāya",
+   "places": [
+    "SN 22.9:1.7",
+    "SN 22.79:9.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 389,
+   "what": "atthisammataṁ → atthisammatā",
+   "places": [
+    "SN 22.94:3.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 390,
+   "what": "natthisammataṁ → natthisammatā",
+   "places": [
+    "SN 22.94:2.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 391,
+   "what": "avipariṇāmadhammaṁ → avipariṇāmadhammā",
+   "places": [
+    "SN 22.94:2.3",
+    "SN 22.96:1.5",
+    "SN 22.97:1.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 392,
+   "what": "dhuvaṁ → dhuvā",
+   "places": [
+    "SN 22.94:2.3",
+    "SN 22.96:1.5",
+    "SN 22.97:1.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 393,
+   "what": "sassataṁ → sassatā",
+   "places": [
+    "SN 22.94:2.3",
+    "SN 22.96:1.5",
+    "SN 22.97:1.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 394,
+   "what": "ekantasukhaṁ → ekantasukhā",
+   "places": [
+    "SN 14.34:4.1",
+    "SN 22.60:10.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 395,
+   "what": "dukkhānupatitaṁ → dukkhānupatitā",
+   "places": [
+    "SN 14.34:2.1",
+    "SN 22.60:7.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 396,
+   "what": "dukkhāvakkantaṁ → dukkhāvakkantā",
+   "places": [
+    "SN 14.34:2.1",
+    "SN 22.60:7.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 397,
+   "what": "sukhānupatitaṁ → sukhānupatitā",
+   "places": [
+    "SN 14.34:2.1",
+    "SN 22.60:7.1"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 398,
+   "what": "vipariṇāmadhammena → vipariṇāmadhammāya",
+   "places": [
+    "SN 22.49:2.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 399,
+   "what": "vipariṇāmadhammena → vipariṇāmadhammehi",
+   "places": [
+    "SN 22.49:3.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 400,
+   "what": "saṁkhitto → saṁkhittaṁ",
+   "places": [
+    "SN 12.70:22.2",
+    "SN 16.9:12.8",
+    "SN 16.11:16.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 401,
+   "what": "vikkhitto → vikkhittaṁ",
+   "places": [
+    "SN 12.70:22.2",
+    "SN 16.9:12.9",
+    "SN 16.11:16.2"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 402,
+   "what": "atilīno → atilīnaṁ",
+   "places": [
+    "SN 51.20:2.9",
+    "SN 51.32:3.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 403,
+   "what": "atippaggahito → atippaggahitaṁ",
+   "places": [
+    "SN 51.20:2.9",
+    "SN 51.32:3.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 404,
+   "what": "purāṇakammā → purāṇakammaṁ",
+   "places": [
+    "SN 35.146:1.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 405,
+   "what": "abhisaṅkhatā → abhisaṅkhataṁ",
+   "places": [
+    "SN 35.146:1.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 406,
+   "what": "vedaniyā → vedaniyaṁ",
+   "places": [
+    "SN 35.146:1.4"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 407,
+   "what": "kiṁnidānā → kiṁnidāno",
+   "places": [
+    "SN 12.51:7.6"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 408,
+   "what": "kiṁjātikā → kiṁjātikaṁ",
+   "places": [
+    "SN 12.24:21.2",
+    "SN 12.32:11.2",
+    "SN 12.51:7.3"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:52:51.501Z",
+   "together": true
+  },
+  {
+   "no": 409,
+   "what": "bhavanidānā → taṇhānidānaṁ",
+   "places": [
+    "SN 12.24:21.2",
+    "SN 12.32:11.2",
+    "SN 12.51:7.3"
+   ],
+   "mark": "review",
+   "note": "There seems to be a mistake in that bhava becomes taṇhā here.",
+   "date": "2026-12-30T17:52:45.189Z"
+  },
+  {
+   "no": 410,
+   "what": "tāvatiṁsesu → nimmānaratīsu",
+   "places": [
+    "SN 55.54:7.5"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 411,
+   "what": "tāvatiṁsesu → paranimmitavasavattīsu",
+   "places": [
+    "SN 55.54:7.6"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T17:55:26.098Z",
+   "together": true
+  },
+  {
+   "no": 412,
+   "what": "ahirikā → anottappino",
+   "places": [
+    "SN 14.18:3.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.899Z",
+   "together": true
+  },
+  {
+   "no": 413,
+   "what": "hirimanā → ottappino",
+   "places": [
+    "SN 14.17:5.9",
+    "SN 14.18:3.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.899Z",
+   "together": true
+  },
+  {
+   "no": 414,
+   "what": "ahirikā → muṭṭhassatino",
+   "places": [
+    "SN 14.18:6.6",
+    "SN 14.22:1.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.899Z",
+   "together": true
+  },
+  {
+   "no": 415,
+   "what": "hirimanā → upaṭṭhitassatino",
+   "places": [
+    "SN 14.17:5.9",
+    "SN 14.18:6.6",
+    "SN 14.22:1.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.899Z",
+   "together": true
+  },
+  {
+   "no": 416,
+   "what": "duppaññā → paññavanto",
+   "places": [
+    "SN 14.17:5.9",
+    "SN 14.18:1.9",
+    "SN 14.22:1.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.899Z",
+   "together": true
+  },
+  {
+   "no": 417,
+   "what": "micchādiṭṭhikehi → micchāsatīhi",
+   "places": [
+    "SN 14.28:1.9",
+    "SN 14.29:1.9"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.899Z",
+   "together": true
+  },
+  {
+   "no": 418,
+   "what": "sammādiṭṭhikehi → sammāsatīhi",
+   "places": [
+    "SN 14.28:2.7",
+    "SN 14.29:2.7"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-30T18:29:28.899Z",
+   "together": true
+  },
+  {
+   "no": "C",
+   "what": "AN 5.68: the powers in the first person",
+   "places": [
+    "AN 5.68:2.1",
+    "AN 5.68:3.1"
+   ],
+   "mark": "approved",
+   "note": "The english translation for \"ākaṅkhiṃ\" should be in the past rather than the optative."
+  },
+  {
+   "no": "I",
+   "what": "MN 12: mung beans and sesame in full",
+   "places": [
+    "MN 12:53-55.4",
+    "MN 12:53-55.5"
+   ],
+   "mark": "review",
+   "note": "Quotations and \"ti\" should be added in the same style as the section on \"tandula\"."
+  },
+  {
+   "no": "J",
+   "what": "AN 10.46: five years without an abbreviation mark",
+   "places": [
+    "AN 10.46:8.5",
+    "AN 10.46:8.4",
+    "AN 10.46:8.6"
+   ],
+   "mark": "review",
+   "note": "Yes, complete it like the others."
+  },
+  {
+   "no": "K",
+   "what": "AN 1.627: a mark after the last sutta",
+   "places": [
+    "AN 1.616-627:1.2"
+   ],
+   "mark": "review",
+   "note": "I would take out the \"pe\"."
+  },
+  {
+   "no": "L",
+   "what": "Two possible misprints in VRI",
+   "places": [
+    "MN 85:59.31",
+    "MN 137:11.8"
+   ],
+   "mark": "review",
+   "note": "Should be \"vihareyya\" and \"dhammānaṁtveva\"."
+  },
+  {
+   "no": "M",
+   "what": "DN 11: nimmānaratī and paranimmitavasavattī as accusative plurals",
+   "places": [
+    "DN 11:76.1",
+    "DN 11:77.2"
+   ],
+   "mark": "review",
+   "note": "I would write \"nimmānaratino\" and \"Paranimmitavasavattino\"."
+  },
+  {
+   "no": "Q",
+   "what": "SN 16.5: the opening",
+   "places": [
+    "SN 16.5:1.1"
+   ],
+   "mark": "review",
+   "note": "It should read: \"Ekaṁ samayaṁ bhagavā rājagahe viharati veḷuvane kalandakanivāpe.\""
+  },
+  {
+   "no": "R",
+   "what": "SN 22.73: vedanā where vedanāya is expected",
+   "places": [
+    "SN 22.73:1.8",
+    "SN 22.73:1.3"
+   ],
+   "mark": "review",
+   "note": "should be \"vedanāya\""
+  },
+  {
+   "no": "S",
+   "what": "SN 35.93: sotaṁ and kāyaṁ before the mark",
+   "places": [
+    "SN 35.93:1.15",
+    "SN 35.93:2.13"
+   ],
+   "mark": "review",
+   "note": ""
+  },
+  {
+   "no": "T",
+   "what": "SN 42.13: -sahagate cetasā",
+   "places": [
+    "SN 42.13:27.2",
+    "SN 42.13:27.1",
+    "SN 42.13:28.1"
+   ],
+   "mark": "review",
+   "note": "Yes.\nThe following question, \"U\", doesn't work."
+  },
+  {
+   "no": "V",
+   "what": "Pāli in Thai letters: where เ and โ stand",
+   "places": [],
+   "mark": "review",
+   "note": "\"dve เทฺว, tveva เตฺวว, sneha เสฺนห\" These are correct.\n\"สมฺมูฬฺโห, ทฬฺเหน\" and these are correct."
+  },
+  {
+   "no": "P2",
+   "what": "MN 132: all five aggregates",
+   "places": [
+    "MN 132:13-19.1",
+    "MN 132:13-19.3"
+   ],
+   "mark": "review",
+   "note": "This should just follow MN 131, replacing Ānanda for bhikkhave."
+  }
+ ]
+}
