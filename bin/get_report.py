@@ -80,7 +80,19 @@ def main():
     out['progress.html'] = site('progress', 'progress', 'Progress').replace(' data-english>', '>', 1)      # short, so its Thai is in lang.js
     out['progress.js'] = (SRC / 'progress.js').read_text()
     out['repetitions.html'] = site('repetitions', 'repetitions', 'Repetitions')
-    out['repetitions.js'] = (SRC / 'repetitions.js').read_text()
+    # the later answer counts, this browser's or the published one; what is typed but not submitted is never lost
+    both = '{ ...D.review, ...read() }'
+    js = (SRC / 'repetitions.js').read_text()
+    if js.count(both) == 2:
+        js = change('repetitions.js', js.replace(both, 'latest()'), [("const D = window.REPETITIONS;", '''const D = window.REPETITIONS;
+function latest() {
+  const mine = read(), out = { ...D.review }, when = m => Date.parse(m?.date) || 0;
+  for (const k in mine) out[k] = !out[k] || when(mine[k]) >= when(out[k]) ? mine[k] : { ...out[k], ...(mine[k].draft ? { draft: mine[k].draft } : {}) };
+  return out;
+}''')])
+    elif 'function latest()' not in js:
+        sys.exit('repetitions.js: how the answers are read has changed')
+    out['repetitions.js'] = js
     js = change('technical_details.js', (SRC / 'technical_details.js').read_text(), [
         ('pvim, the Reader and the books all put', 'The Reader and the books put'),
         (" pvim: [900, 10, 'pvim', 'read, correct, approve'], print: [900, 105, 'PaliPrint', 'previews and booklets'],", ''),

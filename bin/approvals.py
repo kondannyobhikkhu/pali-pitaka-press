@@ -31,6 +31,7 @@ YES, NO = ('right', 'leave', 'approved'), ('wrong', 'change', 'review')      # t
 def main():
     text = LIST.read_text().split(MARK)[0].rstrip('\n')
     data = json.loads(text[text.index('{'):].rstrip(';'))
+    closed = {str(n) for n in data['review'].get('closed', [])}      # written exactly as a review asked: done, whatever the mark says (user, 2026-12-30)
     all_, marks, gone = entries(data), {}, {str(n) for n in data['review'].get('retired', [])}      # retired: decided and taken off the list; numbers are never used again
     for f in sorted((ROOT / 'reviews').glob('*.json'), key=lambda f: (json.loads(f.read_text())['date'], f.name)):
         for a in json.loads(f.read_text())['answers']:
@@ -42,7 +43,7 @@ def main():
             if a['mark'] in YES + NO:
                 marks[no] = a['mark'], a.get('date') or json.loads(f.read_text())['date']
     # changed for a review (`asked`): open until a person has seen it and approved it after that (user, 2026-12-30)
-    yes = [no for no, (_, _, done, asked) in all_.items() if (m := marks.get(no, ('', '')))[0] in YES and m[1] >= asked or done and not asked and m[1] <= '2026-12-29']
+    yes = [no for no, (_, _, done, asked) in all_.items() if no in closed or (m := marks.get(no, ('', '')))[0] in YES and m[1] >= asked or done and not asked and m[1] <= '2026-12-29']
     waiting = {u for no, (_, suttas, _, _) in all_.items() if no not in yes for u in suttas}
     LIST.write_text(f'{text}{MARK}{json.dumps(yes, ensure_ascii=False)};\n')
 

@@ -65,8 +65,13 @@ for (const b of document.querySelectorAll('[data-f]')) b.onclick = () => { filte
 const many = (xs, ok) => { const c = {}; for (const x of xs) c[x.id] = R[x.id] = { en: '', note: '', ...R[x.id], ok }; save(c); xs.forEach(paint); show(); };
 $('all').onclick = () => { const xs = left(); many(xs, true); say(`${xs.length} approved.`, () => many(xs, false)); };
 addEventListener('resize', () => rows.forEach(r => { if (!r.box.hidden) grow(r.text); }));
-addEventListener('storage', e => { if (e.key === KEY) { R = { ...D.review, ...read() }; L.forEach(paint); show(); } });
+addEventListener('storage', e => { if (e.key === KEY) { R = latest(); L.forEach(paint); show(); } });
 const D = window.REPETITIONS;
+function latest() {
+  const mine = read(), out = { ...D.review }, when = m => Date.parse(m?.date) || 0;
+  for (const k in mine) out[k] = !out[k] || when(mine[k]) >= when(out[k]) ? mine[k] : { ...out[k], ...(mine[k].draft ? { draft: mine[k].draft } : {}) };
+  return out;
+}
 $('save').onclick = async () => {
   const day = new Date().toLocaleDateString('sv'), answers = {};
   for (const x of L) { const m = R[x.id]; if (m && !(stale(x) && !m.draft) && (m.ok || m.en || m.note || m.draft)) answers[x.id] = { state: m.draft ? 'review' : { ok: 'approved', rev: 'review' }[state(x)] ?? 'open', ok: state(x) === 'ok' && !m.draft, en: m.en, note: m.draft || m.note, date: m.date, was: x.e }; }
@@ -87,6 +92,6 @@ $('save').onclick = async () => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   say(`${n} phrases saved to the file.`);
 };
-L = D.list; R = { ...D.review, ...read() };
+L = D.list; R = latest();
 $('list').append(...L.map(row)); L.forEach(paint); show();
 }
