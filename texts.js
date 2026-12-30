@@ -9,10 +9,11 @@ export const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 // index: the tree; all: every sutta in canon order; ids: ids.json; chosen: the list for the book; ai: the list for the AI;
 // The English: site = this site's own, {source, suttas: {uid: {title, key, rkey?, lines: once its part is loaded}}}; full = a full version loaded in the Reader,
 // {name, source?, suttas: {uid: {key, rkey?, lines}}}; own = translations loaded in Books, {uid: {name, source?, key, rkey?, lines}}. lines: by number, {"mn1:1.1": text};
-// in the file of PaliTexts (english.json) a list facing the Pāli, with put, blocks, face, title, source. Which one a sutta has now: S.of(s) = site | full | own | no;
+// in the file of PaliTexts (english.json) a list facing the Pāli, with put, blocks, face, title, source. S.want(s): the one chosen, site | full | own | no; S.of(s): the one it has.
+// The site's own, as last published, is what everybody gets; a person's own goes before it only where they chose that, and only where it fits the Pāli (user, 2026-12-29).
 // source: the Reader's choice, site | full; pe: is the peyyāla written out, in the Pāli (p) and in the English (e);
 // at: the places set one by one in the Reader, {uid: {key, p: {line: true | false}, e: {...}}}
-export const S = { index: [], all: [], site: { suttas: {} }, full: null, own: {}, ids: {}, chosen: [], ai: [], source: 'site', of: () => S.source, pe: { p: true, e: true }, at: {} };
+export const S = { index: [], all: [], site: { suttas: {} }, full: null, own: {}, ids: {}, chosen: [], ai: [], source: 'site', want: () => S.source, of: s => best(s, S.want(s)), pe: { p: true, e: true }, at: {} };
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 export const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } };
 export const recall = get;
@@ -41,8 +42,7 @@ function plant(b, up) {
 export async function load() {
   const json = f => fetch(f, { cache: 'no-cache' }).then(r => r.json());
   const [index, ids] = await Promise.all([json('suttas/index.json'), json('ids.json'), loadEnglish()]);
-  const was = get('source', '');
-  Object.assign(S, { index, ids, source: S.full && (was === 'full' || was !== 'site') ? 'full' : 'site', pe: { ...S.pe, ...get('peyyala', {}) } });
+  Object.assign(S, { index, ids, pe: { ...S.pe, ...get('peyyala', {}) } });
   index.forEach(b => plant(b, null));
   loadChosen();
 }
@@ -50,7 +50,8 @@ export async function loadEnglish() {
   let site, some, names_;
   [S.full, S.own, site, some, names_] = await Promise.all([db(s => s.get('english')).catch(() => null), db(s => s.get('own')).catch(() => null),
     ...['english/index', 'english-part/index', 'english-part/names'].map(f => fetch(`${f}.json`, { cache: 'no-cache' }).then(r => r.json()).catch(() => null))]);
-  S.full ??= null; S.own ??= {}; S.names = names_ ?? {};
+  S.full ??= null; S.own ??= {}; S.source = S.full && get('english-choice', 'site') === 'full' ? 'full' : 'site';      // (`source`, the key before 2026-12-29, was set by loading a file and never looked at again: not read any more)
+  S.names = names_ ?? {};
   if (site) S.site = { ...site, suttas: { ...Object.fromEntries(Object.entries(some?.suttas ?? {}).map(([u, x]) => [u, { ...x, some: true }])), ...site.suttas } };      // `some`: English of single passages only
 }
 const loaded = new Map();                         // the Pāli and the site's English, by part of the canon, fetched once
@@ -176,11 +177,21 @@ export function units(c = S.chosen) {
 // ---- the English
 const fits = (e, s) => !!e && e.key === s.key && (e.rkey ?? null) === (S.ids[s.id]?.[2] ?? null);
 export const FROM = { site: s => S.site.suttas[s.id], full: s => S.full?.suttas[s.id], own: s => S.own[s.id] };
+// a file that faces the Pāli line by line fits only the Pāli it was made for; one that goes by numbers also a changed one, as long as no number is wanting
+const whole = new WeakMap();
+function complete(s, e) {
+  const k = `${s.a}-${s.b}`, got = whole.get(e) ?? new Map();
+  if (!got.has(k)) got.set(k, lines(s).every(i => (shape(s)?.[i] ? [false, true] : [false]).every(on => names(s, i, on).every(x => !x || e.lines[x]))));
+  whole.set(e, got);
+  return got.get(k);
+}
+export const usable = (s, k) => { const e = FROM[k]?.(s); return !!e && (k === 'site' || fits(e, s) || (!Array.isArray(e.lines) && complete(s, e))); };
+const best = (s, k) => k === 'no' ? 'no' : k !== 'site' && usable(s, k) ? k : FROM.site(s) ? 'site' : 'no';
 const entry = s => FROM[S.of(s)]?.(s);
 const facing = s => Array.isArray(entry(s)?.lines);      // PaliTexts' own file: line for line, not by number
 export const hasEnglish = s => !!entry(s);
 export const inPart = s => !!entry(s)?.some;      // the site has English only of the passages written out, and of their originals
-export const outdated = s => facing(s) && !fits(entry(s), s);
+export const outdated = s => { const k = S.want(s); return k !== 'site' && k !== 'no' && !!FROM[k](s) && !usable(s, k); };      // the person's own was chosen, but no longer fits: the site's is used
 export const changed = s => hasEnglish(s) && !facing(s) && !fits(entry(s), s);
 export const englishName = s => titleOf(s) ?? S.names?.[s.id];      // for finding one's way: also of suttas not yet in English
 export const titleOf = s => entry(s)?.title ?? entry(s)?.lines?.[`${s.id}:0.1`];

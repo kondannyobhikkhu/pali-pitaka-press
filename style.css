@@ -54,6 +54,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 #order a:hover { text-decoration: underline; }
 #empty { margin: 0; color: var(--soft); }
 #empty a { color: var(--accent); }
+#mine { margin: .4rem 0 0; line-height: 1.6; }
 #notes { margin: .4rem 0 0; color: var(--soft); font-size: var(--small); line-height: 1.25; }
 .buttons { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
 #own-state { margin: 0 0 .4rem; color: var(--soft); line-height: 1.25; white-space: pre-wrap; }

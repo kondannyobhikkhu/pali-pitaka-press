@@ -169,9 +169,10 @@ async function show(fresh) {
   for (const [k, can, x] of [['pe-p', inPali, S.pe.p], ['pe-e', inEnglish, S.pe.e]]) { $(k).disabled = !can; $(k).checked = can && x; $(k).indeterminate = can && Object.keys(setHere(s, k.at(-1))).length > 0; }
   $('view').disabled = !b.eng; $('view').value = view;
   const gone = missing(s)?.length ?? 0, some = Object.keys(S.site.suttas).length || S.full;
-  say(outdated(s) ? `“${nameOf.full()}” is out of date for this sutta. Load the new file.` : changed(s) ? 'The Pāli has changed since this English was made. Look it over.'
+  const instead = S.source === 'full' && S.of(s) !== 'full' ? `“${nameOf.full()}” ${outdated(s) ? 'no longer fits the Pāli of this sutta' : 'has no English of this sutta'}. ${hasEnglish(s) ? 'The site’s own English is shown. ' : ''}` : '';
+  say(instead + (changed(s) ? 'The Pāli has changed since this English was made. Look it over.'
     : gone && inPart(s) ? 'In English so far: only the passages written out for …pe…, and their originals.'
-    : gone ? `${gone} ${gone === 1 ? 'line has' : 'lines have'} no English yet.` : some && !hasEnglish(s) ? `${nameOf[S.source]()} has no English of this sutta yet.` : '');
+    : gone ? `${gone} ${gone === 1 ? 'line has' : 'lines have'} no English yet.` : some && !hasEnglish(s) ? `${nameOf.site()} has no English of this sutta yet.` : ''));
   document.title = `${s.ref} · Pali Piṭaka Press`;
 }
 function route() {
@@ -230,7 +231,8 @@ $('side-on').onclick = () => document.querySelector('main').classList.toggle('wi
 $('view').onchange = () => { spot = null; look = $('view').value; put('view', look); show(); };
 $('letters').value = letters();
 $('letters').onchange = () => { put('letters', $('letters').value); drawList(); show(); };
-$('source').onchange = () => { S.source = $('source').value; put('source', S.source); drawList(); show(); };
+$('source').onchange = () => { S.source = $('source').value; put('english-choice', S.source); english(); };
+$('eng-off').onclick = () => { S.source = 'site'; put('english-choice', 'site'); english(); };
 for (const [id, k] of [['pe-p', 'p'], ['pe-e', 'e']]) $(id).onchange = () => { S.pe[k] = $(id).checked; put('peyyala', S.pe); S.spot = null; setAll(now, k); show(); };      // for all places, also those set one by one in this sutta
 $('tools').addEventListener('click', e => { if (e.detail && e.target.closest('button')) T.focus({ preventScroll: true }); });      // so that the keys go on working
 
@@ -258,7 +260,8 @@ addEventListener('keydown', e => {
 
 // ---- the English: the site's own, or a full version that the reader loads here; it stays in this browser
 function english() {
-  $('eng-state').textContent = S.full ? `${nameOf.full()}${S.full.date ? ` (${S.full.date})` : ''}` : '';
+  $('eng-state').textContent = S.full ? `${S.source === 'full' ? 'Your own English is in use' : 'Your own English, not in use'}: ${nameOf.full()}${S.full.date ? ` (${S.full.date})` : ''}` : '';
+  $('eng-off').hidden = S.source !== 'full';
   $('eng-add').textContent = S.full ? 'Load another' : 'Load a full version';
   $('eng-remove').hidden = !S.full;
   if (!S.full) S.source = 'site';
@@ -281,12 +284,12 @@ $('eng-file').onchange = async () => {
     S.full = { name, source, date: new Date().toLocaleDateString('sv'), suttas: Object.fromEntries([...got].map(([s, lines]) => [s.id, { ...FIELDS(s), lines }])) };
     told = `Loaded: English of ${got.size} ${got.size === 1 ? 'sutta' : 'suttas'}.` + (strange ? ` ${strange} lines have numbers that no sutta here has: left out.` : '');
   }
-  S.source = 'full'; put('source', 'full');
+  S.source = 'full'; put('english-choice', 'full');
   english();
   try { await db(s => s.put(S.full, 'english')); } catch { told = 'Loaded, but this browser cannot remember it for next time.'; }
   if (told) say(told);
 };
-$('eng-remove').onclick = async () => { S.full = null; put('source', 'site'); english(); try { await db(s => s.delete('english')); } catch { /* private window: nothing was kept */ } };
+$('eng-remove').onclick = async () => { S.full = null; put('english-choice', 'site'); english(); try { await db(s => s.delete('english')); } catch { /* private window: nothing was kept */ } };
 
 // ---- start
 try {

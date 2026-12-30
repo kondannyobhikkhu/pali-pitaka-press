@@ -1,7 +1,7 @@
 import { impose } from './impose.js';
 import { open, pageNow } from './viewer.js';
 import { $, FIELDS, FROM, NOTHING, S, add, build, changed, db, el, fold, hasEnglish, inPart, isOn, isSet, keep, load, loadChosen, loadEnglish, missing, nameOf, outdated, pali, put, recall, save,
-  shape, shortId, span, takeIn, tally, units } from './texts.js';
+  shape, shortId, span, takeIn, tally, units, usable } from './texts.js';
 import { pairs, tex } from './tex.js';
 import { cover, coverName, drawCover } from './cover.js';
 
@@ -9,10 +9,10 @@ const form = $('form'), F = form.elements;
 let engine, waiting, urls = [];
 const from = (s, i) => i.includes(':R') ? '' : `, from ${shortId(s, i).replace(/F\d+$/, '')} on`;      // the names of restored passages mean nothing to a reader
 
-// ---- which English each sutta is printed with: as chosen in the list; else a translation loaded here, then what the Reader shows, then any other
+// ---- which English each sutta is printed with: as chosen in the list (loading a translation here chooses it), else as in the Reader; one that no longer fits the Pāli gives way to the site's (texts.js)
 let picked = recall('english-of', {});            // {uid: own | site | full | no}
-const has = (s, k) => k === 'no' || !!FROM[k](s);
-S.of = s => F.eng.value === 'no' ? 'no' : picked[s.id] && has(s, picked[s.id]) ? picked[s.id] : ['own', S.source, 'site', 'full'].find(k => has(s, k)) ?? 'no';
+const has = (s, k) => k === 'no' || usable(s, k);
+S.want = s => F.eng.value === 'no' ? 'no' : picked[s.id] && (picked[s.id] === 'no' || FROM[picked[s.id]]?.(s)) ? picked[s.id] : S.source === 'full' && S.full?.suttas[s.id] ? 'full' : 'site';
 function chooser(u) {                             // for a sutta, or a whole group in one
   const kinds = ['site', 'full', 'own'].filter(k => u.all.some(s => has(s, k))), now = new Set(u.all.map(S.of));
   if (!kinds.length || F.eng.value === 'no') return [];
@@ -21,6 +21,11 @@ function chooser(u) {                             // for a sutta, or a whole gro
   c.onchange = () => { for (const s of u.all) if (c.value && has(s, c.value)) picked[s.id] = c.value; put('english-of', picked); drawOrder(); };
   return [c];
 }
+
+$('mine-off').onclick = () => {                   // the site's English again, for the whole book; the person's files stay
+  for (const s of S.chosen) if (['full', 'own'].includes(picked[s.id])) delete picked[s.id];
+  S.source = 'site'; put('english-choice', 'site'); put('english-of', picked); drawOrder();
+};
 
 // ---- what is in the book: chosen in the Reader, put in order here
 function drawOrder() {
@@ -47,10 +52,13 @@ function options() {
   $('sig').hidden = F.fold.value === 'no';
   $('sort').hidden = chosen.every((s, i) => !i || before(chosen[i - 1], s) < 0);
   drawCover(both);
+  const mine = both ? chosen.filter(s => ['full', 'own'].includes(S.want(s))) : [], called = l => [...new Set(l.map(s => `“${nameOf[S.want(s)](s)}”`))].join(', ');
+  $('mine').hidden = !mine.length;
+  if (mine.length) $('mine-say').textContent = `Your own English is chosen for ${mine.length} of ${chosen.length}: ${called(mine)}`;
   const n = k => k === chosen.length ? (k === 1 ? `This ${chosen[0].a === undefined ? 'sutta' : 'section'}` : `All ${k}`) : `${k} of ${chosen.length}`;
   if (both && chosen.length) {
-    const old = chosen.filter(outdated).length, none = chosen.filter(s => !hasEnglish(s) && picked[s.id] !== 'no').length, draft = chosen.filter(s => S.of(s) === 'full' && missing(s) === null && !outdated(s) && !s.ok).length;
-    if (old) say.push(`${n(old)}: “${nameOf.full()}” is out of date. Load the new file in the Reader, or choose another English.`);
+    const old = chosen.filter(outdated), none = chosen.filter(s => !hasEnglish(s) && picked[s.id] !== 'no').length, draft = chosen.filter(s => S.of(s) === 'full' && missing(s) === null && !s.ok).length;
+    if (old.length) say.push(`${called(old)} no longer fits the Pāli of ${old.slice(0, 8).map(s => s.ref).join(', ')}${old.length > 8 ? ` and ${old.length - 8} more` : ''}. The site’s own English is used there, or Pāli only where it has none.`);
     if (none) say.push(`${n(none)}: no English, so printed in Pāli only.`);
     for (const s of chosen) {
       if (inPart(s) && !S.site.suttas[s.id].lines) { pali(s).then(options, () => {}); continue; }      // which lines have English is known once they are here
@@ -95,7 +103,6 @@ function typeset(files, inputs) {
 /** The book as data and choices, for the typesetter and for LaTeX. */
 async function gather() {
   const both = F.eng.value !== 'no', books = [...S.chosen], o = Object.fromEntries(new FormData(form));
-  if (both && books.some(outdated)) throw new Error(`“${nameOf.full()}” is out of date. Load the new file in the Reader, or choose another English.`);
   const data = await Promise.all(books.map(async s => {
     const b = build(s, await pali(s)), rows = both && b.eng ? b.rows : b.rows.filter(r => r.p);
     return { p: { ref: s.ref, title: s.title, lines: rows.map(r => r.p) }, e: both && b.eng ? { title: b.title, source: b.source, lines: rows.map(r => r.e) } : null };
@@ -215,4 +222,4 @@ try {
   drawOrder();
 } catch (e) { say('The suttas could not be loaded: ' + e.message, true); }
 addEventListener('pageshow', async e => { if (e.persisted) { loadChosen(); await loadEnglish(); picked = recall('english-of', {}); drawOrder(); } });
-addEventListener('storage', e => { if (e.key === 'chosen') { loadChosen(); drawOrder(); } });
+addEventListener('storage', async e => { if (e.key === 'chosen') { loadChosen(); drawOrder(); } else if (e.key === 'english-choice') { await loadEnglish(); drawOrder(); } });
