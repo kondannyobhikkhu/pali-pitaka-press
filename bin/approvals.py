@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """What the reviewers have approved (user, 2026-12-27: no review by hand of every place any more, "just go with these approvals as they are made").
-reviews/<name>-<date>.json = the file "Save my review" gives, as it was sent, in order of date; a later mark goes before an earlier one. From them:
+reviews/<name>-<date>.json = the file "Save my review" gives, as it was sent, in order of date; a later mark goes before an earlier one. An entry PaliTexts has
+settled as he proposed (`done` in the list) counts as approved too, also when his mark was "change" (user, 2026-12-29). From them:
   pali-issues-data.js   DATA.approved = the approved entries, which the page folds away at its foot (written by get_report.py)
   suttas/index.json     `open` ("not yet checked by hand") goes from every sutta whose entries are all approved, and from those no entry names
 get_suttas.py and get_report.py run this. Nothing in PaliTexts is changed. usage: approvals.py"""
@@ -14,13 +15,13 @@ MARK = '\nDATA.approved = '
 
 
 def entries(d):
-    """{number: (what the saved file calls it, the suttas it names)}, with the names pali-issues.js gives them"""
+    """{number: (what the saved file calls it, the suttas it names, settled or not)}, with the names pali-issues.js gives them"""
     r, out = d['review'], {}
     for x in r['questions'] + r['decisions'] + r['variations'] + r['items'] + [x for g in r['forms'] for x in g['xs']]:
         what = x.get('t') or ''.join(x['new'])
         if 'g' in x:
             what = f"{x.get('old') or r['groups'][x['g']]['heads'][x['col']][0]} → {what}"
-        out[str(x.get('id', x.get('n')))] = what, {p.split('/')[0] for p in x['at']}
+        out[str(x.get('id', x.get('n')))] = what, {p.split('/')[0] for p in x['at']}, bool(x.get('done'))
     return out
 
 
@@ -37,8 +38,8 @@ def main():
                 sys.exit(f"{f.name}: no. {no} is “{a['what']}”, but in the list {all_.get(no, ['nothing'])[0]}")
             if a['mark'] != 'note only':
                 marks[no] = a['mark']
-    yes = [no for no in all_ if marks.get(no) in ('right', 'leave')]
-    waiting = {u for no, (_, suttas) in all_.items() if no not in yes for u in suttas}
+    yes = [no for no, x in all_.items() if x[2] or marks.get(no) in ('right', 'leave')]
+    waiting = {u for no, (_, suttas, _) in all_.items() if no not in yes for u in suttas}
     LIST.write_text(f'{text}{MARK}{json.dumps(yes, ensure_ascii=False)};\n')
 
     index, was, now = json.loads(SRC.read_text()), 0, 0

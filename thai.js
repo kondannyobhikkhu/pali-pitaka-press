@@ -11,7 +11,7 @@ export function toThai(text) {
     const c = (cl || bare || '').match(ONE) ?? [];
     if (bare) return c.map(x => C[x] + DOT).join('');
     const inside = at > 0 && /\p{L}/u.test(s[at - 1]), n = c.length;
-    const k = n > 1 && ((c[n - 2] === 'ḷ' && c[n - 1] === 'h') || (opens(c[n - 2], c[n - 1]) && (!inside || n > 2))) ? n - 2 : n - 1;      // e and o stand before consonant k
+    const k = n > 1 && opens(c[n - 2], c[n - 1]) && (!inside || n > 2) ? n - 2 : n - 1;      // e and o stand before consonant k
     const t = [...c.slice(0, -1).map(x => C[x] + DOT), n ? C[c[n - 1]] : 'อ'];
     if (E[v]) { t.splice(Math.max(k, 0), 0, E[v]); return t.join('') + (nig ? M : ''); }
     return t.join('') + (v === 'i' && nig ? 'ึ' : V[v] + (nig ? M : ''));

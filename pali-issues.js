@@ -98,14 +98,25 @@ function open(x) {
   $('card').className = 'box';
   $('card').replaceChildren(el('div', { className: 'row', style: 'margin:0 0 10px' }, go(-1), go(1), el('button', { type: 'button', id: 'close', textContent: 'Close', onclick: () => { $('card').className = 'box idle'; } })),
     q ? el('h3', { textContent: x.t }) : el('h3', {}, f ? null : el('span', { className: 'num', textContent: `${x.n}  ` }), ...form(x)), x.now ? el('p', {}, 'Now: ', el('b', { textContent: x.now }), el('br'), 'Also possible: ', el('b', { textContent: x.other })) : '', el('p', { textContent: q ? x.x : f ? 'VRI prints this word nowhere. It was made by changing one part of a passage VRI does print.' : `Copied from ${oldOf(x)}. ${changeOf(x)}.${x.nw ? ' VRI prints this form nowhere.' : ''}` }),
-    el('div', { className: 'row', style: 'margin:0' }, yes, nay), note, ...few, more ?? '');
+    x.done ? el('p', {}, el('b', { textContent: 'Settled. ' }), x.done) : '', el('div', { className: 'row', style: 'margin:0' }, yes, nay), note, ...few, more ?? '');
   $('card').scrollTop = 0;
 }
 $('find').oninput = draw;
 for (const b of document.querySelectorAll('[data-f]')) b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
-$('save').onclick = () => {
+$('save').onclick = async () => {
   const out = order.filter(toSave).map(x => { const m = marks[idOf(x)]; return { no: x.id ?? x.n, what: x.t ?? (isForm(x) ? word(x) : `${oldOf(x)} → ${word(x)}`), places: x.places ? x.places.map(t => t.ref + (t.no ? ':' + t.no : '')) : x.at.map(p => `${D.passages[p].ref}:${D.passages[p].no}`), mark: m.ok === true ? (x.id ? 'leave' : 'right') : m.ok === false ? (x.id ? 'change' : 'wrong') : 'note only', note: m.note ?? '', ...(m.all ? { together: true } : {}) }; });
-  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ report: 'pali-review', date: new Date().toLocaleDateString('sv'), list: D.made, answers: out }, null, 1) + '\n'], { type: 'application/json' })), download: 'my-pali-review.json' });
+  const text = JSON.stringify({ report: 'pali-review', date: new Date().toLocaleDateString('sv'), list: D.made, answers: out }, null, 1) + '\n';
+  let name = `pali-review-${new Date().toLocaleDateString('sv')}.json`;
+  if (window.showSaveFilePicker) {                 // the browser's own "Save as" box, where it has one
+    try {
+      const f = await (await showSaveFilePicker({ suggestedName: name, types: [{ description: 'Review', accept: { 'application/json': ['.json'] } }] })).createWritable();
+      await f.write(text); await f.close(); return;
+    } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  name = prompt('Save as', name)?.trim();           // elsewhere (Firefox, Safari, Brave): ask for the name
+  if (!name) return;
+  if (!/\.json$/i.test(name)) name += '.json';
+  const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 $('nowhere-say').textContent = `${R.forms.reduce((a, g) => a + g.xs.length, 0)} more words that appear in the passages we wrote out but nowhere in the text VRI prints. Most are regular compounds, with one member exchanged: ear for eye, sounds for forms.`;
