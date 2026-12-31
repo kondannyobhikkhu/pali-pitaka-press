@@ -46,6 +46,15 @@ const before = (a, b) => a.n - b.n || (a.a ?? 0) - (b.a ?? 0);
 $('sort').onclick = () => { S.chosen.sort(before); drawOrder(); };
 $('clear').onclick = () => { S.chosen = []; drawOrder(); };
 
+// Which lines have English is known once they are here: fetched together, each sutta once, and the page drawn again once when all have come
+const asked = new WeakSet();                     // the entries of S.site: new ones after the English is loaded again
+function fetchLines(list) {
+  const need = list.filter(s => inPart(s) && !S.site.suttas[s.id].lines && !asked.has(S.site.suttas[s.id]));
+  if (!need.length) return;
+  need.forEach(s => asked.add(S.site.suttas[s.id]));
+  Promise.allSettled(need.map(pali)).then(options);
+}
+
 function options() {
   const chosen = S.chosen, both = F.eng.value !== 'no', say = [];
   $('eng-size').hidden = $('pe-eng').hidden = !both;
@@ -60,13 +69,19 @@ function options() {
     const old = chosen.filter(outdated), none = chosen.filter(s => !hasEnglish(s) && picked[s.id] !== 'no').length, draft = chosen.filter(s => S.of(s) === 'full' && missing(s) === null && !s.ok).length;
     if (old.length) say.push(`${called(old)} no longer fits the Pāli of ${old.slice(0, 8).map(s => s.ref).join(', ')}${old.length > 8 ? ` and ${old.length - 8} more` : ''}. The site’s own English is used there, or Pāli only where it has none.`);
     if (none) say.push(`${n(none)}: no English, so printed in Pāli only.`);
+    fetchLines(chosen);
+    const part = [], wanting = [], moved = [], named = l => l.length < 4 ? l.map(s => s.ref).join(', ') : n(l.length);
     for (const s of chosen) {
-      if (inPart(s) && !S.site.suttas[s.id].lines) { pali(s).then(options, () => {}); continue; }      // which lines have English is known once they are here
+      if (inPart(s) && !S.site.suttas[s.id].lines) continue;
       const gone = missing(s);
-      if (gone?.length && inPart(s)) say.push(`${s.ref}: only the passages written out for …pe… are in English so far, so it is printed in Pāli only. Lines that all have English can be added as a section in the Reader.`);
-      else if (gone?.length) say.push(`${s.ref}: ${gone.length} ${gone.length === 1 ? 'line has' : 'lines have'} no English yet${from(s, gone[0])}, so printed in Pāli only. Ask your AI for them, then load its file again.`);
-      else if (changed(s)) say.push(`${s.ref}: the Pāli has changed since this English was made. Look it over.`);
+      if (gone?.length) (inPart(s) ? part : wanting).push(inPart(s) ? s : [s, gone]);
+      else if (changed(s)) moved.push(s);
     }
+    if (part.length) say.push(`${named(part)}: only the passages written out for …pe… are in English so far, so ${part.length === 1 ? 'it is' : 'they are'} printed in Pāli only. Lines that all have English can be added as a section in the Reader.`);
+    for (const [s, gone] of wanting.slice(0, 8)) say.push(`${s.ref}: ${gone.length} ${gone.length === 1 ? 'line has' : 'lines have'} no English yet${from(s, gone[0])}, so printed in Pāli only.`);
+    if (wanting.length > 8) say.push(`And ${wanting.length - 8} more: lines have no English yet, so printed in Pāli only.`);
+    if (wanting.length) say.push('Ask your AI for them, then load its file again.');
+    if (moved.length) say.push(`${named(moved)}: the Pāli has changed since this English was made. Look it over.`);
     if (draft) say.push(`${n(draft)}: the Pāli and English lines were matched by computer and not yet checked by hand.`);
   }
   const unread = chosen.filter(s => s.open && Object.keys(shape(s) ?? {}).some(i => (s.a === undefined || (+i >= s.a && +i <= s.b)) && (isOn(s, +i, 'p') || (both && isOn(s, +i, 'e'))))).length;
