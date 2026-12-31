@@ -2,7 +2,7 @@
 {
 const $ = id => document.getElementById(id), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k.filter(x => x != null)); return e; };
 const flat = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-let L = [], R = {}, filter = 'all', timer;
+let L = [], R = {}, filter = 'all', shown = 0, timer;
 const rows = new Map(), say = (t, undo, bad) => { clearTimeout(timer); $('say').className = bad ? 'bad' : ''; $('say').replaceChildren(t, ...(undo ? [el('button', { textContent: 'Undo', onclick: () => { $('say').hidden = true; undo(); } })] : [])); $('say').hidden = false; if (!bad) timer = setTimeout(() => $('say').hidden = true, undo ? 15000 : 3000); };
 const KEY = 'repetitions-review';
 // every click is kept in this browser at once; two open pages do not undo each other
@@ -43,8 +43,9 @@ function row(x) {
   r.pi = el('div', {}, ...Gloss.link(x.p));
   r.gloss = el('button', { type: 'button', id: 'gloss-' + x.id, className: 'gloss', textContent: 'gloss', ariaPressed: 'false', onclick: async () => {       // the meanings in place, under the words; again: the plain text
     const on = r.gloss.ariaPressed !== 'true'; r.gloss.ariaPressed = String(on);
-    if (!on) return r.pi.replaceChildren(...Gloss.link(x.p));
+    if (!on) { r.pi.replaceChildren(...Gloss.link(x.p)); return hits(x); }
     if (!await Gloss.fill(r.pi, x.p)) { r.gloss.ariaPressed = 'false'; say('The word meanings could not be loaded.'); } else if (r.gloss.ariaPressed !== 'true') r.pi.replaceChildren(...Gloss.link(x.p));
+    hits(x);
   } });
   const more = el('details', {}, el('summary', { textContent: `In ${x.n} suttas` + (x.v.length ? `, with ${x.v.length + x.more} variation${x.v.length + x.more > 1 ? 's' : ''}` : '') }));
   more.addEventListener('toggle', () => more.append(...x.ex.map(q => el('p', {}, el('b', { textContent: q.ref + '  ' }), ...Gloss.link(q.p), q.e ? el('br') : null, q.e ? el('span', { className: 'e', textContent: q.e }) : null)),
@@ -52,15 +53,26 @@ function row(x) {
   r.root = el('div', { className: 'r' }, el('div', { className: 'n', textContent: no }), el('div', { className: 'pa', lang: 'pi' }, r.pi, r.gloss), el('div', {}, r.en, r.own, asked, ...alt, r.said, r.box), el('div', { className: 'act' }, r.yes, r.look), more);
   return r.root;
 }
-const pass = x => { const m = R[x.id] ?? {}, f = flat($('find').value.trim()); return ({ all: true, open: !state(x), rev: state(x) === 'rev', note: !!(m.note || m.draft) && !stale(x) || !!x.asked, own: !!m.en, alt: !!x.alt?.length })[filter] && (!f || x.id.slice(1) === f || flat(x.p).includes(f) || flat(english(x)).includes(f)); };
+// the Pāli word asked for: up to three letters the whole word (if there is none, how a word begins), longer ones also inside a word; bho with its other cases
+const CASES = { bho: ['bho', 'bhonto', 'bhoto', 'bhota', 'bhavam', 'bhavantam'] }, wordsOf = s => s.toLowerCase().split(/[^\p{L}\p{M}]+/u).filter(Boolean);
+let want = null;
+function ask() {
+  const raw = $('word').value.trim().toLowerCase().normalize('NFC').replace(/ṃ/g, 'ṁ'), q = flat(raw), as = raw === q ? flat : s => s.toLowerCase().normalize('NFC');        // typed without marks: found with any
+  if (!q) return want = null;
+  if (raw.length > 3) return want = s => as(s).includes(raw);
+  const all = CASES[raw] ?? [raw], whole = s => wordsOf(as(s)).some(w => all.includes(w));
+  want = L.some(x => whole(x.p)) ? whole : s => wordsOf(as(s)).some(w => w.startsWith(raw));
+}
+const hits = x => { const r = rows.get(x.id); for (const a of r.pi.querySelectorAll('.dpd')) a.classList.toggle('hit', !!want && want(a.textContent)); };
+const pass = x => { const m = R[x.id] ?? {}, f = flat($('find').value.trim()); return ({ all: true, open: !state(x), rev: state(x) === 'rev', back: stale(x), note: !!(m.note || m.draft) && !stale(x) || !!x.asked, own: !!m.en, alt: !!x.alt?.length })[filter] && (!want || want(x.p)) && (!f || x.id.slice(1) === f || flat(english(x)).includes(f)); };
 const left = () => L.filter(x => x.e && !state(x) && !x.asked && !R[x.id]?.draft && !rows.get(x.id).root.hidden);
 function count() {
   const n = L.filter(x => state(x) === 'ok').length, rev = L.filter(x => state(x) === 'rev').length, own = L.filter(x => R[x.id]?.en).length, k = left().length;
-  $('count').textContent = `${n} of ${L.length} approved` + (rev ? `, ${rev} in review` : '') + (own ? `, ${own} in your own wording` : ''); $('bar').firstChild.style.width = 100 * n / L.length + '%';
+  $('count').textContent = (shown < L.length ? `${shown} shown. ` : '') + `${n} of ${L.length} approved` + (rev ? `, ${rev} in review` : '') + (own ? `, ${own} in your own wording` : ''); $('bar').firstChild.style.width = 100 * n / L.length + '%';
   $('all').textContent = k ? `Mark ${k === 1 ? 'the 1' : `all ${k}`} shown as Approved` : 'Nothing open here'; $('all').disabled = !k;
 }
-function show() { let k = 0; for (const x of L) { const v = pass(x); rows.get(x.id).root.hidden = !v; if (v) { k++; } } $('none').hidden = k > 0; count(); }
-$('find').oninput = show;
+function show() { shown = 0; for (const x of L) { const v = pass(x); rows.get(x.id).root.hidden = !v; if (v) shown++; hits(x); } $('none').hidden = shown > 0; count(); }
+$('find').oninput = show; $('word').oninput = () => { ask(); show(); };
 for (const b of document.querySelectorAll('[data-f]')) b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.ariaPressed = String(x === b)); show(); };
 const many = (xs, ok) => { const c = {}; for (const x of xs) c[x.id] = R[x.id] = { en: '', note: '', ...R[x.id], ok }; save(c); xs.forEach(paint); show(); };
 $('all').onclick = () => { const xs = left(); many(xs, true); say(`${xs.length} approved.`, () => many(xs, false)); };
