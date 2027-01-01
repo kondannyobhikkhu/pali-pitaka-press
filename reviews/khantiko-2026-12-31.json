@@ -1,0 +1,207 @@
+{
+ "report": "pali-review",
+ "date": "2026-12-31",
+ "list": "2026-12-30",
+ "answers": [
+  {
+   "no": "F",
+   "what": "MN 114: how the passage opens",
+   "places": [
+    "MN 114:51-58.11",
+    "MN 114:51-58.12"
+   ],
+   "mark": "approved",
+   "note": "This doesn't seem correct. It looks correct in the PTS version here: https://accesstoinsight.org/tipitaka/sltp/mn_iii_utf8#pts.037",
+   "date": "2026-12-31T18:13:50.314Z"
+  },
+  {
+   "no": "O",
+   "what": "SN 2.17: how the discourse closes",
+   "places": [
+    "SN 2.17:4.1"
+   ],
+   "mark": "review",
+   "note": "Yes, VRI’s own two lines should go as well, so that SN 2.17 ends with sotthiṁ passāmi pāṇina”nti",
+   "date": "2026-12-31T18:15:19.506Z"
+  },
+  {
+   "no": "S",
+   "what": "SN 35.93: sotaṁ and kāyaṁ before the mark",
+   "places": [
+    "SN 35.93:1.15",
+    "SN 35.93:2.13"
+   ],
+   "mark": "approved",
+   "note": "",
+   "date": "2026-12-31T18:16:13.984Z"
+  },
+  {
+   "no": "P5",
+   "what": "MN 99: householder and one gone forth",
+   "places": [
+    "MN 99:20.6",
+    "MN 99:20.7",
+    "MN 99:20.8",
+    "MN 99:20.9",
+    "MN 99:20.10"
+   ],
+   "mark": "approved",
+   "note": "For these 5 qualities comparing a householder and one gone forth, I would follow the PTS edition which alternates back and forth for each quality.",
+   "date": "2026-12-31T18:18:50.196Z"
+  },
+  {
+   "no": "P7",
+   "what": "Marks where nothing is missing",
+   "places": [
+    "MN 40:13.3",
+    "MN 49:20.1",
+    "MN 79:27.2",
+    "MN 84:5.10",
+    "MN 114:39.2",
+    "MN 119:38.1",
+    "AN 5.133:3.1",
+    "AN 7.70:19.1",
+    "AN 8.19:9.2",
+    "AN 8.48:8.2",
+    "AN 10.217:20.2"
+   ],
+   "mark": "approved",
+   "note": "For MN 40, there are some mistakes in the expansion. There should be a period in place of the first set of marks. Also, the expansion is not complete for the southern direction.",
+   "date": "2026-12-31T18:22:25.775Z"
+  },
+  {
+   "no": "P10",
+   "what": "DN 26: the second to the sixth wheel-turning king",
+   "places": [
+    "DN 26:8.1",
+    "DN 26:8.2",
+    "DN 26:8.3",
+    "DN 26:8.4",
+    "DN 26:8.5"
+   ],
+   "mark": "approved",
+   "note": "The full passage appears correct here: https://accesstoinsight.org/tipitaka/sltp/dn_iii_utf8#pts.058",
+   "date": "2026-12-31T18:22:20.327Z"
+  },
+  {
+   "no": "C",
+   "what": "AN 5.68: the powers in the first person",
+   "places": [
+    "AN 5.68:2.1",
+    "AN 5.68:3.1"
+   ],
+   "mark": "review",
+   "note": "The english translation for \"ākaṅkhiṃ\" should be in the past rather than the optative."
+  },
+  {
+   "no": "I",
+   "what": "MN 12: mung beans and sesame in full",
+   "places": [
+    "MN 12:53-55.4",
+    "MN 12:53-55.5"
+   ],
+   "mark": "review",
+   "note": "Quotations and \"ti\" should be added in the same style as the section on \"tandula\"."
+  },
+  {
+   "no": "J",
+   "what": "AN 10.46: five years without an abbreviation mark",
+   "places": [
+    "AN 10.46:8.5",
+    "AN 10.46:8.4",
+    "AN 10.46:8.6"
+   ],
+   "mark": "review",
+   "note": "Yes, complete it like the others."
+  },
+  {
+   "no": "K",
+   "what": "AN 1.627: a mark after the last sutta",
+   "places": [
+    "AN 1.616-627:1.2"
+   ],
+   "mark": "review",
+   "note": "I would take out the \"pe\"."
+  },
+  {
+   "no": "L",
+   "what": "Two possible misprints in VRI",
+   "places": [
+    "MN 85:59.31",
+    "MN 137:11.8"
+   ],
+   "mark": "review",
+   "note": "Should be \"vihareyya\" and \"dhammānaṁtveva\"."
+  },
+  {
+   "no": "M",
+   "what": "DN 11: nimmānaratī and paranimmitavasavattī as accusative plurals",
+   "places": [
+    "DN 11:76.1",
+    "DN 11:77.2"
+   ],
+   "mark": "review",
+   "note": "I would write \"nimmānaratino\" and \"Paranimmitavasavattino\"."
+  },
+  {
+   "no": "Q",
+   "what": "SN 16.5: the opening",
+   "places": [
+    "SN 16.5:1.1"
+   ],
+   "mark": "review",
+   "note": "It should read: \"Ekaṁ samayaṁ bhagavā rājagahe viharati veḷuvane kalandakanivāpe.\""
+  },
+  {
+   "no": "R",
+   "what": "SN 22.73: vedanā where vedanāya is expected",
+   "places": [
+    "SN 22.73:1.8",
+    "SN 22.73:1.3"
+   ],
+   "mark": "review",
+   "note": "should be \"vedanāya\""
+  },
+  {
+   "no": "T",
+   "what": "SN 42.13: -sahagate cetasā",
+   "places": [
+    "SN 42.13:27.2",
+    "SN 42.13:27.1",
+    "SN 42.13:28.1"
+   ],
+   "mark": "review",
+   "note": "Yes.\nThe following question, \"U\", doesn't work."
+  },
+  {
+   "no": "U",
+   "what": "MN 27, 51, 94, 101 and 112: viparāmosāalopa",
+   "places": [
+    "MN 27:13.26",
+    "MN 51:14.26",
+    "MN 94:16.25",
+    "MN 101:32.26",
+    "MN 112:14.18"
+   ],
+   "mark": "review",
+   "note": "Should be -viparāmosaālopasahasākārā."
+  },
+  {
+   "no": "V",
+   "what": "Pāli in Thai letters: where เ and โ stand",
+   "places": [],
+   "mark": "review",
+   "note": "\"dve เทฺว, tveva เตฺวว, sneha เสฺนห\" These are correct.\n\"สมฺมูฬฺโห, ทฬฺเหน\" and these are correct."
+  },
+  {
+   "no": "P2",
+   "what": "MN 132: all five aggregates",
+   "places": [
+    "MN 132:13-19.1",
+    "MN 132:13-19.3"
+   ],
+   "mark": "review",
+   "note": "This should just follow MN 131, replacing Ānanda for bhikkhave."
+  }
+ ]
+}
