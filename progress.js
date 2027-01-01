@@ -20,6 +20,10 @@ const words = sum(D.books, 3), said = sum(D.books, 4), big = Math.max(...D.books
 $('total').append(el('b', { textContent: pct(said, words) }), el('span', { textContent: `${fmt(said)} of ${fmt(words)} words of Pāli` }));
 $('all').append(bar(D.all, `Everything: ${pct(said, words)}`));
 $('left').textContent = `Still to translate: ${fmt(D.left)} words. That is less than the grey in the bar, because a line that returns is translated once.`;
+for (const [name, a, b] of D.checked ?? []) {      // what a person has approved: [name, approved, of how many] (bin/checked.py)
+  $('checked').hidden = false;
+  $('rows').append(el('div', { className: 'bk' }, el('span', { textContent: name }), bar([...Array(100).keys()].map(i => i < Math.round(100 * a / b) ? 100 : 0), `${name}: ${pct(a, b)}`, '100%'), el('span', { textContent: pct(a, b) }), el('span', { textContent: `${fmt(a)} of ${fmt(b)}` })));
+}
 const sets = [];
 for (const b of D.books) { if (b[0]) sets.push([b[0], []]); sets.at(-1)[1].push(b); }
 for (const [name, L] of sets) {

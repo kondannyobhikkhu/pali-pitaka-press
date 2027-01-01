@@ -62,6 +62,19 @@ def site(src, name, title):
         (f'src="{src}_data.js"', f'src="{name}-data.js"'), (f'src="{src}.js"', f'src="{name}.js"')])
 
 
+def progress():
+    """Progress says how many Pali Issues are approved as of this run: PaliTexts can only count them in the file published before"""
+    sys.dont_write_bytecode = True
+    sys.path.append(str(SRC.parent / 'bin'))
+    import checked
+    f, (yes, of) = ROOT / 'progress-data.js', checked.questions()
+    s, n = re.subn(r'(\["Pali Issues", ?)\d+, ?\d+\]', rf'\g<1>{yes},{of}]', f.read_text())
+    if n != 1:
+        sys.exit(f'progress-data.js: {n} rows "Pali Issues", not one')
+    f.write_text(s)
+    print(f'Progress: {yes} of {of} Pali Issues approved')
+
+
 def main():
     out = {}
     out['pali-issues.html'] = change('pali_issues.html', site('pali_issues', 'pali-issues', 'Pali Issues'), [
@@ -126,6 +139,7 @@ function latest() {
     shutil.rmtree(ROOT / 'gloss', ignore_errors=True)
     shutil.copytree(SRC / 'gloss', ROOT / 'gloss')
     approvals.main()
+    progress()
     print(*out)
 
 
