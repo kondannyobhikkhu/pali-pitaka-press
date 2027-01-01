@@ -50,7 +50,8 @@
   })
 
 #let eng(s) = pad(left: 14pt, { set par(leading: lead * E); set text(size: E); s })
-#let unmark(s) = s.replace(regex("[¶¦]"), "")
+#let dash(s) = s.replace(" -", "\u{A0}-")                // a closing dash never stands alone on the next line
+#let unmark(s) = dash(s.replace(regex("[¶¦]"), ""))
 #let pair(p, e, space) = {
   let body = {
     v(space)
@@ -70,7 +71,7 @@
 // Pāli alone: VRI's own paragraphs (¶) and verse lines (¦), running on from page to page
 #let running(lines) = {
   let first = true
-  for para in lines.filter(l => l != "").join(" ").split("¶") {
+  for para in dash(lines.filter(l => l != "").join(" ")).split("¶") {
     let rows = para.split("¦").map(x => x.trim()).filter(x => x != "")
     if rows.len() == 0 { continue }
     let space = if first { 0pt } else { gap }

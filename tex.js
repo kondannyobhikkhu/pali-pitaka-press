@@ -1,7 +1,7 @@
 // The book as a LaTeX file (LuaLaTeX or XeLaTeX): the layout of book.typ in TeX, complete in one file, with macros that are easy to change.
 // books: as for book.typ, [{p: {ref, title, lines}, e: {title, source, lines} or null}]; o: the choices of the Books page, with the cover, [{t, size, style}]
 const SPECIAL = { '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', $: '\\$', '&': '\\&', '#': '\\#', '%': '\\%', _: '\\_', '^': '\\textasciicircum{}', '~': '\\textasciitilde{}' };
-const t = s => s.replace(/[¶¦]/g, '').trim().replace(/[\\{}$&#%_^~]/g, c => SPECIAL[c]);
+const t = s => s.replace(/[¶¦]/g, '').trim().replace(/[\\{}$&#%_^~]/g, c => SPECIAL[c]).replace(/ -/g, '~-');      // a closing dash never stands alone on the next line
 const n = (x, d = 2) => String(+x.toFixed(d));
 
 // Cinzel lacks the dotted letters: letter + dot
