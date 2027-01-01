@@ -38,7 +38,8 @@ def words(rows):
 
 # idamavoca bhagavā …pe…; etaṁ mama, esohamasmi, eso me attā: there is hardly another way to say them
 STOCK = {'This is what the Blessed One said …', '‘This is mine, this I am, this is my self’?”',
-         '‘As before, so after; as after, so before;', 'as below, so above; as above, so below;'}      # yathā pure tathā pacchā, yathā adho tathā uddhaṁ
+         '‘As before, so after; as after, so before;', 'as below, so above; as above, so below;',      # yathā pure tathā pacchā, yathā adho tathā uddhaṁ
+         '“And what, bhikkhus, is the origin of the world?', 'This, bhikkhus, is the origin of the world.', '“And what, bhikkhus, is the passing away of the world?', 'This, bhikkhus, is the passing away of the world.', 'This, bhikkhus, is the passing away of the world.”'}      # SN 12.44: ayaṁ kho, bhikkhave, lokassa samudayo; atthaṅgamo
 
 
 def english(name, d):
