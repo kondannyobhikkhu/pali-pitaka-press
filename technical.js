@@ -117,9 +117,9 @@ $('trace').append(...T.at.map(([k, path, text]) => el('div', { className: 'tr' }
 // ---- every book
 const BK = F.books, all = i => BK.reduce((a, b) => a + b[i], 0), pct = (a, b) => `${(100 * a / b).toFixed(1)}%`;
 $('booksay').textContent = `${fmt(all(2))} text files with ${fmt(all(3))} words of Pāli. ${fmt(all(4))} words, ${pct(all(4), all(3))}, stand in a line whose exact Pāli already has English of ours somewhere.`;
-$('books').append(el('thead', {}, el('tr', {}, ...['Book', 'Text files', 'Words', 'With English', 'Peyyāla', 'On the website'].map(t => el('th', { textContent: t })))), el('tbody', {}, ...BK.flatMap(([h, name, n, w, d, on]) => [
-  h ? el('tr', {}, el('th', { colSpan: 6, className: 'soft', textContent: h })) : null,
-  el('tr', {}, el('td', { textContent: name }), el('td', { textContent: fmt(n) }), el('td', { textContent: fmt(w) }), el('td', { textContent: pct(d, w) }), el('td', { textContent: on ? 'written out' : 'as printed' }), el('td', { textContent: on ? 'yes' : 'not yet' }))].filter(Boolean))));
+$('books').append(el('thead', {}, el('tr', {}, ...['Book', 'Text files', 'Words', 'With English', 'Peyyāla'].map(t => el('th', { textContent: t })))), el('tbody', {}, ...BK.flatMap(([h, name, n, w, d, on]) => [
+  h ? el('tr', {}, el('th', { colSpan: 5, className: 'soft', textContent: h })) : null,
+  el('tr', {}, el('td', { textContent: name }), el('td', { textContent: fmt(n) }), el('td', { textContent: fmt(w) }), el('td', { textContent: pct(d, w) }), el('td', { textContent: on ? 'written out' : 'as printed' }))].filter(Boolean))));
 const lines = F.batches.reduce((a, b) => a + b[1], 0), wds = F.batches.reduce((a, b) => a + b[2], 0);
 $('batched').textContent = `${F.batches.length} batches are finished: ${fmt(lines)} different lines, ${fmt(wds)} words of Pāli.`;
 $('entries').textContent = fmt(F.entries);

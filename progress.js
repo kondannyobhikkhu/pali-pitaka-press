@@ -32,5 +32,5 @@ for (const [name, L] of sets) {
     $('books').append(el('div', { className: 'bk' }, el('span', { textContent: title + (on ? '' : ' *') }), bar(cells, `${title}: ${pct(d, w)}`, `${Math.max(.5, 100 * w / big)}%`), el('span', { textContent: pct(d, w) }), el('span', { textContent: `${fmt(d)} of ${fmt(w)}` })));
 }
 const day = new Date(D.made + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-$('note').textContent = `* Not in the Reader yet. The few translated lines there are lines that also stand in the Nikāyas. Words are counted with the repeated passages (…pe…) written out, but in the books marked * they are not written out yet. State of ${day}.`;
+$('note').textContent = `Words are counted with the repeated passages (…pe…) written out. * In these books they are not written out yet, and the few translated lines are lines that also stand in the Nikāyas. State of ${day}.`;
 })();
