@@ -48,7 +48,7 @@ function together(id, xs) {
 }
 const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 function draw() {
-  ask('qs', R.questions); ask('ds', R.decisions); $('ds-all')?.remove(); $('ds').before(together('ds-all', R.decisions.filter(left))); ask('vs', R.variations);
+  ask('qs', R.questions); ask('ds', R.decisions); $('ds-all')?.remove(); $('ds').before(together('ds-all', R.decisions.filter(left))); ask('vs', R.variations); ask('ms', R.misc); $('ms-none').hidden = R.misc.some(left);
   sunk(); const f = plain($('find').value.trim()), pass = { all: () => true, nw: x => x.nw || isForm(x), open: x => !state(x), look: x => state(x) === 'look' }[filter];
   const fits = x => left(x) && pass(x) && (!f || (/^\d+$/.test(f) ? String(x.n) === f : plain(word(x)).includes(f) || !isForm(x) && plain(oldOf(x)).includes(f)));
   const xs = R.items.filter(fits), words = R.forms.map(g => ({ t: g.t, xs: g.xs.filter(fits) })).filter(g => g.xs.length);
@@ -71,7 +71,7 @@ function near(text, marks) {
   const a = Math.max(0, at - 25), b = Math.min(ws.length, Math.max(at, 0) + 35), t = ws.slice(a, b).join(' ');
   return (a ? '… ' : '') + (sup[a] && !ws[a].includes('⟦') ? '⟦' : '') + t + (sup[b - 1] && !ws[b - 1].includes('⟧') ? '⟧' : '') + (b < ws.length ? ' …' : '');
 }
-const every = [...R.questions, ...R.decisions, ...R.variations, ...R.items, ...R.forms.flatMap(g => g.xs)], order = [...every.filter(left), ...every.filter(x => !left(x))], isForm = x => x.g === undefined && !x.id;
+const every = [...R.questions, ...R.decisions, ...R.variations, ...R.misc, ...R.items, ...R.forms.flatMap(g => g.xs)], order = [...every.filter(left), ...every.filter(x => !left(x))], isForm = x => x.g === undefined && !x.id;
 function open(x) {
   const y = scrollY; now = x; draw(); scrollTo(0, y);
   const q = !!x.id, f = isForm(x), want = q ? x.w : [word(x)], mine = marks[idOf(x)] ?? {}, at = order.indexOf(x), reader = document.body.dataset.reader;
