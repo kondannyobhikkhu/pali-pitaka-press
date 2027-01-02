@@ -1,4 +1,4 @@
-/* Teaching Words: the list of words at the left, the opened word at the right. Colours and sizes: base.css */
+/* Translation Dictionary. Critical Contextual Words: the list at the left, the opened word at the right; Simple Guide Table: rows. Colours and sizes: base.css */
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); overflow-wrap: anywhere; font-variant-numeric: lining-nums; --ok: light-dark(#00796b, #4cc4b2); }
@@ -6,7 +6,7 @@ main { max-width: 1400px; margin: auto; padding: 0 var(--side) 60px; }
 h1 { font-size: var(--title); line-height: 1.15; margin: 20px 0 8px; font-weight: 600; }
 h2 { font-size: var(--head); line-height: 1.2; margin: 0 0 6px; font-weight: 600; }
 h3 { font-size: var(--body); margin: 0; font-weight: 600; }
-p { max-width: 75ch; margin: 0 0 10px; }
+p { max-width: 150ch; margin: 0 0 8px; }
 .soft { color: var(--soft); }
 small { font-size: var(--small); }
 button, input, textarea { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); }
@@ -31,9 +31,9 @@ button.look[aria-pressed=true] { background: var(--accent); color: var(--on); bo
 #asks summary { cursor: pointer; color: var(--soft); font-size: var(--small); }
 #asks .row { margin-bottom: 6px; }
 
-#finds { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; }
-#q { width: 190px; }
-#save { margin-left: auto; }
+.finds { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; }
+#q, #tq { width: 190px; }
+.save { margin-left: auto; }
 #two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 28px; align-items: start; padding-top: 12px; }
 .g { margin: 0 0 14px; }
 .g h3 { color: var(--soft); font-size: var(--small); margin: 0 0 4px; }
@@ -63,14 +63,30 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .again { border-left: 3px solid var(--accent); padding-left: 12px; margin: 0 0 10px; font-size: var(--small); }
 .again p { margin: 0 0 4px; }
 
+#parts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+#parts button { font-size: var(--sub); padding: .4rem 1rem; }
+.why { font-size: var(--small); margin: 0 0 8px; }
+
+#tcount { margin: 12px 0 4px; }
+.t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 190px 84px; gap: 2px 22px; padding: 7px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.t.new .te { color: var(--accent); }
+.t .by { font-size: var(--small); color: var(--soft); padding-top: 2px; }
+.t small { display: block; }
+.t > button { padding: .1rem .5rem; justify-self: end; }
+.t .edit { grid-column: 1 / -1; background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); padding: 12px 14px 4px; margin: 4px 0 6px; }
+.t.long .cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; cursor: pointer; }
+.t.long.full .cut { display: block; }
+
 #say { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--bg); border-radius: var(--round); padding: 10px 18px; z-index: 3; display: flex; gap: 14px; align-items: center; max-width: 94vw; }
 #say button { background: none; color: inherit; border-color: currentColor; padding: .2rem .6rem; }
 #say.bad { background: var(--bad); }
 
 @media (max-width: 900px) {
   #two { grid-template-columns: minmax(0, 1fr); }
-  #finds { position: static; }
-  #save { margin-left: 0; }
+  .finds { position: static; }
+  .save { margin-left: 0; }
   #open { position: static; max-height: none; margin-top: 10px; padding: 12px 14px; }
   #up { display: inline-block; margin-left: auto; }
+  .t { grid-template-columns: minmax(0, 1fr) auto; }
+  .t .tp, .t .te { grid-column: 1 / -1; }
 }

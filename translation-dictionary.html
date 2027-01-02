@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Translation Dictionary · Pali Piṭaka Press</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="dev.css">
+<link rel="stylesheet" href="translation-dictionary.css">
+<script src="lang.js"></script>
+<script src="look.js"></script>
+</head><body data-reader="reader.html">
+<div id="site"><strong><a href="index.html">Pali Piṭaka Press</a></strong>
+<nav aria-label="Pages"><a href="reader.html">Pali Reader</a><a href="books.html">Book Maker</a><a href="ai.html">AI Writer</a><a href="pali-issues.html" aria-current="page">Development</a></nav>
+<button type="button" id="look"></button></div>
+<nav class="sub" aria-label="Development"><a href="pali-issues.html">Pali Issues</a><a href="progress.html">Progress</a><a href="translation-dictionary.html" aria-current="page">Translation Dictionary</a><a href="technical.html">Technical Details</a></nav>
+<main>
+<h1>Translation Dictionary</h1>
+<p>The English we use for the Pāli. Critical Contextual Words carry the teaching, and their English can change with the context. The Simple Guide Table has the other words and the phrases that return, each with one English.</p>
+<p class="soft">Your answers stay in this browser, also when the page is closed. When you stop, press “Save the review” and send the file.</p>
+<div id="parts"><button type="button" data-part="words" aria-pressed="true">Critical Contextual Words</button><button type="button" data-part="table" aria-pressed="false">Simple Guide Table</button></div>
+<div id="words-part">
+<p>Click a word to choose its English and to see the cards: how it is put where the context asks for something else.</p>
+<section id="ask" hidden><h2>The translator asks</h2><p>These words made trouble by their context more than once. Should they join the list?</p><div id="asks"></div></section>
+<details id="learned"><summary>What we learned</summary><div id="patterns"></div></details>
+<div id="finds" class="finds"><input id="q" type="search" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Pāli or English" aria-label="Find a word, in Pāli or English">
+<button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="word" aria-pressed="false">Not yet chosen</button><button type="button" data-f="card" aria-pressed="false">Cards still open</button><button type="button" data-f="back" aria-pressed="false">Changed, for you to see</button>
+<button type="button" class="first save">Save the review</button></div>
+<div id="two">
+<div id="all"><p id="count" class="soft" aria-live="polite"></p><div id="groups"></div><p id="none" class="soft" hidden>None of these.</p></div>
+<section id="open" aria-label="The opened word" tabindex="-1"></section>
+</div>
+</div>
+<div id="table-part" hidden>
+<p>Nothing here waits for you. Press “Change” where you want another English, or to leave a note.</p>
+<div class="finds"><input id="tq" type="search" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Pāli or English" aria-label="Find in the table, in Pāli or English">
+<button type="button" data-t="all" aria-pressed="true">All</button><button type="button" data-t="word" aria-pressed="false">Words</button><button type="button" data-t="phrase" aria-pressed="false">Repeated phrases</button><button type="button" data-t="mine" aria-pressed="false">Changed by you</button><button type="button" data-t="back" aria-pressed="false" hidden>Changed, for you to see</button>
+<button type="button" class="first save">Save the review</button></div>
+<p id="tcount" class="soft" aria-live="polite"></p>
+<div id="rows"></div>
+</div>
+</main><div id="say" role="status" hidden></div>
+<script src="translation-dictionary-data.js"></script><script src="translation-dictionary.js"></script>
+</body></html>
