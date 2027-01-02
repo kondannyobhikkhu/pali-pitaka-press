@@ -69,27 +69,27 @@ export async function pali(s) {
   return p;
 }
 
-// "mn 22", "sn12.1" (also inside a range such as SN 12.72-81), "sn 12", "thag 1.1", "bu pj 1", "pli-tv-kd1", else any part of the names
+// "mn 22", "sn12.1" (also inside a range such as SN 12.72-81), "sn 12", "thag 1.1", "mil 3.1.16", "bu pj 1", "pli-tv-kd1", else any part of the names
 const SAME = { khp: 'kp', j: 'ja' };              // other short names in use
-let places_ = null;                               // book -> [[sutta, first number, second, last of a range]], by the letters of its number here (Tha Ap 12) and of its id (pli-tv-bu-vb-pj1)
+let places_ = null;                               // book -> [[sutta, its numbers, last of a range]], by the letters of its number here (Tha Ap 12) and of its id (pli-tv-bu-vb-pj1)
 function byNumber() {
   if (places_) return places_;
   places_ = new Map();
   for (const s of S.all) {
-    const r = /^([a-z-]+?)(\d+)(?:\.(\d+))?(?:-(\d+))?$/.exec(s.id), short = /^[A-Za-z ]+?(?=\s*\d)/.exec(s.ref)?.[0];
+    const r = /^([a-z-]+?)(\d+(?:\.\d+)*)(?:-(\d+))?$/.exec(s.id), short = /^[A-Za-z ]+?(?=\s*\d)/.exec(s.ref)?.[0];
     if (r) for (const book of new Set([r[1].replaceAll('-', ''), fold(short ?? '')])) {
       if (!places_.has(book)) places_.set(book, []);
-      places_.get(book).push([s, r[2], r[3], r[4]]);
+      places_.get(book).push([s, r[2].split('.').map(Number), +(r[3] ?? 0)]);
     }
   }
   return places_;
 }
 export function search(q) {
-  const m = /^([a-z-]+?)(\d+)(?:\.(\d+))?$/.exec(q), book = m?.[1].replaceAll('-', ''), there = m && byNumber().get(SAME[book] ?? book);
+  const m = /^([a-z-]+?)(\d+(?:\.\d+)*)$/.exec(q), book = m?.[1].replaceAll('-', ''), there = m && byNumber().get(SAME[book] ?? book);
   if (!there && /[\u0e01-\u0e5b]/.test(q)) return S.all.filter(s => fold(toThai(s.title ?? '')).includes(q));      // typed in Thai letters
   if (!there) return S.all.filter(s => s.id === q || fold(s.ref + ' ' + s.title + ' ' + (englishName(s) ?? '')).includes(q));
-  const [, , a, b] = m;
-  return there.filter(([, x, y, last]) => y === undefined ? b === undefined && +a >= +x && +a <= +(last ?? x) : x === a && (b === undefined || (+b >= +y && +b <= +(last ?? y)))).map(x => x[0]);
+  const want = m[2].split('.').map(Number);
+  return there.filter(([, has, last]) => want.length <= has.length && want.every((n, i) => n === has[i] || (i === has.length - 1 && n > has[i] && n <= last))).map(x => x[0]);
 }
 
 // ---- lines and their numbers. A line = one line of the user's files, as printed. Written out, it may become several rows
