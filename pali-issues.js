@@ -100,7 +100,7 @@ function open(x) {
     const t = D.passages[p], hit = t.r.findIndex(r => rich(r, want).some(e => e.querySelector('mark'))), c = Math.max(0, hit), a = Math.max(0, c - 1), b = Math.min(t.r.length, c + (q ? 5 : 2)), uid = p.split('/')[0];
     if (seen.has(p)) return null; seen.add(p);
     const same = t.r.length === 1 && !t.r[0].includes('⟦');
-    return el('div', { className: 'ps' }, el('p', {}, el('b', { textContent: `${t.ref}:${t.no}` }), reader ? ' ' : null, reader ? el('a', { href: `${reader}#${p}/${encodeURIComponent(want.join('~'))}`, textContent: 'Open in the Reader' }) : null),
+    return el('div', { className: 'ps' }, el('p', {}, el('b', { textContent: t.ref + (t.no ? ':' + t.no : '') }), reader ? ' ' : null, reader ? el('a', { href: `${reader}#${p}/${encodeURIComponent(want.join('~'))}`, textContent: 'Open in the Reader' }) : null),
       same ? el('p', {}, el('span', { className: 'lab', textContent: 'As VRI prints it' }), ...rich(near(t.p, want), want)) : null,
       same ? null : el('p', {}, el('span', { className: 'lab', textContent: 'VRI prints' }), near(t.p, want) || '(nothing here)'),
       same ? null : el('div', {}, el('span', { className: 'lab', textContent: 'Written out' }), a ? el('p', { textContent: '…' }) : null, ...t.r.slice(a, b).map(r => el('p', {}, ...rich(near(r, want), want))), b < t.r.length ? el('p', { className: 'soft', textContent: `… and ${t.r.length - b} more lines` }) : null),
