@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The pages under Development, copied from ../PaliTexts/docs: progress (how much has English, book by book), translation-dictionary (only its data; repetitions.html and teaching-words.html lead there), pali-issues (.html, .js, -data.js), for a reader who knows Pali and nothing of the rest, and technical (the
+"""The pages under Development, copied from ../PaliTexts/docs: progress (how much has English, book by book), translation-dictionary and stock-phrases (only their data; repetitions.html and teaching-words.html lead there), pali-issues (.html, .js, -data.js), for a reader who knows Pali and nothing of the rest, and technical (the
 same three). Puts the site's bar on top; in the technical one it turns drive paths into links to the repositories and leaves out the programs that are not part of this project.
 Stops if a page no longer has the text it looks for, or if something technical is in Pali Issues. usage: get_report.py"""
 import re
@@ -23,7 +23,7 @@ def change(name, s, pairs):
     return s
 
 
-TABS = [('pali-issues', 'Pali Issues'), ('progress', 'Progress'), ('translation-dictionary', 'Translation Dictionary'), ('technical', 'Technical Details')]
+TABS = [('progress', 'Progress'), ('pali-issues', 'Pali Issues'), ('translation-dictionary', 'Translation Dictionary'), ('stock-phrases', 'Stock Phrases'), ('technical', 'Technical Details')]
 
 
 def bar(page):
@@ -106,11 +106,11 @@ def main():
     js = re.sub(r"(?: \w+-(?:pvim|print))+(?=[ '])", '', js)
     js = js.replace("'pey pvim json", "'pey json")
     out['technical.js'] = js
-    for src, name in (('pali_issues', 'pali-issues'), ('progress', 'progress'), ('teaching_words', 'translation-dictionary'), ('technical_details', 'technical')):      # translation-dictionary.html and .js are this repository's own
+    for src, name in (('pali_issues', 'pali-issues'), ('progress', 'progress'), ('teaching_words', 'translation-dictionary'), ('stock_phrases', 'stock-phrases'), ('technical_details', 'technical')):      # translation-dictionary and stock-phrases .html and .js are this repository's own
         out[f'{name}-data.js'] = (SRC / f'{src}_data.js').read_text().replace('Made by bin/', 'Made in the PaliTexts repository, by bin/', 1)
     for name, s in out.items():
         words = r'pvim|PaliPrint|PPP|~/|/home/'
-        if name in ('pali-issues.html', 'pali-issues-data.js', 'translation-dictionary-data.js'):  # nothing technical for the reviewer (user, 2026-12-26)
+        if name in ('pali-issues.html', 'pali-issues-data.js', 'translation-dictionary-data.js', 'stock-phrases-data.js'):  # nothing technical for the reviewer (user, 2026-12-26)
             words += r'|JSON|json|repositor|GitHub|github|[a-z]\.txt'
         if name.startswith('progress'):                  # only what the website has: nothing of how the work is run (user, 2026-12-29)
             words += r'|[Cc]laude|[Ss]ession|[Tt]oken|\$\d'

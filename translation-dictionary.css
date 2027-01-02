@@ -1,4 +1,4 @@
-/* Translation Dictionary. Critical Contextual Words: the list at the left, the opened word at the right; Simple Guide Table: rows. Colours and sizes: base.css */
+/* Translation Dictionary, and Stock Phrases (the rows). Critical Contextual Words: the list at the left, the opened word at the right; Simple Guide Table: rows. Colours and sizes: base.css */
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); overflow-wrap: anywhere; font-variant-numeric: lining-nums; --ok: light-dark(#00796b, #4cc4b2); }
@@ -72,7 +72,10 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .t.new .te { color: var(--accent); }
 .t .by { font-size: var(--small); color: var(--soft); padding-top: 2px; }
 .t small { display: block; }
-.t > button { padding: .1rem .5rem; justify-self: end; }
+.t .do { display: flex; gap: 6px; justify-content: flex-end; }
+.t .do button { padding: .1rem .5rem; }
+.stock .t { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 80px 190px; }
+#rows h2 { margin: 26px 0 4px; }
 .t .edit { grid-column: 1 / -1; background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); padding: 12px 14px 4px; margin: 4px 0 6px; }
 .t.long .cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; cursor: pointer; }
 .t.long.full .cut { display: block; }
@@ -87,6 +90,6 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
   .save { margin-left: 0; }
   #open { position: static; max-height: none; margin-top: 10px; padding: 12px 14px; }
   #up { display: inline-block; margin-left: auto; }
-  .t { grid-template-columns: minmax(0, 1fr) auto; }
+  .t, .stock .t { grid-template-columns: minmax(0, 1fr) auto; }
   .t .tp, .t .te { grid-column: 1 / -1; }
 }

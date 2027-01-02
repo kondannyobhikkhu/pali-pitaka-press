@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Stock Phrases · Pali Piṭaka Press</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="dev.css">
+<link rel="stylesheet" href="translation-dictionary.css">
+<script src="lang.js"></script>
+<script src="look.js"></script>
+</head><body data-reader="reader.html">
+<div id="site"><strong><a href="index.html">Pali Piṭaka Press</a></strong>
+<nav aria-label="Pages"><a href="reader.html">Pali Reader</a><a href="books.html">Book Maker</a><a href="ai.html">AI Writer</a><a href="pali-issues.html" aria-current="page">Development</a></nav>
+<button type="button" id="look"></button></div>
+<nav class="sub" aria-label="Development"><a href="progress.html">Progress</a><a href="pali-issues.html">Pali Issues</a><a href="translation-dictionary.html">Translation Dictionary</a><a href="stock-phrases.html" aria-current="page">Stock Phrases</a><a href="technical.html">Technical Details</a></nav>
+<main class="stock">
+<h1>Stock Phrases</h1>
+<p>The phrases that return in the suttas, with their English. One phrase stands for all its variations; where something changes in them, it is said below the Pāli.</p>
+<p class="soft">Your answers stay in this browser, also when the page is closed. When you stop, press “Save the review” and send the file.</p>
+<div class="finds"><input id="tq" type="search" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Pāli or English" aria-label="Find a phrase, in Pāli or English">
+<button type="button" data-t="all" aria-pressed="true">All</button><button type="button" data-t="open" aria-pressed="false">Not yet approved</button><button type="button" data-t="mine" aria-pressed="false">Changed by you</button><button type="button" data-t="back" aria-pressed="false" hidden>Changed, for you to see</button>
+<button type="button" class="first save">Save the review</button></div>
+<p id="tcount" class="soft" aria-live="polite"></p>
+<div id="rows"></div>
+</main><div id="say" role="status" hidden></div>
+<script src="stock-phrases-data.js"></script><script src="answers.js"></script><script src="stock-phrases.js"></script>
+</body></html>
