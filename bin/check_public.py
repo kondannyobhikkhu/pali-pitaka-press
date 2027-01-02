@@ -36,9 +36,17 @@ def words(rows):
     return bad
 
 
+def published(name):
+    """this file as last committed: what is in it has passed this check and is on the website"""
+    r = subprocess.run(['git', 'show', f'HEAD:{name}'], cwd=ROOT, capture_output=True, text=True)
+    return json.loads(r.stdout) if r.returncode == 0 else {}
+
+
 def english(name, d):
-    """english/: only what the user's own translation has (PaliTexts/translate/english), line for line."""
-    home, bad = Path.home() / 'PaliTexts', []
+    """english/: only what the user's own translation has (PaliTexts/translate/english), line for line. A sutta that bin/publish.py held back stays exactly as published."""
+    home, bad, was = Path.home() / 'PaliTexts', [], published(name)
+    if d == was:
+        return []
     part = name.startswith('english-part/')
     if name == 'english-part/names.json':
         f = home / 'translate/titles.json'
@@ -50,6 +58,8 @@ def english(name, d):
         ok = set(d) == {'source', 'suttas'} and all(set(x) <= {'title', 'key', 'rkey'} for x in d['suttas'].values())
         return [] if ok else [f'{name}: unknown fields']
     for uid, lines in d.items():
+        if lines == was.get(uid):
+            continue
         if not all(re.fullmatch(re.escape(uid) + r':(R\d+\.\d+|[\d.\-]+[a-z]{0,2}(F\d+)?)|[a-z]{2,3}[\d.\-]+:[\d.\-]+[a-z]{0,2}(F\d+)?', k) and isinstance(v, str) for k, v in lines.items()):
             bad.append(f'{name}, {uid}: not numbered lines')
         if home.exists():

@@ -20,4 +20,7 @@ if __name__ == '__main__':
         if p.name not in names:
             print('no longer in PaliTexts, delete by hand if unwanted:', p.name)
     ids.main()
-    approvals.main()
+    try:
+        approvals.main()
+    except SystemExit as e:                  # a review that does not fit the list: nothing of the Pāli; get_report.py tries again with the new list
+        print(f'not yet: {e}')

@@ -17,7 +17,7 @@ MARK = '\nDATA.approved = '
 def entries(d):
     """{number: (what the saved file calls it, the suttas it names, settled or not)}, with the names pali-issues.js gives them"""
     r, out = d['review'], {}
-    for x in r['questions'] + r['decisions'] + r['variations'] + r['items'] + [x for g in r['forms'] for x in g['xs']]:
+    for x in r['questions'] + r['decisions'] + r['variations'] + r.get('misc', []) + r['items'] + [x for g in r['forms'] for x in g['xs']]:
         what = x.get('t') or ''.join(x['new'])
         if 'g' in x:
             what = f"{x.get('old') or r['groups'][x['g']]['heads'][x['col']][0]} → {what}"

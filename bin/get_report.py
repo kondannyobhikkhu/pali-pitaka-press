@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """The pages under Development, copied from ../PaliTexts/docs: progress (how much has English, book by book), translation-dictionary and stock-phrases (only their data; repetitions.html and teaching-words.html lead there), pali-issues (.html, .js, -data.js), for a reader who knows Pali and nothing of the rest, and technical (the
 same three). Puts the site's bar on top; in the technical one it turns drive paths into links to the repositories and leaves out the programs that are not part of this project.
-Stops if a page no longer has the text it looks for, or if something technical is in Pali Issues. usage: get_report.py"""
+A page that no longer has the text looked for here, or has something technical where it may not be, stays as last published and is named (HELD ...); the others go on. usage: get_report.py"""
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -75,11 +76,20 @@ def progress():
     print(f'Progress: {yes} of {of} Pali Issues approved')
 
 
-def main():
-    out = {}
+def data(src, name):
+    return {f'{name}-data.js': (SRC / f'{src}_data.js').read_text().replace('Made by bin/', 'Made in the PaliTexts repository, by bin/', 1)}
+
+
+def pali_issues():
+    out = data('pali_issues', 'pali-issues')
     out['pali-issues.html'] = change('pali_issues.html', site('pali_issues', 'pali-issues', 'Pali Issues'), [
         ('src="pali-issues.js"></script>', 'src="pali-issues.js"></script><script src="jump.js"></script>')])
     out['pali-issues.js'] = (SRC / 'pali_issues.js').read_text()
+    return out
+
+
+def technical():
+    out = data('technical_details', 'technical')
     page = site('technical_details', 'technical', 'Technical Details')
     page = re.sub(r'<code>~/PaliTexts/([^<]*)</code>', rf'<a href="{GH}PaliTexts">PaliTexts</a> <code>\1</code>', page)
     i = page.index('<details><summary>Keys in pvim')
@@ -90,8 +100,6 @@ def main():
         ('let pvim show a repeated passage always', 'let a program show a repeated passage always'),
         ('<summary>Where the files are</summary><div class="scroll">', '<summary>Where the files are</summary><div class="scroll"><p>The PaliTexts repository is private; the one of the website is public.</p>'),
         ('</main>', '<p><a href="plan.html">The plan of this website</a></p>\n</main>')])
-    out['progress.html'] = site('progress', 'progress', 'Progress').replace(' data-english>', '>', 1)      # short, so its Thai is in lang.js
-    out['progress.js'] = (SRC / 'progress.js').read_text()
     js = change('technical_details.js', (SRC / 'technical_details.js').read_text(), [
         ('pvim, the Reader and the books all put', 'The Reader and the books put'),
         (" pvim: [900, 10, 'pvim', 'read, correct, approve'], print: [900, 105, 'PaliPrint', 'previews and booklets'],", ''),
@@ -106,8 +114,15 @@ def main():
     js = re.sub(r"(?: \w+-(?:pvim|print))+(?=[ '])", '', js)
     js = js.replace("'pey pvim json", "'pey json")
     out['technical.js'] = js
-    for src, name in (('pali_issues', 'pali-issues'), ('progress', 'progress'), ('teaching_words', 'translation-dictionary'), ('stock_phrases', 'stock-phrases'), ('technical_details', 'technical')):      # translation-dictionary and stock-phrases .html and .js are this repository's own
-        out[f'{name}-data.js'] = (SRC / f'{src}_data.js').read_text().replace('Made by bin/', 'Made in the PaliTexts repository, by bin/', 1)
+    return out
+
+
+def progress_page():
+    return {**data('progress', 'progress'), 'progress.js': (SRC / 'progress.js').read_text(),
+            'progress.html': site('progress', 'progress', 'Progress').replace(' data-english>', '>', 1)}      # short, so its Thai is in lang.js
+
+
+def check(out):
     for name, s in out.items():
         words = r'pvim|PaliPrint|PPP|~/|/home/'
         if name in ('pali-issues.html', 'pali-issues-data.js', 'translation-dictionary-data.js', 'stock-phrases-data.js'):  # nothing technical for the reviewer (user, 2026-12-26)
@@ -117,16 +132,48 @@ def main():
         left = re.findall(rf'.{{0,40}}(?:{words}).{{0,40}}', s.split('\n', 1)[1])
         if left:
             sys.exit(f'{name}: still there: {left[:3]}')
-    for name in ('pali-issues.js', 'progress.js', 'technical.js'):
-        out[name] = style(name, out[name])
-    for name, s in out.items():
-        (ROOT / name).write_text(s)
-    (ROOT / 'gloss.js').write_text((SRC / 'gloss.js').read_text())          # the meaning of each word (Digital Pāli Dictionary), looked up as a line is shown; for any page
+        if name.endswith('.js') and subprocess.run(['node', '--check', '-'], input=s, text=True, capture_output=True).returncode:
+            sys.exit(f'{name}: not whole, a browser could not read it')
+
+
+def page(title, build, after=None):
+    """One page with its files: all of them, or, if anything is wrong, all as last published (user, 2027-01-02: one fault never holds up the rest)"""
+    was = {}
+    try:
+        out = build()
+        check(out)
+        for name in out:
+            if name in ('pali-issues.js', 'progress.js', 'technical.js'):
+                out[name] = style(name, out[name])
+        was = {n: (ROOT / n).read_bytes() for n in [*out, 'suttas/index.json'] if (ROOT / n).exists()}
+        for name, s in out.items():
+            (ROOT / name).write_text(s)
+        if after:
+            after()
+        print(title, 'made again')
+    except (SystemExit, Exception) as e:
+        for n, b in was.items():
+            (ROOT / n).write_bytes(b)
+        print(f'HELD {title}: {e or type(e).__name__}; stays as published'.replace('\n', ' '))
+
+
+def gloss():
+    """the meaning of each word (Digital Pāli Dictionary), looked up as a line is shown; for any page"""
+    new = ROOT / 'gloss.new'
+    shutil.rmtree(new, ignore_errors=True)
+    shutil.copytree(SRC / 'gloss', new)
     shutil.rmtree(ROOT / 'gloss', ignore_errors=True)
-    shutil.copytree(SRC / 'gloss', ROOT / 'gloss')
-    approvals.main()
-    progress()
-    print(*out)
+    new.rename(ROOT / 'gloss')
+    return {'gloss.js': (SRC / 'gloss.js').read_text()}
+
+
+def main():
+    page('Pali Issues', pali_issues, approvals.main)
+    page('Progress', progress_page, progress)            # after Pali Issues, which it counts
+    page('Translation Dictionary', lambda: data('teaching_words', 'translation-dictionary'))      # its .html and .js, and those of Stock Phrases, are this repository's own
+    page('Stock Phrases', lambda: data('stock_phrases', 'stock-phrases'))
+    page('Technical Details', technical)
+    page('The meanings of the words', gloss)
 
 
 if __name__ == '__main__':
