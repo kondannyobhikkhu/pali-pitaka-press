@@ -68,13 +68,15 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .why { font-size: var(--small); margin: 0 0 8px; }
 
 #tcount { margin: 12px 0 4px; }
-.t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 190px 84px; gap: 2px 22px; padding: 7px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 150px 190px; gap: 2px 22px; padding: 7px 0; border-bottom: 1px solid var(--line); align-items: start; }
 .t.new .te { color: var(--accent); }
 .t .by { font-size: var(--small); color: var(--soft); padding-top: 2px; }
 .t small { display: block; }
 .t .do { display: flex; gap: 6px; justify-content: flex-end; }
-.t .do button { padding: .1rem .5rem; }
+.t .do button { white-space: nowrap; flex: none; padding: .1rem .5rem; }
 .stock .t { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 80px 190px; }
+button i { font-style: normal; white-space: pre; }
+.t .again { margin: 4px 0; }
 #rows h2 { margin: 26px 0 4px; }
 .t .edit { grid-column: 1 / -1; background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); padding: 12px 14px 4px; margin: 4px 0 6px; }
 .t.long .cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; cursor: pointer; }

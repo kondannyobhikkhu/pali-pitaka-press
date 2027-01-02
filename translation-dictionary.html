@@ -15,13 +15,13 @@
 <h1>Translation Dictionary</h1>
 <p>The English we use for the Pāli. Critical Contextual Words carry the teaching, and their English can change with the context. The Simple Guide Table has the other words: single words, about one for one.</p>
 <p class="soft">Your answers stay in this browser, also when the page is closed. When you stop, press “Save the review” and send the file.</p>
-<div id="parts"><button type="button" data-part="words" aria-pressed="true">Critical Contextual Words</button><button type="button" data-part="table" aria-pressed="false">Simple Guide Table</button></div>
+<div id="parts"><button type="button" data-part="words" aria-pressed="true"><span>Critical Contextual Words</span></button><button type="button" data-part="table" aria-pressed="false"><span>Simple Guide Table</span></button></div>
 <div id="words-part">
 <p>Click a word to choose its English and to see the cards: how it is put where the context asks for something else.</p>
 <section id="ask" hidden><h2>The translator asks</h2><p>These words made trouble by their context more than once. Should they join the list?</p><div id="asks"></div></section>
 <details id="learned"><summary>What we learned</summary><div id="patterns"></div></details>
 <div id="finds" class="finds"><input id="q" type="search" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Pāli or English" aria-label="Find a word, in Pāli or English">
-<button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="word" aria-pressed="false">Not yet chosen</button><button type="button" data-f="card" aria-pressed="false">Cards still open</button><button type="button" data-f="back" aria-pressed="false">Changed, for you to see</button>
+<button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="word" aria-pressed="false">Not yet chosen</button><button type="button" data-f="card" aria-pressed="false">Cards still open</button><button type="button" data-f="q" aria-pressed="false"><span>With a question</span></button><button type="button" data-f="back" aria-pressed="false">Changed, for you to see</button>
 <button type="button" class="first save">Save the review</button></div>
 <div id="two">
 <div id="all"><p id="count" class="soft" aria-live="polite"></p><div id="groups"></div><p id="none" class="soft" hidden>None of these.</p></div>
@@ -29,9 +29,9 @@
 </div>
 </div>
 <div id="table-part" hidden>
-<p>Nothing here waits for you. Press “Change” where you want another English, or to leave a note.</p>
+<p>Only the lines with a question wait for you. Press “Change” where you want another English, or to leave a note.</p>
 <div class="finds"><input id="tq" type="search" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Pāli or English" aria-label="Find in the table, in Pāli or English">
-<button type="button" data-t="all" aria-pressed="true">All</button><button type="button" data-t="mine" aria-pressed="false">Changed by you</button><button type="button" data-t="back" aria-pressed="false" hidden>Changed, for you to see</button>
+<button type="button" data-t="all" aria-pressed="true">All</button><button type="button" data-t="q" aria-pressed="false" hidden><span>With a question</span></button><button type="button" data-t="mine" aria-pressed="false">Changed by you</button><button type="button" data-t="back" aria-pressed="false" hidden>Changed, for you to see</button>
 <button type="button" class="first save">Save the review</button></div>
 <p id="tcount" class="soft" aria-live="polite"></p>
 <div id="rows"></div>

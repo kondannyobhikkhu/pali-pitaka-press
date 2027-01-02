@@ -6,12 +6,12 @@
 {
 const D = window.TEACHING_WORDS, W = D.families.flatMap(f => f.words), TABLE = D.table ?? [];
 const cardOf = new Map(W.flatMap(x => x.cards.map(c => ['c:' + c.id, c])));
-const { $, el, raw, flat, low, count, TH, back, ans, set, say, review, changed, boxes, build, rows, load, was: answer } = ANSWERS({ KEY: 'teaching-words-review', made: D.made, pub: D.review, again: D.again, cardOf, TABLE, done: id => redraw(id),
+const { $, el, raw, flat, low, count, TH, back, ans, set, say, review, changed, boxes, build, rows, asked, questions, number, open2, load, was: answer } = ANSWERS({ KEY: 'teaching-words-review', made: D.made, pub: D.review, again: D.again, cardOf, TABLE, done: id => redraw(id), counted: () => numbers(),
   keys: [...W.map(x => 'w:' + x.w), ...cardOf.keys(), ...(D.ask ?? []).map(a => 'a:' + a.w), ...TABLE.map(x => x.k)] });
 let filter = 'all', cur = null;
 const chip = new Map(), groups = [];
 
-const cardState = c => { const k = 'c:' + c.id, m = ans(k); return back(k) ? 'back' : m.note ? 'rev' : m.ok || m.ok === undefined && c.state === 'approved' ? 'ok' : ''; };
+const cardState = c => { const k = 'c:' + c.id, m = ans(k); return back(k) ? 'back' : m.note ? 'rev' : asked(k, c.q).length ? '' : m.ok || m.ok === undefined && c.state === 'approved' ? 'ok' : ''; };
 const wordState = x => { const k = 'w:' + x.w, m = ans(k); return back(k) ? 'back' : m.note ? 'rev' : m.choice || x.mine ? 'ok' : ''; };
 const choice = x => ans('w:' + x.w).choice || x.en, chosen = x => !!(ans('w:' + x.w).choice || x.mine);
 const openCards = x => x.cards.filter(c => ['', 'back'].includes(cardState(c))), isBack = x => wordState(x) === 'back' || x.cards.some(c => cardState(c) === 'back');
@@ -31,14 +31,16 @@ function found(x) {
 }
 const first = x => { const t = flat($('q').value.trim()); return flat(x.w).startsWith(t) ? 0 : flat(choice(x)).startsWith(t) ? 1 : 2; };
 let stay = null;                                                                                // opened from the list shown: it stays there until one goes on, also when it is done
-const passes = { all: () => true, word: x => !chosen(x), card: x => openCards(x).length > 0, back: isBack };
+const qs = x => x.cards.reduce((a, c) => a + asked('c:' + c.id, c.q).length, 0);
+function numbers() { const n = W.reduce((a, x) => a + qs(x), 0), b = p => document.querySelector(`[data-${p}]`); number(b('f=q'), n); number(b('part=words'), n); number(b('part=table'), open2()); }
+const passes = { all: () => true, q: x => qs(x) > 0, word: x => !chosen(x), card: x => openCards(x).length > 0, back: isBack };
 const seen = () => W.filter(x => !chip.get(x).hidden);
 function show() {
   for (const x of W) { paint(x); chip.get(x).hidden = !((passes[filter](x) || x === stay && !$('q').value) && found(x)); }
   for (const [g, xs] of groups) g.hidden = xs.every(x => chip.get(x).hidden);
   const n = W.filter(chosen).length, c = W.reduce((a, x) => a + x.cards.length, 0), ok = W.reduce((a, x) => a + x.cards.filter(y => cardState(y) === 'ok').length, 0), rev = [...W.map(wordState), ...W.flatMap(x => x.cards.map(cardState))].filter(s => s === 'rev').length;
   $('count').replaceChildren(el('span', { textContent: `${n} of ${W.length} words chosen.` }), ' ', el('span', { textContent: `${ok} of ${c} cards approved.` }), ...(rev ? [' ', el('span', { textContent: `${rev} in review.` })] : []), ' ', el('span', { textContent: 'A number: so many cards still open. A broken line: not yet chosen.' }));
-  $('none').hidden = seen().length > 0;
+  $('none').hidden = seen().length > 0; numbers();
 }
 function go(x, move) {
   if (!x) return;
@@ -68,7 +70,7 @@ function card(c, i, x) {
     if (st === 'rev') return undoable('Approved. Your note was taken back.', [k], () => set(k, { ok: true, note: '', draft: undefined }));
     set(k, { ok: st !== 'ok', note: '', draft: undefined }); redraw('ok-' + id);
   } });
-  return el('div', { className: 'c' }, raw('div', { className: 'soft', textContent: c.when }), raw('div', { className: 'en', textContent: c.en }), changed(k),
+  return el('div', { className: 'c' }, raw('div', { className: 'soft', textContent: c.when }), raw('div', { className: 'en', textContent: c.en }), changed(k), ...questions(k, c.q),
     c.better ? el('p', {}, el('span', { className: 'soft', textContent: 'Perhaps better:' }), ' ', raw('span', { textContent: c.better }), ' ', el('button', { type: 'button', textContent: 'Use this', onclick: () => { set(k, { ok: false, note: 'Use: ' + c.better, draft: undefined }); redraw('rev-' + id); } })) : null,
     el('div', { className: 'row' }, yes, rev, el('small', { className: 'soft', textContent: `${count(c.n, 'line')} in ${count(c.s, 'sutta')}` })), box, said,
     c.why ? el('p', { className: 'why soft' }, el('b', { textContent: 'Why:' }), ' ', raw('span', { textContent: c.why })) : null, c.except?.length ? el('p', { className: 'why soft' }, el('b', { textContent: 'Except:' }), ' ', raw('span', { textContent: c.except.join('; ') })) : null,
@@ -80,7 +82,7 @@ function panel() {
   const pick = e => { set(k, { choice: e }); redraw(); };
   const other = el('input', { id: 'other', size: 16, autocomplete: 'off', placeholder: 'another word', ariaLabel: 'Another English word' }), take = el('button', { type: 'button', textContent: 'Choose', disabled: true, onclick: () => pick(other.value.trim()) });
   other.oninput = () => take.disabled = !other.value.trim(); other.onkeydown = e => { if (e.key === 'Enter' && other.value.trim()) pick(other.value.trim()); };
-  const left = x.cards.filter(c => cardState(c) === '' && !ans('c:' + c.id).draft);
+  const left = x.cards.filter(c => cardState(c) === '' && !ans('c:' + c.id).draft && !asked('c:' + c.id, c.q).length);
   $('open').replaceChildren(...[
     el('div', { className: 'row' }, el('button', { type: 'button', id: 'prev', textContent: '‹ Previous', title: 'Also with the left arrow key', disabled: i <= 0, onclick: () => step(-1) }), el('button', { type: 'button', id: 'next', textContent: 'Next ›', title: 'Also with the right arrow key', disabled: i < 0 || i === v.length - 1, onclick: () => step(1) }),
       i < 0 ? null : el('small', { className: 'soft', textContent: `${i + 1} of ${v.length}` }), el('button', { type: 'button', id: 'up', textContent: '↑ The list', onclick: () => { $('finds').scrollIntoView(); chip.get(x).focus({ preventScroll: true }); } })),
