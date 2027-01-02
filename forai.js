@@ -84,7 +84,7 @@ export function answer(text) {
   } catch { /* below */ }
   const out = [];
   for (const line of text.split(/\r?\n/)) {
-    const m = /^[-\s>*`{"'“]*([a-z]{2,3}\d[\d.\-]*:(?:R\d+\.\d+|\d[\d.\-]*[a-z]{0,2}(?:F\d+)?))[\s*`"'”]*[:|\t]\s*(.*?)[\s}]*$/.exec(line);
+    const m = /^[-\s>*`{"'“]*((?:[a-z]{2,4}(?:-[a-z]{2,3})*\d[\d.\-]*|pli-tv-b[iu]-pm):(?:R\d+\.\d+|\d[\d.\-]*[a-z]{0,2}(?:F\d+)?))[\s*`"'”]*[:|\t]\s*(.*?)[\s}]*$/.exec(line);
     if (!m) continue;
     let v = m[2];
     if (v.startsWith('"')) { v = v.replace(/"?,?$/, '').slice(1); try { v = JSON.parse(`"${v}"`); } catch { v = v.replace(/\\"/g, '"'); } }

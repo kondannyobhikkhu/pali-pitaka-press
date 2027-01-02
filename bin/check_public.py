@@ -60,7 +60,7 @@ def english(name, d):
     for uid, lines in d.items():
         if lines == was.get(uid):
             continue
-        if not all(re.fullmatch(re.escape(uid) + r':(R\d+\.\d+|[\d.\-]+[a-z]{0,2}(F\d+)?)|[a-z]{2,3}[\d.\-]+:[\d.\-]+[a-z]{0,2}(F\d+)?', k) and isinstance(v, str) for k, v in lines.items()):
+        if not all(re.fullmatch(re.escape(uid) + r':(R\d+\.\d+|[\d.\-]+[a-z]{0,2}(F\d+)?)|(?:pli-tv-b[iu]-vb-)?[a-z]{2,3}[\d.\-]+:[\d.\-]+[a-z]{0,2}(F\d+)?', k) and isinstance(v, str) for k, v in lines.items()):
             bad.append(f'{name}, {uid}: not numbered lines')
         if home.exists():
             f = home / f"translate/{'passages' if part else 'english'}/{uid}.json"
@@ -88,7 +88,7 @@ def main():
         if not n.endswith('.json'):
             continue
         if n == 'ids.json':
-            one = r'(([a-z]{2,3}[\d.-]*:)?\d[\d.~-]*[a-z]{0,2}|_)'
+            one = r'(((pli-tv-b[iu]-vb-)?[a-z]{2,3}[\d.-]*:)?\d[\d.~-]*[a-z]{0,2}|_)'
             bad += [f'ids.json, {u}: not only numbers' for u, x in json.loads(p.read_text()).items()
                     if len(x) not in (2, 5, 6) or re.search('[A-Za-z]{3}', json.dumps(x[3:])) or not re.fullmatch(r'[0-9a-f]{12}', x[0]) or not re.fullmatch(f'{one}( {one})*', x[1])]
             continue

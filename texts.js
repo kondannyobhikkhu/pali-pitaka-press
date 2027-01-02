@@ -69,18 +69,27 @@ export async function pali(s) {
   return p;
 }
 
-// "mn 22", "sn12.1" (also inside a range such as SN 12.72-81), "sn 12", else any part of the names
+// "mn 22", "sn12.1" (also inside a range such as SN 12.72-81), "sn 12", "thag 1.1", "bu pj 1", "pli-tv-kd1", else any part of the names
+const SAME = { khp: 'kp', j: 'ja' };              // other short names in use
+let places_ = null;                               // book -> [[sutta, first number, second, last of a range]], by the letters of its number here (Tha Ap 12) and of its id (pli-tv-bu-vb-pj1)
+function byNumber() {
+  if (places_) return places_;
+  places_ = new Map();
+  for (const s of S.all) {
+    const r = /^([a-z-]+?)(\d+)(?:\.(\d+))?(?:-(\d+))?$/.exec(s.id), short = /^[A-Za-z ]+?(?=\s*\d)/.exec(s.ref)?.[0];
+    if (r) for (const book of new Set([r[1].replaceAll('-', ''), fold(short ?? '')])) {
+      if (!places_.has(book)) places_.set(book, []);
+      places_.get(book).push([s, r[2], r[3], r[4]]);
+    }
+  }
+  return places_;
+}
 export function search(q) {
-  const m = /^(dn|mn|sn|an|dhp|iti|snp|ud)(\d+)(?:\.(\d+))?$/.exec(q);
-  if (!m && /[\u0e01-\u0e5b]/.test(q)) return S.all.filter(s => fold(toThai(s.title ?? '')).includes(q));      // typed in Thai letters
-  if (!m) return S.all.filter(s => fold(s.ref + ' ' + s.title + ' ' + (englishName(s) ?? '')).includes(q));
-  const [, book, a, b] = m;
-  return S.all.filter(s => {
-    const r = /^([a-z]+)(\d+)(?:\.(\d+))?(?:-(\d+))?$/.exec(s.id);
-    if (r?.[1] !== book) return false;
-    if (r[3] === undefined) return b === undefined && +a >= +r[2] && +a <= +(r[4] ?? r[2]);
-    return r[2] === a && (b === undefined || (+b >= +r[3] && +b <= +(r[4] ?? r[3])));
-  });
+  const m = /^([a-z-]+?)(\d+)(?:\.(\d+))?$/.exec(q), book = m?.[1].replaceAll('-', ''), there = m && byNumber().get(SAME[book] ?? book);
+  if (!there && /[\u0e01-\u0e5b]/.test(q)) return S.all.filter(s => fold(toThai(s.title ?? '')).includes(q));      // typed in Thai letters
+  if (!there) return S.all.filter(s => s.id === q || fold(s.ref + ' ' + s.title + ' ' + (englishName(s) ?? '')).includes(q));
+  const [, , a, b] = m;
+  return there.filter(([, x, y, last]) => y === undefined ? b === undefined && +a >= +x && +a <= +(last ?? x) : x === a && (b === undefined || (+b >= +y && +b <= +(last ?? y)))).map(x => x[0]);
 }
 
 // ---- lines and their numbers. A line = one line of the user's files, as printed. Written out, it may become several rows
@@ -115,7 +124,7 @@ function names(s, i, on) {
   return rows.filter(b => b >= 0).flatMap(b => b ? Array.from({ length: S.ids[s.id][4][b] }, (_, k) => `${s.id}:R${b}.${k + 1}`) : [`${base}F${++f}`]);
 }
 const lines = s => { const a = s.a ?? 0, b = s.b ?? lineIds(s).length - 1; return Array.from({ length: b - a + 1 }, (_, k) => a + k); };
-export const shortId = (s, id) => id?.startsWith(s.id + ':') ? id.slice(s.id.length + 1) : id ?? '';
+export const shortId = (s, id) => id?.startsWith(s.id + ':') ? id.slice(s.id.length + 1) : (id ?? '').replace(/^pli-tv-b[iu]-vb-/, '');      // several rules in one text (Bu As 1-7): as1:1.1
 
 // ---- a section: a sutta from line a to line b
 export function section(s, a, b) {

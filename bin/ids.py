@@ -13,7 +13,7 @@ from multiprocessing import Pool
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SC = Path.home() / 'PaliTexts/bilara-data/root/pli/ms/sutta'
+SC = Path.home() / 'PaliTexts/bilara-data/root/pli/ms'      # sutta/ and vinaya/
 norm = lambda s: re.sub(r'[^a-zāīūñḷṭḍṇṅṃ]', '', s.lower().replace('ṁ', 'ṃ'))
 
 
@@ -102,7 +102,7 @@ def number(job):
 
 
 def main():
-    files = {p.name.split('_')[0]: str(p) for p in SC.rglob('*_root-pli-ms.json')}
+    files = {p.name.split('_')[0]: str(p) for d in ('sutta', 'vinaya') for p in (SC / d).rglob('*_root-pli-ms.json')}
     jobs = [(u, v, files[u]) for f in sorted((ROOT / 'suttas').glob('*.json')) if f.name != 'index.json'
             for u, v in json.loads(f.read_text()).items() if u in files or sys.exit(f'no SC file for {u}')]
     with Pool() as pool:
