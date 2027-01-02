@@ -4,6 +4,7 @@ A sutta or page that fails a check stays as last published and is named in one l
 only what fails is taken back before the commit. Nobody is asked.
   publish.py "MESSAGE" [sn48.41 sn48.42 ...]   the suttas that are new in English; all others there are brought up to date
   publish.py --try ...                         everything but commit and push
+  publish.py --keep FILE ...                   this file stays as published, for one still at work in PaliTexts (may stand more than once)
 Order: the Pāli, if it changed; the pages under Development; the English; both checks; commit; push; the live site compared. The last line begins with PUBLISHED, NOTHING NEW or STOPPED."""
 import json
 import os
@@ -159,7 +160,11 @@ def live(files):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != '--try']
+    args, keep = [a for a in sys.argv[1:] if a != '--try'], []
+    while '--keep' in args:
+        i = args.index('--keep')
+        keep.append(args[i + 1])
+        del args[i:i + 2]
     if not args:
         sys.exit(__doc__)
     message, new = args[0], args[1:]
@@ -175,6 +180,7 @@ def main():
         return 1
     step('English of single passages', 'node', 'bin/get_english.mjs', '--part', files=('english-part',))
     step('the English', 'node', 'bin/get_english.mjs', *new, files=('english',))
+    back(*keep)
     if not public():
         print('STOPPED: bin/check_public.py refuses something that is no part of this publishing; see its list')
         return 1
