@@ -12,4 +12,11 @@ if [ ! -f "$check" ]; then
   echo "NOT COMMITTED: this commit changes the Pāli (suttas/), and ../PaliTexts is not here to compare it with. Clone PaliTexts beside this folder first."
   exit 1
 fi
-python3 "$check" suttas || { echo "NOT COMMITTED: the Pāli in suttas/ is not that of the text files in ../PaliTexts (listed above)."; exit 1; }
+python3 "$check" suttas && exit 0
+# A difference stops every commit that changes the Pāli here. One that leaves it as published goes through: a text file is then at work in ../PaliTexts (user, 2027-01-02)
+if python3 bin/same_pali.py; then
+  echo "The Pāli here is as published; ../PaliTexts has changes that are not on the website yet (listed above). This commit changes none of it."
+  exit 0
+fi
+echo "NOT COMMITTED: the Pāli in suttas/ is not that of the text files in ../PaliTexts (listed above)."
+exit 1

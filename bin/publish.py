@@ -101,19 +101,20 @@ def old_pali(uids):
 def pali():
     """(is the Pāli in order?, the last line of the comparison). A sutta that differs from its text file stays as published"""
     fidelity = TEXTS / 'bin/website_fidelity.py'
-    for turn in range(5):
+    for turn in range(3):
         code, out = run('python3', str(fidelity), 'suttas')
         if not code:
             return True, out.split('\n')[-1]
         bad = {m[1]: m[2][:200] for line in out.split('\n') if (m := re.match(r'(\S+) [0-9a-f]{12}  # (.*)', line))}
+        for u, why in bad.items():
+            hold(u, f'the Pāli is not that of its text file: {why}')
         if turn == 0 and bad:
-            for u, why in bad.items():
-                hold(u, f'the Pāli is not that of its text file: {why}')
             old_pali(set(bad))
-        elif turn == 1:
+        elif turn < 2:
             back('suttas', 'ids.json')
-        else:
-            time.sleep(60 if '--try' not in sys.argv else 1)      # a text file may just be at work in PaliTexts
+    if run('python3', 'bin/same_pali.py')[0] == 0:               # as published: the hook lets the English and the pages through (user, 2027-01-02)
+        hold('all changes of the Pāli', 'a text file in PaliTexts is not as exported')
+        return True, out.split('\n')[-1]
     return False, out.split('\n')[-1][:300]
 
 
@@ -170,7 +171,7 @@ def main():
     ok, said = pali()
     print(said)
     if not ok:
-        print('STOPPED: the Pāli on the website is not that of the text files in PaliTexts, also as last published, so the hook lets nothing through')
+        print('STOPPED: the Pāli here is neither that of the text files in PaliTexts nor as last published, so the hook lets nothing through')
         return 1
     step('English of single passages', 'node', 'bin/get_english.mjs', '--part', files=('english-part',))
     step('the English', 'node', 'bin/get_english.mjs', *new, files=('english',))
