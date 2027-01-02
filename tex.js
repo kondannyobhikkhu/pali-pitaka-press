@@ -12,7 +12,7 @@ function coverLines(rows) {
   const size = { large: 25, medium: 17, small: 13 };
   return rows.map((r, i) => {
     const slant = r.style === 'italic' || r.style === 'both', z = size[r.size] * (slant ? 1.08 : 1), font = { normal: 'CoverFont', bold: 'CoverBold', italic: 'CoverItalic', both: 'CoverBoldItalic' }[r.style];
-    return `${i ? `\\vspace{${size[r.size] < size[rows[i - 1].size] ? 9 : 20}pt}` : ''}{\\${font}\\fontsize{${n(z)}}{${n(z * 1.2)}}\\selectfont ${r.t.trim().split('\n').map(slant ? t : dotted).map(x => x || '\\strut').join('\\\\{}\n  ')}\\par}`;
+    return `${i ? `\\vspace{${size[r.size] < size[rows[i - 1].size] ? 9 : 20}pt}` : ''}{\\${font}\\fontsize{${n(z)}}{${n(z * 1.2)}}\\selectfont ${r.t.trim().split('\n').map(x => [x, (slant ? t : dotted)(x)]).map(([x, y]) => !y ? '\\strut' : /\s/.test(x.trim()) ? y : `\\Fit{${y}}`).join('\\\\{}\n  ')}\\par}`;
   }).join('\n');
 }
 
@@ -52,6 +52,7 @@ export function tex(books, o) {
   headheight=0pt, headsep=0pt, footskip=${n(sp.number)}pt]{geometry}
 \\usepackage{fontspec}
 \\usepackage{fancyhdr}
+\\usepackage{graphicx}
 
 % ---- fonts: ${o.font}, from TeX Live or from this computer
 \\IfFontExistsTF{${reg}}{\\setmainfont{${reg}}\\newfontfamily\\HeadFont{${bold}}}{%
@@ -91,6 +92,8 @@ export function tex(books, o) {
   \\ifx\\relax#2\\relax\\else\\nobreak\\Eng{#2}\\fi\\nobreak\\vspace{${n(sp.below)}pt}\\nobreak}
 \\newcommand{\\dotbelow}[1]{\\ooalign{#1\\cr\\hidewidth\\raisebox{-.55ex}{.}\\hidewidth\\cr}}   % Cinzel has no dotted letters
 \\newcommand{\\dotabove}[1]{\\ooalign{#1\\cr\\hidewidth\\raisebox{\\dimexpr\\fontcharht\\font\`#1+.12ex\\relax}{.}\\hidewidth\\cr}}
+
+\\newcommand{\\Fit}[1]{\\sbox0{#1}\\ifdim\\wd0>\\linewidth\\resizebox{\\linewidth}{!}{\\usebox0}\\else\\usebox0\\fi}   % a cover word wider than the page is made smaller
 
 \\begin{document}
 % ---- cover

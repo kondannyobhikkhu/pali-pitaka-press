@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Teaching Words · Pali Piṭaka Press</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="dev.css">
+<link rel="stylesheet" href="teaching-words.css">
+<script src="lang.js"></script>
+<script src="look.js"></script>
+</head><body data-reader="reader.html">
+<div id="site"><strong><a href="index.html">Pali Piṭaka Press</a></strong>
+<nav aria-label="Pages"><a href="reader.html">Pali Reader</a><a href="books.html">Book Maker</a><a href="ai.html">AI Writer</a><a href="pali-issues.html" aria-current="page">Development</a></nav>
+<button type="button" id="look"></button></div>
+<nav class="sub" aria-label="Development"><a href="pali-issues.html">Pali Issues</a><a href="progress.html">Progress</a><a href="repetitions.html">Repetitions</a><a href="teaching-words.html" aria-current="page">Teaching Words</a><a href="technical.html">Technical Details</a></nav>
+<main>
+<h1>Teaching Words</h1>
+<p>The words that carry the teaching, each with the English we use first. Click a word to choose its English and to see the cards: how it is put where the context asks for something else.</p>
+<p class="soft">Your answers stay in this browser, also when the page is closed. When you stop, press “Save the review” and send the file.</p>
+<section id="ask" hidden><h2>The translator asks</h2><p>These words made trouble by their context more than once. Should they join the list?</p><div id="asks"></div></section>
+<details id="learned"><summary>What we learned</summary><div id="patterns"></div></details>
+<div id="finds"><input id="q" type="search" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Pāli or English" aria-label="Find a word, in Pāli or English">
+<button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="word" aria-pressed="false">Not yet chosen</button><button type="button" data-f="card" aria-pressed="false">Cards still open</button><button type="button" data-f="back" aria-pressed="false">Changed, for you to see</button>
+<button type="button" id="save" class="first">Save the review</button></div>
+<div id="two">
+<div id="all"><p id="count" class="soft" aria-live="polite"></p><div id="groups"></div><p id="none" class="soft" hidden>None of these.</p></div>
+<section id="open" aria-label="The opened word" tabindex="-1"></section>
+</div>
+</main><div id="say" role="status" hidden></div>
+<script src="teaching-words-data.js"></script><script src="teaching-words.js"></script>
+</body></html>

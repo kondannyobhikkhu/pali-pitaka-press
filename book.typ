@@ -100,8 +100,8 @@
   } else { c }
 })
 // Cinzel has no italic: those lines are in EB Garamond's
-#let cover-line(r) = {
-  let size = (large: 25pt, medium: 17pt, small: 13pt).at(r.size)
+#let cover-line(r, k: 1) = {
+  let size = k * (large: 25pt, medium: 17pt, small: 13pt).at(r.size)
   let bold = r.style in ("bold", "both")
   r.t.trim().split("\n").map(x => if r.style in ("italic", "both") {
     text(font: "EB Garamond", size: size * 1.08, style: "italic", weight: if bold { 600 } else { 400 }, x)
@@ -114,7 +114,9 @@
     // what is smaller belongs to the line above it
     if i > 0 { v(if rank.at(r.size) < rank.at(rows.at(i - 1).size) { 9pt } else { 20pt }) }
     set par(leading: 0.35em)
-    block(width: 100%, cover-line(r))
+    // a word wider than the page (saddhammappatirūpakasuttaṁ) makes its line smaller, until it fits
+    let wide = calc.max(1pt, ..r.t.split(regex("\s+")).filter(x => x != "").map(x => measure(cover-line((..r, t: x))).width))
+    block(width: 100%, cover-line(r, k: calc.min(1, 0.98 * area.width / wide)))
   })
   let tall = measure(block(width: area.width, body)).height
   v(calc.max(0pt, calc.min(area.height * 30%, (area.height - tall) / 2)))

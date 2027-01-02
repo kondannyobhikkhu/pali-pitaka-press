@@ -23,7 +23,7 @@ def change(name, s, pairs):
     return s
 
 
-TABS = [('pali-issues', 'Pali Issues'), ('progress', 'Progress'), ('repetitions', 'Repetitions'), ('technical', 'Technical Details')]
+TABS = [('pali-issues', 'Pali Issues'), ('progress', 'Progress'), ('repetitions', 'Repetitions'), ('teaching-words', 'Teaching Words'), ('technical', 'Technical Details')]
 
 
 def bar(page):
@@ -120,11 +120,11 @@ function latest() {
     js = re.sub(r"(?: \w+-(?:pvim|print))+(?=[ '])", '', js)
     js = js.replace("'pey pvim json", "'pey json")
     out['technical.js'] = js
-    for src, name in (('pali_issues', 'pali-issues'), ('progress', 'progress'), ('repetitions', 'repetitions'), ('technical_details', 'technical')):
+    for src, name in (('pali_issues', 'pali-issues'), ('progress', 'progress'), ('repetitions', 'repetitions'), ('teaching_words', 'teaching-words'), ('technical_details', 'technical')):      # teaching-words.html and .js are this repository's own
         out[f'{name}-data.js'] = (SRC / f'{src}_data.js').read_text().replace('Made by bin/', 'Made in the PaliTexts repository, by bin/', 1)
     for name, s in out.items():
         words = r'pvim|PaliPrint|PPP|~/|/home/'
-        if name in ('pali-issues.html', 'pali-issues-data.js', 'repetitions.html', 'repetitions-data.js'):  # nothing technical for the reviewer (user, 2026-12-26)
+        if name in ('pali-issues.html', 'pali-issues-data.js', 'repetitions.html', 'repetitions-data.js', 'teaching-words-data.js'):  # nothing technical for the reviewer (user, 2026-12-26)
             words += r'|JSON|json|repositor|GitHub|github|[a-z]\.txt'
         if name.startswith('progress'):                  # only what the website has: nothing of how the work is run (user, 2026-12-29)
             words += r'|[Cc]laude|[Ss]ession|[Tt]oken|\$\d'
